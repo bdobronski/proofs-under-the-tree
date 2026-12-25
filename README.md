@@ -20,7 +20,11 @@ Convergence in Theorem 1.1 is in norm and in the given order. Nothing is claimed
 
 Randrianantoanina, Wojciechowski and Zatitskii ([arXiv:2401.00612](https://arxiv.org/abs/2401.00612), last example) recall a conjecture of Pełczyński (2006, Problem 5.1): for $p\ne2$ the characters do not form a Schauder basis of $L^p(\mathbb T^\infty)$ in any permutation. Theorem 1.1 contradicts this statement for every $1<p<\infty$, $p\ne2$.
 
-The Lean project also refutes the following wording, which was communicated to us privately: *for $1<p<2$ and $2<p<\infty$ the space $L^p(\mathbb T^\infty)$ has no Schauder basis consisting of characters.* Here the basis may be any sequence of characters. A basis of characters exists for every exponent in this range (`hasCharacterBasis_of_conjecture_range`), so the statement fails for each such $p$ separately.
+The Lean project also refutes the following wording, which was communicated to us privately:
+
+> For $1<p<2$ and $2<p<\infty$ the space $L^p(\mathbb T^\infty)$ has no Schauder basis consisting of characters.
+
+Here the basis may be any sequence of characters. A basis of characters exists for every exponent in this range (`hasCharacterBasis_of_conjecture_range`), so the statement fails for each such $p$ separately.
 
 We have not seen Pełczyński's original text. Lean checks the negation of the statements written in the project; it cannot check that they agree with the original Problem 5.1.
 
