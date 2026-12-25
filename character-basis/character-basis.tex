@@ -1,0 +1,452 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\setlength{\textwidth}{6.2in}\setlength{\oddsidemargin}{0.15in}\setlength{\evensidemargin}{0.15in}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+% Clickable links are optional: without hyperref's dependencies the file still compiles.
+\IfFileExists{kvsetkeys.sty}%
+  {\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}}%
+  {\newcommand{\href}[2]{##2}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\gelex}{\ge_{\lex}}
+\newcommand{\lelex}{\le_{\lex}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Bnorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+
+\title[A Schauder basis of characters for $L^p(\T^\infty)$]{A Schauder basis of characters\\ for $L^p$ of the infinite-dimensional torus}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+We show that the characters of the infinite-dimensional torus $\T^\infty$ can be enumerated so that they form a Schauder basis of $L^p(\T^\infty)$ simultaneously for all $1<p<\infty$. The main step is dimension-free: every box $[-N,N]^n$ is contained in a finite set $A\subset\Z^n$ whose idempotent Fourier multiplier $\one_A$ is bounded on $L^p(\T^n)$ by a constant depending only on $p$.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\small\textbf{Draft status (remove before circulation as a finished paper).}
+The proof was found and written by an AI system (Claude, Anthropic) and has so far been checked only by AI reviewers. It has \emph{not} yet been verified by a human expert, and the novelty of the result has not been established. Theorem~\ref{thm:basis} contradicts a published conjecture (see the introduction), so an independent check is particularly needed. Bibliography items marked ``not consulted'' are known only through the works named there.}}
+\end{center}
+
+\section{Introduction}
+
+Let $\T^\infty$ be the countable product of circles with its Haar probability measure. Its dual group is $\Z^{(\infty)}=\bigcup_n\Z^n$, the group of finitely supported integer sequences. We consider the following question: for $p\neq2$, can the characters of $\T^\infty$ be enumerated so that they form a Schauder basis of $L^p(\T^\infty)$?
+
+According to \cite[final example and the introduction]{RWZ}, Pe\l czy\'nski \cite[Problem 5.1]{Pelczynski} conjectured in 2006 that the answer is negative: for $p\ne2$ the characters do not form a Schauder basis of $L^p(\T^\infty)$ in any permutation. The following theorem contradicts this conjecture, as it is quoted there, for every $1<p<\infty$ with $p\ne2$.
+
+\begin{theorem}\label{thm:basis}
+There is an enumeration of the characters of $\T^\infty$ which is a Schauder basis of $L^p(\T^\infty)$ for every $1<p<\infty$.
+\end{theorem}
+
+For $B\subset\Z^n$ let $T_B$ be the Fourier multiplier with symbol $\one_B$, and let $\norm{B}_p$ be its norm on $L^p(\T^n)$. Theorem~\ref{thm:basis} is deduced from the following dimension-free statement.
+
+\begin{theorem}\label{thm:sets}
+For all $n,N\ge1$ there is a finite set $A$ with $[-N,N]^n\cap\Z^n\subset A\subset\Z^n$ such that
+\[
+\norm{A}_p\le C_p\qquad\text{for every }1<p<\infty,
+\]
+where $C_p$ depends only on $p$.
+\end{theorem}
+
+The box itself does not work. Its multiplier is a tensor power: on a product $f(\theta)=f_1(\theta_1)\cdots f_n(\theta_n)$ of trigonometric polynomials of one variable it acts on each factor separately, and both $\norm{f}_p$ and $\norm{T_{[-N,N]^n}f}_p$ are products of one-dimensional norms. Hence $\norm{[-N,N]^n}_p\ge\norm{[-N,N]}_p^n$. Since $T_{[0,2N]}g=\chi_NT_{[-N,N]}(\chi_{-N}g)$, we have $\norm{[-N,N]}_p=\norm{[0,2N]}_p$, and on polynomials with spectrum in $[-2N,2N]$ the multiplier $T_{[0,2N]}$ coincides with the Riesz projection onto the frequencies $\ge0$. By a theorem of Hollenbeck and Verbitsky \cite{HollenbeckVerbitsky}, quoted in \cite[Section 1]{FuLi}, the Riesz projection has norm $1/\sin(\pi/p)$ on $L^p(\T)$, which is greater than $1$ for $p\ne2$. Trigonometric polynomials are dense in $L^p(\T)$, so for every $p\neq2$ there is $N$ with $\norm{[-N,N]}_p>1$, and for such $N$ the norm $\norm{[-N,N]^n}_p$ grows exponentially in $n$. That rectangular partial sums are not uniformly bounded on $L^p(\T^\infty)$ for $p\ne2$ was observed by Rubio de Francia \cite[Section 2]{RubioDeFrancia}.
+
+\subsection*{Related results}
+For the Hardy space $H^p(\T^\infty)$, $1<p<\infty$, Aleman, Olsen and Saksman \cite[Corollary 4]{AOS} showed that the monomials form a Schauder basis in the order inherited from $n^{-s}$ through the Bohr correspondence. In this order a monomial with exponents $y\in\Z^{(\infty)}$, $y_j\ge0$, precedes another one if its value $\prod_jq_j^{y_j}$ is smaller, where $q_j$ is the $j$-th prime. The same rule on the full dual group $\Z^{(\infty)}$ compares positive rational numbers, and every positive rational has infinitely many positive rationals below it. Thus the extended order has infinite initial segments and does not give an enumeration of all characters. For products $\prod_k\Z_{m_k}$ of finite cyclic groups, with arbitrary $m_k$, the introduction of \cite{ChenHong} attributes the uniform $L^p$ boundedness of the partial sums of the Vilenkin system, $1<p<\infty$, to Young \cite{Young}; the paper \cite[Theorem 1.2]{ChenHong} itself treats vector-valued functions. For the torus $\T^d$ of finite dimension, including the noncommutative case, see \cite[Theorem 3.13]{OST}, where the constant obtained in the proof depends on $d$.
+
+\subsection*{Idea of the proof}
+The set $A$ is described by a finite tree. Its nodes are visited in depth-first order, and the successive nodes are given extremely rapidly increasing side lengths. At the scale of a given node, $A$ coincides with a translate of a set of the form
+\[
+\{0\}\cup\{y\neq0:\ \text{the first nonzero coordinate } y_i \text{ lies in a prescribed set } J_i\},
+\]
+where $J_i$ is a union of at most two intervals. The scales are separated by \emph{one} martingale, and the coordinates by \emph{one} further martingale common to all scales. Each square function estimate is therefore used a bounded number of times, rather than $n$ times.
+
+\subsection*{Conventions}
+Throughout, $1<p<\infty$ and $1/p+1/p'=1$. We take $\T=\mathbb{R}/\Z$ with Lebesgue measure, and all function spaces are complex. We write $\chi_y(\theta)=e^{2\pi i y\cdot\theta}$ and $\hat f(y)=\int f\overline{\chi_y}$; a trigonometric polynomial is a finite linear combination of characters $\chi_y$, and its spectrum is $\{y:\hat f(y)\ne0\}$. For $x\in\Z^n$ we put $\abs{x}=\max_i\abs{x_i}$, $x_{\le i}=(x_1,\dots,x_i)$ and $x_{<i}=x_{\le i-1}$. Multiplier inequalities are proved for trigonometric polynomials and extended to $L^p$ by density; for infinite $B$ the operator $T_B$ is understood in this sense. We use the same letter for a multiplier and its symbol.
+
+\section{Classical tools}
+
+\begin{lemma}[Marcinkiewicz--Zygmund \cite{MZ}]\label{lem:MZ}
+Let $W$ be a bounded linear operator on the complex space $L^p(\mu)$ of a $\sigma$-finite measure $\mu$. Then for all finite families $(f_a)$ in $L^p(\mu)$
+\[
+\Bnorm{\Bigl(\sum_a\abs{Wf_a}^2\Bigr)^{1/2}}_p\le \norm{W}\,\Bnorm{\Bigl(\sum_a\abs{f_a}^2\Bigr)^{1/2}}_p.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $(\gamma_a)$ be independent standard complex Gaussian variables. For scalars $z_a$ we have $\E\abs{\sum_a\gamma_az_a}^p=\kappa_p(\sum_a\abs{z_a}^2)^{p/2}$ with $\kappa_p=\E\abs{\gamma_1}^p\in(0,\infty)$, because $\sum_a\gamma_az_a$ has the same distribution as $(\sum_a\abs{z_a}^2)^{1/2}\gamma_1$. For every fixed value of the Gaussian variables, $W(\sum_a\gamma_af_a)=\sum_a\gamma_aWf_a$ and hence $\norm{\sum_a\gamma_aWf_a}_p^p\le\norm{W}^p\norm{\sum_a\gamma_af_a}_p^p$. Take expectations of both sides and apply Fubini's theorem: the left-hand side becomes $\kappa_p\norm{(\sum_a\abs{Wf_a}^2)^{1/2}}_p^p$ and the right-hand side $\norm{W}^p\kappa_p\norm{(\sum_a\abs{f_a}^2)^{1/2}}_p^p$.
+\end{proof}
+
+\begin{lemma}[Square functions]\label{lem:BG}
+There is $b_p\geq 1$ such that for every finite $L^p$-martingale on a probability space with values in a finite-dimensional complex space $\ell^2=\ell^2_M$, with differences $(d_j)$ including the initial term $d_0$, the following holds with $b_p$ independent of $M$, of the probability space, of the filtration and of the length of the martingale:
+\[
+b_p^{-1}\Bnorm{\sum_jd_j}_{L^p(\ell^2)}\le\Bnorm{\Bigl(\sum_j\norm{d_j}_{\ell^2}^2\Bigr)^{1/2}}_p\le b_p\Bnorm{\sum_jd_j}_{L^p(\ell^2)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the filtration $(\mathcal F_j)_{j=0}^J$ and signs $\varepsilon_j=\pm1$. On $L^p(\mathcal F_J)$ consider the linear operator
+\[
+W_\varepsilon=\varepsilon_0\,\E[\,\cdot\mid\mathcal F_0]+\sum_{j=1}^J\varepsilon_j\bigl(\E[\,\cdot\mid\mathcal F_j]-\E[\,\cdot\mid\mathcal F_{j-1}]\bigr),
+\]
+which maps $h=\sum_jd_j$, where $d_0=\E[h\mid\mathcal F_0]$ and $d_j=\E[h\mid\mathcal F_j]-\E[h\mid\mathcal F_{j-1}]$, to $\sum_j\varepsilon_jd_j$. For real $h$ the function $W_\varepsilon h$ is the last term of the martingale transform of the martingale $(\E[h\mid\mathcal F_j])_{j=0}^J$ by the constant multipliers $\varepsilon_j$. Burkholder's theorem on martingale transforms \cite{Burkholder}, in the form stated in \cite[Theorem 1.1.1]{Banuelos} (predictable multipliers bounded by $1$, the initial term included), gives $\norm{W_\varepsilon h}_p\le c\,\norm{h}_p$ with $c$ depending only on $p$; here we use that $\norm{\E[h\mid\mathcal F_j]}_p\le\norm{h}_p$ for all $j$. Since $W_\varepsilon$ commutes with complex conjugation, applying this to real and imaginary parts gives the bound $\beta_p=2c$ on complex $L^p(\mathcal F_J)$. By Lemma~\ref{lem:MZ}, applied to the coordinates of an $\ell^2_M$-valued function, the operator $W_\varepsilon$ acting coordinatewise has norm at most $\beta_p$ on $L^p(\ell^2)$. Since $W_\varepsilon^2=I$, this gives for every choice of signs
+\[
+\beta_p^{-1}\Bnorm{\sum_jd_j}_{L^p(\ell^2)}\le\Bnorm{\sum_j\varepsilon_jd_j}_{L^p(\ell^2)}\le\beta_p\Bnorm{\sum_jd_j}_{L^p(\ell^2)}.
+\]
+Now take $p$-th powers and average over independent uniformly distributed signs $\varepsilon_j$. By the Kahane--Khintchine inequalities \cite[Proposition 2.7]{vanNeerven} (a complex Banach space is also a real one), for vectors $v_j$ of a Banach space the norms $(\E\norm{\sum_j\varepsilon_jv_j}^p)^{1/p}$ and $(\E\norm{\sum_j\varepsilon_jv_j}^2)^{1/2}$ are comparable with constants depending only on $p$, and in $\ell^2$ we have $\E\norm{\sum_j\varepsilon_jv_j}_{\ell^2}^2=\sum_j\norm{v_j}_{\ell^2}^2$ by orthogonality of the signs. Applying this pointwise to $v_j=d_j(\omega)$ and integrating, we see that the average of $\norm{\sum_j\varepsilon_jd_j}_{L^p(\ell^2)}^p$ is comparable to $\norm{(\sum_j\norm{d_j}_{\ell^2}^2)^{1/2}}_p^p$ with constants depending only on $p$. This proves the lemma.
+\end{proof}
+
+Let $\rho_p$ be the norm on $L^p(\T)$ of the Riesz projection onto the frequencies $\ge0$; thus $\rho_p=1/\sin(\pi/p)\in[1,\infty)$ by the theorem quoted in the introduction. Let $\gelex$ be the lexicographic order on $\Z^n$, in which the first coordinate is the most significant, and let $>_{\lex}$ be the corresponding strict order. For $w\in\Z^n$ let $P_w$ be the multiplier with symbol $\one_{\{y\gelex w\}}$.
+
+\begin{lemma}\label{lem:lex}
+For all $n$ and $w\in\Z^n$ we have $P_wg=\chi_wP_0(\chi_{-w}g)$ and $\norm{P_w}_{L^p\to L^p}\le\rho_p$.
+\end{lemma}
+
+The boundedness is a special case of a theorem on compact abelian groups with ordered dual, \cite[Theorem 8.7.2]{Rudin}, which we know from the discussion after Corollary 4 in \cite{AOS}. We include a short proof, which also gives the constant $\rho_p$.
+
+\begin{proof}
+The first identity holds because the order is translation invariant: the symbol of $g\mapsto\chi_wP_0(\chi_{-w}g)$ at $y$ is $\one_{\{y-w\gelex0\}}=\one_{\{y\gelex w\}}$. Since multiplication by $\chi_{\pm w}$ is an isometry of $L^p$, it suffices to prove $\norm{P_0f}_p\le\rho_p\norm{f}_p$ for trigonometric polynomials $f$. Let $f$ have spectrum in $[-K,K]^n$ with an integer $K\ge1$, let $q=2K+1$ and let $v=(q^{n-1},\dots,q,1)\in\Z^n$. If $\abs{y}\le K$, $y\ne0$ and $y_i$ is the first nonzero coordinate of $y$, then
+\[
+\Bigl\lvert\sum_{l>i}y_lq^{n-l}\Bigr\rvert\le K\,\frac{q^{n-i}-1}{q-1}<q^{n-i}\le\abs{y_i}q^{n-i},
+\]
+so $y\cdot v=\sum_ly_lq^{n-l}$ is nonzero and has the sign of $y_i$. Thus for $y$ in the spectrum of $f$ we have $y\gelex0$ if and only if $y\cdot v\ge0$. For fixed $\theta\in\T^n$ the function
+\[
+s\mapsto f(\theta+sv)=\sum_y\hat f(y)\chi_y(\theta)e^{2\pi i s(y\cdot v)},\qquad s\in\T,
+\]
+is a trigonometric polynomial on $\T$, and its Riesz projection is therefore $s\mapsto(P_0f)(\theta+sv)$. Hence $\int_\T\abs{(P_0f)(\theta+sv)}^p\,ds\le\rho_p^p\int_\T\abs{f(\theta+sv)}^p\,ds$ for every $\theta$. Integrate over $\theta\in\T^n$ and use Fubini's theorem and the invariance of Haar measure under the translations $\theta\mapsto\theta+sv$: the left-hand side becomes $\norm{P_0f}_p^p$ and the right-hand side $\rho_p^p\norm{f}_p^p$.
+\end{proof}
+
+\section{The construction}\label{sec:construction}
+
+Fix $n,N\ge1$. The \emph{nodes} are certain integer sequences of length $0,\dots,n-1$, and the root is $\varnothing$. To every node $c$ we attach an integer $M_c\ge N$. A node $c$ of length less than $n-1$ has the children $(c,j)$, $\abs{j}\le M_c$. The nodes are visited in depth-first order: first a node, then the subtrees of its children $(c,j)$, taken in \emph{decreasing} order of $j$, from $M_c$ to $-M_c$. Let
+\[
+c_1=\varnothing,\ c_2,\ \dots,\ c_L
+\]
+be the resulting enumeration; we call $m$ the \emph{index} of the node $c_m$. Every descendant of a node has a larger index than the node itself, and the subtree of a node occupies a block of consecutive indices. Write $r_m=M_{c_m}$. We choose the integers $r_m$ and $R_m$ successively so that
+\begin{equation}\label{eq:scales}
+r_1=N,\qquad R_m\ge2^m\cdot16\,n\,r_m(2r_m+1)^n,\qquad r_{m+1}=R_m.
+\end{equation}
+This is legitimate, because which node is the $(m+1)$-st one depends only on $r_1,\dots,r_m$. The tree is finite, since it has bounded depth and finite branching. The sequence $(r_m)$ is increasing and $R_{m+1}\ge2R_m$. Define
+\begin{equation}\label{eq:A}
+A=\bigl\{x\in\Z^n:\ \abs{x_{i+1}}\le M_{x_{\le i}}\ \text{for } i=0,\dots,n-1\bigr\}.
+\end{equation}
+The conditions are read successively: those with smaller index guarantee that $x_{\le i}$ is a node (and $x_{\le0}=\varnothing$). Since $N\le M_c\le r_L$ for every node $c$, we have $[-N,N]^n\cap\Z^n\subset A\subset\{\abs{x}\le r_L\}$; in particular $A$ is finite.
+
+\begin{example}
+For $n=2$ the nodes are $\varnothing,\ (N),\ (N-1),\ \dots,\ (-N)$, and
+\[
+A=\{(x_1,x_2):\ \abs{x_1}\le N,\ \abs{x_2}\le M_{(x_1)}\},\qquad N\ll M_{(N)}\ll M_{(N-1)}\ll\dots\ll M_{(-N)}.
+\]
+\end{example}
+
+For $c=c_m$ of length $k$ put
+\begin{equation}\label{eq:H}
+\begin{split}
+H_m={}&\bigl\{x\in\Z^n:\ \exists\, 1\le i\le k:\ x_{<i}=c_{<i},\ -M_{c_{<i}}\le x_i<c_i\bigr\}\\
+&\cup\bigl\{x\in\Z^n:\ x_{\le k}=c,\ \abs{x_{k+1}}\le r_m\bigr\}.
+\end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:comb}
+Let $r_0=-1$ and $1\le m\le L$. If $r_{m-1}<\abs{x}<R_m$, then $x\in A$ if and only if $x\in H_m$.
+\end{lemma}
+
+\begin{proof}
+Write $c=c_m$ and let $k$ be its length.
+
+Suppose $x\in A$. For some $i$ we have $r_{m-1}<\abs{x_{i+1}}\le M_{x_{\le i}}$. Since $(r_l)$ is increasing, the node $x_{\le i}$ has index at least $m$. The node $v=x_{\le n-1}$ is equal to $x_{\le i}$ or is a descendant of it, so its index is at least $m$ too. If $v$ lies in the subtree of $c$ (including $c$ itself), then $x_{\le k}=c$ and $\abs{x_{k+1}}\le M_c=r_m$. Otherwise $v$ comes after the whole subtree of $c$. Since $v$ has length $n-1\ge k$ and does not lie in the subtree of $c$, we have $x_{\le k}\ne c$, so there is a first index $i\le k$ with $x_i\ne c_i$. The nodes $(c_{<i},x_i)$ and $(c_{<i},c_i)$ are children of the same node, $v$ lies in the subtree of the first and $c$ in the subtree of the second. As $v$ comes after $c$, the first child is visited after the second, and the order of the children gives $x_i<c_i$. Finally $x\in A$ gives $x_i\ge-M_{x_{<i}}=-M_{c_{<i}}$. In both cases $x\in H_m$.
+
+Conversely, let $x\in H_m$. We first show that there is $j\le n$ such that the conditions in \eqref{eq:A} with index smaller than $j$ hold (so that $x_{\le j}$ is a node if $j\le n-1$) and such that, if $j\le n-1$, the node $x_{\le j}$ has index greater than $m$. In the first case of \eqref{eq:H} take $j=i$: the prefix $x_{<i}=c_{<i}$ is a node, $-M_{c_{<i}}\le x_i<c_i\le M_{c_{<i}}$, so $x_{\le i}$ is a child of $c_{<i}$ which is visited after the child $c_{\le i}$, hence after the whole subtree of $c_{\le i}$, which contains $c$. In the second case take $j=k+1$: the prefix $x_{\le k}=c$ is a node and $\abs{x_{k+1}}\le r_m=M_c$, so the conditions with index at most $k$ hold, and if $k+1\le n-1$ then $x_{\le k+1}$ is a child of $c$. If $j=n$, we are done. Otherwise $m<L$ and we proceed by induction on $l=j,\dots,n-1$: if $x_{\le l}$ is a node of index greater than $m$, then $M_{x_{\le l}}\ge r_{m+1}=R_m>\abs{x}\ge\abs{x_{l+1}}$, so the condition with index $l$ in \eqref{eq:A} holds, and if $l+1\le n-1$ then $x_{\le l+1}$ is a child of $x_{\le l}$ and has index greater than $m$ as well. Thus $x\in A$. (For $m=L$ no node has index greater than $L$, so the argument shows that the first set in \eqref{eq:H} is empty and that $k=n-1$.)
+\end{proof}
+
+\section{Separating the scales}
+
+Let $\Phi_l$, $1\le l\le L$, be convolution on $\T^n$ with the product of Fejér kernels with symbol $\prod_{i=1}^n(1-\abs{x_i}/R_l)_+$. The kernel is a symmetric probability density. Put
+\[
+U_m=\prod_{l=m}^L\Phi_l^2\quad(1\le m\le L),\qquad U_m=0\quad(m\le0),
+\]
+\[
+D_m=U_m-U_{m-1}\quad(1\le m\le L),\qquad D_0=D_{L+1}=0,\qquad\widetilde D_m=D_{m-1}+D_m+D_{m+1}.
+\]
+All these operators are Fourier multipliers and commute. The symbol of $\Phi_l$ takes values in $[0,1]$, hence so does the symbol of $U_m$, and $U_{m-1}=\Phi_{m-1}^2U_m\le U_m$ for $2\le m\le L$. The symbols satisfy
+\begin{enumerate}
+\item[(a)] $0\le D_m\le1$ and $0\le\widetilde D_m\le1$, because $0\le U_{m-1}\le U_m\le1$ and, by telescoping, $\widetilde D_m=U_{\min(m+1,L)}-U_{m-2}$ for $1\le m\le L$;
+\item[(b)] $U_m(x)=0$ if $1\le m\le L$ and $\abs{x}\ge R_m$, because the symbol of $\Phi_m$ vanishes there; consequently $D_m(x)=0$ for $\abs{x}\ge R_m$, since $R_{m-1}<R_m$;
+\item[(c)] $1-U_m(x)\le\sum_{l\ge m}2n\abs{x}/R_l\le4n\abs{x}/R_m$ for $1\le m\le L$. The first inequality follows from $1-\prod_j(1-t_j)\le\sum_jt_j$ for $t_j\in[0,1]$, applied to the $2n$ factors $(1-\abs{x_i}/R_l)_+=1-\min(1,\abs{x_i}/R_l)$ of each $\Phi_l^2$, and the second from $R_{l+1}\ge2R_l$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:scales}
+For all $f\in L^p(\T^n)$ and all $g_1,\dots,g_L\in L^p(\T^n)$,
+\[
+\Bnorm{\Bigl(\sum_{m=1}^L\abs{D_mf}^2\Bigr)^{1/2}}_p\le b_p\norm{f}_p,\qquad
+\Bnorm{\sum_{m=1}^LD_mg_m}_p\le b_{p'}\Bnorm{\Bigl(\sum_{m=1}^L\abs{g_m}^2\Bigr)^{1/2}}_p.
+\]
+\end{lemma}
+
+\begin{proof}
+We use the probabilistic construction behind Rota's dilation theorem \cite{Rota} (see \cite[Remark 10.3]{JLMX} for a statement of that theorem); the argument below is self-contained. Let $Z_0$ be uniformly distributed on $\T^n$ and let $\xi_l$ have the kernel of $\Phi_l$ as its density, with $Z_0,\xi_1,\dots,\xi_L$ independent. Put $Z_j=Z_{j-1}+\xi_{L-j+1}$ for $1\le j\le L$ and
+\[
+\cG_j=\sigma(Z_j,Z_{j+1},\dots,Z_L)=\sigma(Z_j,\xi_{L-j},\dots,\xi_1).
+\]
+These $\sigma$-algebras decrease as $j$ increases. By translation invariance of Haar measure, $Z_j$ is uniformly distributed and independent of $(\xi_1,\dots,\xi_L)$. Therefore
+\[
+Z_j,\qquad \xi_L+\dots+\xi_{L-j+1},\qquad(\xi_{L-j},\dots,\xi_1)
+\]
+are jointly independent. Since $Z_0=Z_j-(\xi_L+\dots+\xi_{L-j+1})$ and the kernels are symmetric,
+\[
+\E[f(Z_0)\mid\cG_j]=(\Phi_L\cdots\Phi_{L-j+1}f)(Z_j),\qquad
+\E[u(Z_j)\mid Z_0]=(\Phi_L\cdots\Phi_{L-j+1}u)(Z_0).
+\]
+Let $Jf=f(Z_0)$, which is an isometry, and let $J^*=\E[\,\cdot\mid Z_0]$, where functions of $Z_0$ are identified with functions on $\T^n$. Taking $j=L-m+1$ we get $U_m=J^*\,\E[\,\cdot\mid\cG_{L-m+1}]\,J$ for $1\le m\le L$, and the $\sigma$-algebras $\cG_{L-m+1}$ increase with $m$. Hence $D_mf=J^*\delta_m$, where $\delta_1=\E[Jf\mid\cG_L]$ is the initial term and $\delta_m=\E[Jf\mid\cG_{L-m+1}]-\E[Jf\mid\cG_{L-m+2}]$, $2\le m\le L$, are the differences of the martingale $(\E[Jf\mid\cG_{L-m+1}])_{m=1}^L$, whose last term is $\sum_m\delta_m=\E[Jf\mid\cG_1]$. Conditional expectation is a contraction on $L^p(\ell^2)$, because $\norm{\E[V\mid\mathcal G]}_{\ell^2}\le\E[\norm{V}_{\ell^2}\mid\mathcal G]$. Using this for $J^*$, then Lemma~\ref{lem:BG} (with $M=1$), and then the contractivity of $\E[\,\cdot\mid\cG_1]$ on $L^p$, we get
+\[
+\Bnorm{\Bigl(\sum_m\abs{D_mf}^2\Bigr)^{1/2}}_p\le\Bnorm{\Bigl(\sum_m\abs{\delta_m}^2\Bigr)^{1/2}}_p\le b_p\norm{\E[Jf\mid\cG_1]}_p\le b_p\norm{f}_p.
+\]
+For the second inequality let $h\in L^{p'}(\T^n)$. The symbols $D_m$ are real, so $\int(D_mg_m)\bar h=\int g_m\overline{D_mh}$, and by the Cauchy--Schwarz and H\"older inequalities and the first inequality for the exponent $p'$,
+\[
+\Bigl\lvert\int\Bigl(\sum_mD_mg_m\Bigr)\bar h\Bigr\rvert\le\Bnorm{\Bigl(\sum_m\abs{g_m}^2\Bigr)^{1/2}}_p\Bnorm{\Bigl(\sum_m\abs{D_mh}^2\Bigr)^{1/2}}_{p'}\le b_{p'}\Bnorm{\Bigl(\sum_m\abs{g_m}^2\Bigr)^{1/2}}_p\norm{h}_{p'}.
+\]
+Taking the supremum over $h$ with $\norm{h}_{p'}\le1$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:shells}
+We have
+\[
+T_A=\sum_{m=1}^L\widetilde D_m\,T_{H_m}\,D_m+\cR,\qquad\norm{\cR}_{L^p\to L^p}\le1\quad\text{for all }p.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{m=1}^LD_m=U_L$, the symbol of $\cR$ is
+\[
+e=\one_A(1-U_L)-\sum_{m=1}^L\bigl(\widetilde D_m\one_{H_m}-\one_A\bigr)D_m.
+\]
+Put $\eta_m=4nr_m/R_m$. By \eqref{eq:scales}, $\eta_m(2r_m+1)^n\le2^{-m}/4$. By (a) the numbers $\widetilde D_m\one_{H_m}$ and $\one_A$ lie in $[0,1]$, so the $m$-th summand has absolute value at most $D_m$, and by (b) it vanishes for $\abs{x}\ge R_m$. It remains to consider two ranges.
+
+\emph{The range $\abs{x}\le r_{m-1}$} (nonempty only for $m\ge2$). Here $D_m\le1-U_{m-1}\le\eta_{m-1}$ by (c).
+
+\emph{The range $r_{m-1}<\abs{x}<R_m$.} Here $\one_{H_m}(x)=\one_A(x)$ by Lemma~\ref{lem:comb}, so the summand equals $(\widetilde D_m-1)\one_AD_m$; it vanishes unless $x\in A$, and its absolute value is at most $1-\widetilde D_m(x)$. Moreover $\widetilde D_m=U_{\min(m+1,L)}-U_{m-2}$ by (a), and $U_{m-2}(x)=0$: for $m\le2$ by definition, and for $m\ge3$ by (b), since $\abs{x}>r_{m-1}=R_{m-2}$. Hence the absolute value of the summand is at most $1-U_{\min(m+1,L)}(x)$, which is estimated by (c). If $m<L$, this is at most $\eta_{m+1}$, because $\abs{x}<R_m=r_{m+1}$. If $m=L$, it is at most $\eta_L$, because $x\in A$ implies $\abs{x}\le r_L$.
+
+Finally, $\one_A(1-U_L)\le\eta_L$, and this function is supported in $\{\abs{x}\le r_L\}$. In all these estimates a bound $\eta_j$ is used only on a subset of $\{\abs{x}\le r_j\}$, which has $(2r_j+1)^n$ points, and each $j$ occurs at most three times. Therefore $\sum_x\abs{e(x)}\le3\sum_j2^{-j}/4\le1$. The norm of a multiplier is at most the $\ell^1$ norm of its symbol.
+\end{proof}
+
+\section{The main estimate}
+
+\begin{proposition}\label{prop:main}
+Let $v_p=4\rho_pb_p^2$. For all trigonometric polynomials $g_1,\dots,g_L$ on $\T^n$,
+\[
+\Bnorm{\Bigl(\sum_{m=1}^L\abs{T_{H_m}g_m}^2\Bigr)^{1/2}}_p\le v_p\Bnorm{\Bigl(\sum_{m=1}^L\abs{g_m}^2\Bigr)^{1/2}}_p.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: recentering.} Let $\hat c_m\in\Z^n$ be $c_m$ extended by zeros, and let $h_m=\chi_{-\hat c_m}g_m$. Then
+\[
+\abs{h_m}=\abs{g_m},\qquad\abs{T_{H_m}g_m}=\abs{T_{H_m-\hat c_m}h_m}.
+\]
+For $y\in\Z^n\setminus\{0\}$ let $i(y)$ be the index of its first nonzero coordinate. Let $c=c_m$ have length $k$. By \eqref{eq:H},
+\begin{equation}\label{eq:centered}
+H_m-\hat c_m=\{0\}\cup\bigl\{y\ne0:\ y_{i(y)}\in J^m_{i(y)}\bigr\},
+\end{equation}
+where
+\[
+J^m_i=\begin{cases}
+[-M_{c_{<i}}-c_i,\,-1]\cap\Z,& i\le k\quad(\text{possibly empty}),\\
+([-r_m,r_m]\cap\Z)\setminus\{0\},& i=k+1,\\
+\Z\setminus\{0\},& i>k+1.
+\end{cases}
+\]
+
+\emph{Step 2: one filtration for all $m$.} Let $d_i$, $1\le i\le n$, be the multiplier with symbol $\one_{\{y\ne0,\ i(y)=i\}}$, and let $d_\infty$ be integration over $\T^n$. Then
+\[
+d_i=\E[\,\cdot\mid\theta_i,\dots,\theta_n]-\E[\,\cdot\mid\theta_{i+1},\dots,\theta_n],
+\]
+so $d_\infty$ and $d_n,d_{n-1},\dots,d_1$ give the initial term and the differences of a martingale for the filtration $\sigma(\theta_i,\dots,\theta_n)$, which increases as $i$ decreases. The filtration does not depend on $m$, and $d_\infty+d_n+\dots+d_1$ is the identity. Applying Lemma~\ref{lem:BG} on the probability space $\T^n$ to the martingale generated by an $\ell^2_L$-valued function $F=(F_m)_{m=1}^L\in L^p(\T^n;\ell^2_L)$, whose last term is $F$, we get
+\begin{equation}\label{eq:sq}
+b_p^{-1}\norm{F}_{L^p(\ell^2)}\le\Bnorm{\Bigl(\sum_{i,m}\abs{d_iF_m}^2\Bigr)^{1/2}}_p\le b_p\norm{F}_{L^p(\ell^2)},
+\end{equation}
+where $i$ runs over $\{1,\dots,n,\infty\}$. For $F_m=T_{H_m-\hat c_m}h_m$, formula \eqref{eq:centered} gives
+\[
+d_iF_m=Q^m_id_ih_m\quad(1\le i\le n),\qquad d_\infty F_m=d_\infty h_m,
+\]
+where $Q^m_i$ is the multiplier with symbol $\one_{\{y_i\in J^m_i\}}$. Indeed, $0\in H_m-\hat c_m$, and by \eqref{eq:centered} the symbol of $d_iT_{H_m-\hat c_m}$ at $y$ is equal to $1$ if $y\ne0$, $i(y)=i$ and $y_i\in J^m_i$, and to $0$ otherwise.
+
+\emph{Step 3: every wall is a modulation of one operator.} Let $K\ge1$ be an integer larger than the absolute values of all coordinates of all points in the spectra of $h_1,\dots,h_L$. If $y$ belongs to one of these spectra and $i(y)=i$, then for every $\alpha\in\Z$
+\begin{equation}\label{eq:wall}
+y_i\ge\alpha\quad\Longleftrightarrow\quad y\gelex w(i,\alpha):=(0,\dots,0,\alpha,-K,\dots,-K),
+\end{equation}
+where $\alpha$ is in the $i$-th place. Indeed, the first $i-1$ coordinates of both vectors vanish; if $y_i\ne\alpha$, the comparison is decided at the $i$-th place, and if $y_i=\alpha$, then either $i=n$ and $y=w(i,\alpha)$, or $y_{i+1}>-K$ and $y>_{\lex}w(i,\alpha)$. Moreover, every $y\in\Z^n$ with $\abs{y}<K$, in particular $y=0$ and every $y$ in these spectra, satisfies $y\gelex w_*:=(-K,\dots,-K)$, because $y_1>-K$.
+
+The spectrum of $d_ih_m$, $1\le i\le n$, consists of points $y$ of the spectrum of $h_m$ with $i(y)=i$. For integers $\alpha\le\beta$ we have $\one_{\{\alpha\le y_i\le\beta\}}=\one_{\{y_i\ge\alpha\}}-\one_{\{y_i\ge\beta+1\}}$, so by \eqref{eq:wall} the truncation of $d_ih_m$ to $\{\alpha\le y_i\le\beta\}$ equals $P_{w(i,\alpha)}d_ih_m-P_{w(i,\beta+1)}d_ih_m$. The set $J^m_i$ is empty, or equal to $\Z\setminus\{0\}$, or a union of at most two finite intervals of integers. In the second case $Q^m_id_ih_m=d_ih_m=P_{w_*}d_ih_m$, and also $d_\infty h_m=P_{w_*}d_\infty h_m$. Hence for every pair $(i,m)$ with $i\in\{1,\dots,n,\infty\}$ we can write
+\[
+Q^m_id_ih_m=\sum_{s=1}^4\tau^s_{i,m}P_{w^s_{i,m}}d_ih_m,\qquad\tau^s_{i,m}\in\{-1,0,1\},\quad w^s_{i,m}\in\Z^n,
+\]
+where for $i=\infty$ the left-hand side is understood as $d_\infty h_m$. By Lemma~\ref{lem:lex}, $\abs{P_wg}=\abs{P_0(\chi_{-w}g)}$. For each $s$, Lemma~\ref{lem:MZ}, applied to the operator $P_0$ (of norm at most $\rho_p$) and to the family $(\chi_{-w^s_{i,m}}d_ih_m)$ indexed by the pairs $(i,m)$, gives
+\[
+\Bnorm{\Bigl(\sum_{i,m}\abs{\tau^s_{i,m}P_{w^s_{i,m}}d_ih_m}^2\Bigr)^{1/2}}_p\le\rho_p\Bnorm{\Bigl(\sum_{i,m}\abs{d_ih_m}^2\Bigr)^{1/2}}_p.
+\]
+Summing over $s$ and using the triangle inequality in $L^p(\ell^2)$, we get
+\[
+\Bnorm{\Bigl(\sum_{i\le n,\,m}\abs{Q^m_id_ih_m}^2+\sum_m\abs{d_\infty h_m}^2\Bigr)^{1/2}}_p
+\le4\rho_p\Bnorm{\Bigl(\sum_{i,m}\abs{d_ih_m}^2\Bigr)^{1/2}}_p.
+\]
+By Step 2 the left-hand side is $\norm{(\sum_{i,m}\abs{d_iF_m}^2)^{1/2}}_p$. Combining this with \eqref{eq:sq}, used once for $F$ (left inequality) and once for $(h_m)_m$ in place of $F$ (right inequality), we obtain
+\[
+\norm{F}_{L^p(\ell^2)}\le4\rho_pb_p^2\,\norm{(h_m)_m}_{L^p(\ell^2)},
+\]
+which is the claim, since $\abs{F_m}=\abs{T_{H_m}g_m}$ and $\abs{h_m}=\abs{g_m}$.
+\end{proof}
+
+\begin{remark}
+The constant does not grow with $n$ for the following reason. Up to $n$ walls of $H_m$ are present at the same scale, but after recentering the wall in direction $i$ acts only on the $i$-th difference $d_ih_m$ of one martingale. The contributions of the $n$ directions are thus added in $\ell^2$ inside a single square function. Walls in many independent directions acting on the \emph{same} function would lead to unbounded norms, as the example of the box shows.
+\end{remark}
+
+\section{Proofs of the theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sets}]
+Let $f$ be a trigonometric polynomial on $\T^n$. We apply the second inequality of Lemma~\ref{lem:scales} to each of the three parts of $\widetilde D_m=D_{m-1}+D_m+D_{m+1}$; for the parts $D_{m\pm1}$ we apply it to the shifted family $(g_{m\mp1})_m$, completed by zero, and recall that $D_0=D_{L+1}=0$. This gives for all $g_1,\dots,g_L\in L^p(\T^n)$
+\[
+\Bnorm{\sum_m\widetilde D_mg_m}_p\le3b_{p'}\Bnorm{\Bigl(\sum_m\abs{g_m}^2\Bigr)^{1/2}}_p.
+\]
+The functions $D_mf$ and $T_{H_m}D_mf$ are trigonometric polynomials. Using Lemma~\ref{lem:shells}, the last bound with $g_m=T_{H_m}D_mf$, Proposition~\ref{prop:main} with $g_m=D_mf$, and the first inequality of Lemma~\ref{lem:scales}, we get
+\begin{align*}
+\norm{T_Af}_p
+&\le\norm{f}_p+3b_{p'}\Bnorm{\Bigl(\sum_m\abs{T_{H_m}D_mf}^2\Bigr)^{1/2}}_p\\
+&\le\norm{f}_p+3b_{p'}v_p\Bnorm{\Bigl(\sum_m\abs{D_mf}^2\Bigr)^{1/2}}_p
+\le(1+3b_{p'}v_pb_p)\norm{f}_p.
+\end{align*}
+Thus $C_p=1+12\,\rho_p\,b_{p'}\,b_p^3$ is admissible; it does not depend on $n$, $N$, $L$ or the scales. The set $A$ is finite, so $T_A$ is bounded on $L^p(\T^n)$ and the estimate extends from trigonometric polynomials to $L^p(\T^n)$ by density. The set $A$ was constructed without reference to $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:basis}]
+We regard $\Z^n$ as a subgroup of $\Z^{(\infty)}$ by adding zeros, and functions on $\T^n$ as functions on $\T^m$, $m>n$, or on $\T^\infty$ which depend only on the first $n$ variables. For $y\in\Z^{(\infty)}$ the character is $\chi_y(\theta)=e^{2\pi i\sum_jy_j\theta_j}$ and $\hat f(y)=\int f\overline{\chi_y}$; for a finite set $F\subset\Z^{(\infty)}$ we put $T_Ff=\sum_{y\in F}\hat f(y)\chi_y$. Let $E_n$ be the average over the variables with indices greater than $n$. It is a contraction of $L^p$ onto the subspace $L^p(\T^n)$, and $\widehat{E_nf}(y)=\hat f(y)$ for $y\in\Z^n$ by Fubini's theorem. Hence, if $F\subset\Z^n$ is finite, then $T_F=T_FE_n$ on $L^p(\T^m)$, $m>n$, and on $L^p(\T^\infty)$, and the norm of $T_F$ on each of these spaces is equal to its norm $\norm{F}_p$ on $L^p(\T^n)$.
+
+Put $F_0=\varnothing$. By Theorem~\ref{thm:sets}, applied in dimension $k+1$ with $N\ge k+1$ so large that $F_k\subset[-N,N]^{k+1}$, we can choose inductively finite sets $F_1\subset F_2\subset\cdots$ such that for all $k\ge0$
+\[
+F_{k+1}\subset\Z^{k+1},\qquad F_{k+1}\supset F_k\cup\bigl([-k-1,k+1]^{k+1}\cap\Z^{k+1}\bigr),\qquad\norm{F_{k+1}}_p\le C_p\quad(1<p<\infty).
+\]
+Then $\bigcup_kF_k=\Z^{(\infty)}$, because every $y\in\Z^{(\infty)}$ lies in $[-k-1,k+1]^{k+1}\cap\Z^{k+1}$ for large $k$. The blocks $F_{k+1}\setminus F_k$ are finite and pairwise disjoint. We enumerate $\Z^{(\infty)}$, and thereby the characters, block by block, first the elements of $F_1\setminus F_0$, then those of $F_2\setminus F_1$, and so on, and we order each block $F_{k+1}\setminus F_k$ increasingly in the lexicographic order of $\Z^{k+1}$. The $j$-th partial sum operator $S_j$ is $T_G$, where $G$ is the set of the first $j$ elements. If the $j$-th element $a$ lies in the block $F_{k+1}\setminus F_k$, then $G=F_k\cup\{x\in F_{k+1}\setminus F_k:\ x\lelex a\}$, so the symbol of $S_j$ is
+\[
+\one_{F_k}+(\one_{F_{k+1}}-\one_{F_k})\,\one_{\{x\lelex a\}},\qquad a\in\Z^{k+1}.
+\]
+The multiplier with symbol $\one_{\{x\lelex a\}}$ has norm at most $\rho_p$ on $L^p(\T^{k+1})$. This follows from Lemma~\ref{lem:lex}, because $x\lelex a$ if and only if $-x\gelex-a$, and $\theta\mapsto-\theta$ induces an isometry of $L^p$ which replaces $\hat f(x)$ by $\hat f(-x)$. On $L^p(\T^{k+1})$ the operator $S_j$ is therefore the sum of $T_{F_k}$ and of the composition of $T_{F_{k+1}}-T_{F_k}$ with this multiplier, so its norm there is at most $C_p+2C_p\rho_p$. By the first paragraph of the proof, the same bound holds on $L^p(\T^\infty)$. Hence all partial sum operators have norm at most $C_p+2C_p\rho_p$ on $L^p(\T^\infty)$.
+
+If $f$ is a trigonometric polynomial on $\T^\infty$, then $S_jf=f$ as soon as the first $j$ elements contain the spectrum of $f$. Trigonometric polynomials are dense in $L^p(\T^\infty)$ (by the Stone--Weierstrass theorem they are uniformly dense in the continuous functions, which are dense in $L^p$), and the operators $S_j$ are uniformly bounded, so $S_jf\to f$ in $L^p$ for every $f\in L^p(\T^\infty)$. The expansion is unique: if a series $\sum_l\alpha_l\chi_{y_l}$ in the given enumeration $(y_l)$ converges to $f$ in $L^p$, then applying the continuous functional $u\mapsto\hat u(y_l)$ we get $\alpha_l=\hat f(y_l)$. Thus the characters in this enumeration form a Schauder basis of $L^p(\T^\infty)$. The enumeration does not depend on $p$.
+\end{proof}
+
+\begin{remark}
+Conversely, Theorem~\ref{thm:basis} implies Theorem~\ref{thm:sets}. Suppose that the characters, in some enumeration $(\chi_{y_l})_{l\ge1}$, form a Schauder basis of $L^p(\T^\infty)$ for every $1<p<\infty$. Fix $p$. As in the last proof, continuity of the Fourier coefficients shows that the coefficients of the expansion of $f$ are $\hat f(y_l)$, so the $j$-th partial sum operator is $T_{G_j}$ with $G_j=\{y_1,\dots,y_j\}$. These operators are bounded and converge pointwise on $L^p(\T^\infty)$, so by the Banach--Steinhaus theorem $B_p=\sup_j\norm{T_{G_j}}<\infty$. Every element of $\Z^{(\infty)}$ occurs among the $y_l$, so every box $[-N,N]^n\cap\Z^n$ is contained in some $G_j$. For functions $f$ of the first $n$ variables $\hat f(y)=0$ unless $y\in\Z^n$, so $T_{G_j}f=T_{G_j\cap\Z^n}f$; hence the finite set $A=G_j\cap\Z^n$ contains the box and satisfies $\norm{A}_p\le B_p$. The set $A$ depends only on the box and on the enumeration, not on $p$.
+\end{remark}
+
+\subsection*{Acknowledgements and use of AI}
+The construction and the proof were produced with the AI system Claude (Anthropic).
+
+\begin{thebibliography}{99}
+
+\bibitem{AOS}
+A.~Aleman, J.-F.~Olsen, E.~Saksman,
+\emph{Fourier multipliers for Hardy spaces of Dirichlet series},
+Int. Math. Res. Not. IMRN \textbf{2014}, no.~16, 4368--4378;
+\href{https://arxiv.org/abs/1210.4292}{arXiv:1210.4292} (theorem numbers refer to the arXiv version).
+
+\bibitem{Banuelos}
+R.~Ba\~nuelos,
+\emph{The foundational inequalities of D.~L.~Burkholder and some of their ramifications},
+preprint, \href{https://arxiv.org/abs/1012.4850}{arXiv:1012.4850v2}.
+
+\bibitem{Burkholder}
+D.~L.~Burkholder,
+\emph{Martingale transforms},
+Ann. Math. Statist. \textbf{37} (1966), 1494--1504.
+[Not consulted; the result is quoted from \cite{Banuelos}.]
+
+\bibitem{ChenHong}
+D.~Chen, G.~Hong,
+\emph{Vector-valued partial sums on unbounded Vilenkin systems},
+preprint, \href{https://arxiv.org/abs/2609.22714}{arXiv:2609.22714}.
+
+\bibitem{FuLi}
+X.~Fu, D.~Li,
+\emph{On the contractivity of the Riesz projection},
+preprint, \href{https://arxiv.org/abs/2609.08603}{arXiv:2609.08603}.
+
+\bibitem{HollenbeckVerbitsky}
+B.~Hollenbeck, I.~E.~Verbitsky,
+\emph{Best constants for the Riesz projection},
+J. Funct. Anal. \textbf{175} (2000), 370--392.
+[Not consulted; the result is quoted from \cite{FuLi}.]
+
+\bibitem{JLMX}
+M.~Junge, C.~Le Merdy, Q.~Xu,
+\emph{$H^\infty$ functional calculus and square functions on noncommutative $L^p$-spaces},
+preprint, \href{https://arxiv.org/abs/math/0601645}{arXiv:math/0601645v1}.
+
+\bibitem{MZ}
+J.~Marcinkiewicz, A.~Zygmund,
+\emph{Quelques in\'egalit\'es pour les op\'erations lin\'eaires},
+Fund. Math. \textbf{32} (1939), 115--121.
+
+\bibitem{vanNeerven}
+J.~van Neerven,
+\emph{$\gamma$-Radonifying operators -- a survey},
+preprint, \href{https://arxiv.org/abs/0911.3788}{arXiv:0911.3788v2}.
+
+\bibitem{OST}
+B.~Ozbekbay, F.~Sukochev, K.~Tulenov,
+\emph{Trigonometric bases in noncommutative $L_p(\T^d_\theta)$ spaces and associated partial sum operators},
+preprint, \href{https://arxiv.org/abs/2606.19360}{arXiv:2606.19360}.
+
+\bibitem{Pelczynski}
+A.~Pe\l czy\'nski,
+\emph{Selected problems on the structure of complemented subspaces of Banach spaces},
+in: Methods in Banach Space Theory, London Math. Soc. Lecture Note Ser. \textbf{337}, Cambridge Univ. Press, 2006, 341--354.
+[Not consulted; Problem 5.1 is quoted from \cite{RWZ}.]
+
+\bibitem{RWZ}
+B.~Randrianantoanina, M.~Wojciechowski, P.~Zatitskii,
+\emph{On the relations between Auerbach or almost Auerbach Markushevich systems and Schauder bases},
+preprint, \href{https://arxiv.org/abs/2401.00612}{arXiv:2401.00612v3}.
+
+\bibitem{Rota}
+G.-C.~Rota,
+\emph{An ``alternierende Verfahren'' for general positive operators},
+Bull. Amer. Math. Soc. \textbf{68} (1962), 95--102.
+[Not consulted; known only through \cite{JLMX}.]
+
+\bibitem{RubioDeFrancia}
+J.~L.~Rubio de Francia,
+\emph{Convergencia de series de Fourier de infinitas variables},
+Pub. Mat. UAB \textbf{21} (1980), 237--241.
+
+\bibitem{Rudin}
+W.~Rudin,
+\emph{Fourier Analysis on Groups},
+Interscience, New York, 1962.
+[Not consulted; Theorem 8.7.2 is quoted from \cite{AOS}.]
+
+\bibitem{Young}
+W.-S.~Young,
+\emph{Mean convergence of generalized Walsh--Fourier series},
+Trans. Amer. Math. Soc. \textbf{218} (1976), 311--320.
+[Not consulted; the result is quoted from the introduction of \cite{ChenHong}.]
+
+\end{thebibliography}
+
+\end{document}
