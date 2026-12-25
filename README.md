@@ -83,7 +83,7 @@ Lean `v4.38.0-rc2` and Mathlib `v4.38.0-rc2` (commit `3b556f815b813d7d43e156c4ff
    lake build
    ```
 
-`lake exe cache get` downloads a compiled Mathlib (several gigabytes). Without it Mathlib is compiled from source, which takes hours. Do not run `lake update`, because it changes the pinned versions.
+`lake exe cache get` downloads a compiled Mathlib (several gigabytes). Without it Mathlib is compiled from source, which takes hours. Do not run `lake update`, because it changes the pinned versions. On Windows, clone into a directory whose path has at most about 60 characters; otherwise some Mathlib files exceed the 260-character path limit and the build fails.
 
 The build should end with `Build completed successfully`. It also prints the axioms used by thirteen main results; each line should list only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean. The project contains no `sorry`, `native_decide` or additional axioms. Style warnings are expected.
 
@@ -95,7 +95,7 @@ lake env leanchecker --from-export export.ndjson
 lake env con-leche export.ndjson
 ```
 
-`leanchecker` runs Lean's default kernel on the exported proofs, and `con-leche` is a separate checker distributed with Lean. Both accepted the export of the thirteen results for the version in this repository.
+`leanchecker` runs Lean's default kernel on the exported proofs, and `con-leche` is a separate checker distributed with Lean. Both accepted the export of the thirteen results for the version in this repository. Check that the export succeeded: `leanchecker` also accepts an empty file, while `con-leche` prints the number of declarations it checked, which should be about 58,000.
 
 ## How the paper was checked
 
