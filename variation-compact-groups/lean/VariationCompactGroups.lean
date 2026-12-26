@@ -1,0 +1,3 @@
+import VariationCompactGroups.CompactVariation.Main
+import VariationCompactGroups.CompactVariation.Necessity
+import VariationCompactGroups.CompactVariation.Checks

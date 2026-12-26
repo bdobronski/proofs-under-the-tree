@@ -1,0 +1,669 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{165mm}
+\setlength{\textheight}{241mm}
+\setlength{\oddsidemargin}{-2.9mm}
+\setlength{\evensidemargin}{-2.9mm}
+\setlength{\topmargin}{-6mm}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{5em}
+\hyphenpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\czesc}[1]{\par\bigskip\medskip\begin{center}\bfseries\large #1\end{center}\smallskip}
+\newcommand{\akapit}[1]{\par\medskip\noindent\textbf{#1}}
+\newcommand{\dowod}{\par\smallskip\noindent\emph{Proof.} }
+\newcommand{\koniec}{\hfill$\square$\par\smallskip}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Bnorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\W}{\mathcal W}
+\title[Variation of Fourier sums on compact abelian groups]{Variation of Fourier partial sums on compact abelian groups:\\ the full range of exponents}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+For every infinite compact metrizable abelian group we construct one enumeration of all its characters such that the strong $r$-variation of the Fourier partial sums is bounded on $L^p$ for all $1<p<\infty$ and $\max(2,p')<r<\infty$, with constants independent of the group; consequently the partial sums converge almost everywhere. No enumeration has this property for any other $1\le r<\infty$. Analogous statements hold for finite groups, with uniform constants inside the range and divergence of the best constants outside it. The text was written by AI systems and has not been checked by a human expert.
+\end{abstract}
+\maketitle
+
+\par\noindent\textbf{Authorship and verification.} The mathematics and the text were produced by AI systems, Claude (Anthropic) and OpenAI Codex; the division of work is described at the end. As of December 26, 2026 no human expert has verified the proofs, and the novelty of the results has not been established.
+
+\czesc{Theorems and plan of the proof}
+
+Throughout, $G$ is a compact metrizable abelian group with Haar measure $\mu$ of total mass one, and $\Gamma=\widehat G$ is its (countable, discrete) dual, written additively. For $\gamma\in\Gamma$ we denote by $\chi_\gamma$ the corresponding character, and $\widehat f(\gamma)=\int_Gf\,\overline{\chi_\gamma}\,d\mu$. For $1<p<\infty$ let $p'=p/(p-1)$. For $1\le r<\infty$ and a sequence $z$ of complex numbers on a linearly ordered set $I$ we put
+\[V^r(z_t:t\in I)=\sup_{t_0<\dots<t_J}\Big(\sum_{j=1}^J\abs{z_{t_j}-z_{t_{j-1}}}^r\Big)^{1/r};\]
+the supremum is over all finite lists, and an empty sum is allowed. An \emph{enumeration} of $\Gamma$ is an arrangement of all characters, each exactly once, in a sequence (finite of length $\abs\Gamma$, or infinite). $S_mf$ is the Fourier sum over the first $m$ characters of this sequence, $S_0f=0$. A pair $(p,r)$ is \emph{admissible} if $1<p<\infty$ and $\max(2,p')<r<\infty$. We consider the estimate
+\begin{equation}\tag{$\ast$}
+\norm{V^r(S_mf:m\ge0)}_{L^p(G)}\le C\norm f_{L^p(G)}\qquad(f\in L^p(G)).
+\end{equation}
+
+\akapit{Theorem A (infinite groups).} \emph{Let $G$ be infinite (equivalently, $\Gamma$ infinite). {\rm (i)} There is one enumeration of $\Gamma$ for which $(\ast)$ holds for every admissible pair $(p,r)$ with a constant $C=C_{p,r}$ independent of $G$. For this enumeration and every $f\in L^p(G)$, $1<p<\infty$, the sums $S_mf$ converge to $f$ almost everywhere and in $L^p(G)$. {\rm (ii)} If $1<p<\infty$, $1\le r<\infty$ and $r\le\max(2,p')$, then for no enumeration of $\Gamma$ is there a finite constant $C$ (even depending on $G$, $p$, $r$ and the enumeration) with which $(\ast)$ holds.}
+
+\akapit{Theorem B (finite groups).} \emph{{\rm (i)} For every finite abelian group there is one enumeration of its dual for which $(\ast)$ holds for every admissible pair with a constant $C_{p,r}$ independent of the group. {\rm (ii)} Let $1<p<\infty$, $1\le r\le\max(2,p')$, let $G_1,G_2,\dots$ be finite abelian groups with $\abs{G_n}\to\infty$, and let an arbitrary enumeration of the dual be chosen on each. Then the smallest constants in $(\ast)$ for $G_n$ tend to infinity.}
+
+\akapit{Relation to the literature.} On the circle with the natural order of frequencies the full range of exponents is due to Oberlin, Seeger, Tao, Thiele and Wright \cite{OSTTW} (Theorem 1.1, and Section 2 for the necessity). For the Walsh system in the Paley order the variational estimate is contained in the work of Hyt\"onen, Lacey and Parissis \cite{HLP}. Parts of the negative statements are not new. The failure for $r<p'$ in every order is an elementary consequence of the sharpness of the Hausdorff--Young inequality, and the failure for $r\le2$ follows from A.~Lewko and M.~Lewko \cite[Theorem 5]{LL}, stated there for complete orthogonal systems; we include short arguments for both. At the endpoint $r=p'>2$ with an arbitrary enumeration we found no published statement; a multiscale example of a related kind, for intervals on the line, is due to Cowling and Tao \cite{CT}. Almost everywhere convergence of Vilenkin--Fourier series for unbounded Vilenkin systems was described as an open problem in \cite[Problem 3]{Schipp} and \cite{PSTW}; Corollary 2(c) in Part~I gives an affirmative answer. Known special cases of the positive statements include bounded Vilenkin systems \cite{Schipp,PSTW} and, for full blocks of frequencies, certain solenoids \cite{HR}; see \cite{HR} also for the history of orderings on compact abelian groups. Our search of the literature was not exhaustive.
+
+\akapit{Plan.} Part~I proves a theorem on chains of finite subgroups with cyclic quotients; it gives B(i), and A(i) when $\Gamma$ is a torsion group. Part~II constructs, for an arbitrary $G$, finite sets $F_k$ increasing to the whole dual with a uniform estimate at the ends of the blocks and a square function estimate. Part~III arranges the characters inside the blocks $F_k\setminus F_{k-1}$, using Part~I on the groups $(\Z/N!\Z)^N$, and completes the proof of A(i). Part~IV proves A(ii) and B(ii); it does not depend on Parts I--III.
+
+\akapit{Results from the literature} used in the proof are listed in Part~I, \S0, as (Z1)--(Z4): (Z1) is \cite[Theorem 1.1]{OSTTW}, (Z2) is \cite[Theorem 1.1]{ZK}, (Z3) is \cite[Theorem 1.1.1]{Banuelos}. Parts II--IV use in addition: (Z5) the Kahane--Khintchine inequality for random sign sums in a Banach space \cite[Proposition 2.7]{vN}; (Z6) standard facts: Pontryagin duality, separation of points by characters, the Stone--Weierstrass theorem (density of trigonometric polynomials in $C(G)$ and in $L^p(G)$, $p<\infty$), the structure of finitely generated abelian groups, separability of $L^2(G)$, Riemann sums, the weak law of large numbers and the central limit theorem for independent bounded identically distributed random variables.
+
+\akapit{A remark on transference.} An injective homomorphism of a group of frequencies into another dual preserves the joint distribution, with respect to the Haar measures, of every finite list of its characters. Indeed, every mixed moment equals one for the zero relation and zero otherwise, and these moments determine a measure on a finite torus by density of polynomials. In particular this applies to every continuous function of finitely many partial sums, including their finite variation. Inserting zero coefficients for further frequencies into the sequence does not change the variation of the partial sums.
+
+\czesc{Part I. Chains of subgroups with cyclic quotients}
+
+In this part (and only here) $\Gamma$ denotes an arbitrary countable abelian group, and $G=\widehat\Gamma$ its compact dual, as described in \S0. Theorem 1, Corollary 2 and the numbering of lemmas, formulas and sections 0--7 are local to this part.
+
+\section*{0. Notation and theorems}
+
+$e(t)=e^{2\pi i t}$, $p'=p/(p-1)$, $\infty'=1$, $1'=\infty$. For a sequence $z=(z_t)_{t\in I}$ of complex numbers on a finite or countable set $I\subset\mathbb Z$ (or on another linearly ordered set) and $1\le r<\infty$
+\[V^r(z)=V^r(z;I)=\sup_{t_0<\dots<t_J}\Big(\sum_{l=1}^J|z_{t_l}-z_{t_{l-1}}|^r\Big)^{1/r},\qquad V^\infty(z)=\sup_{s,t\in I}|z_s-z_t|.\]
+$V^r$ is a seminorm, does not change when a constant is added to $z$, and decreases as $r$ increases. The notation $V^r_M(z_M)$ indicates the variable with respect to which the variation is taken. When $r=\infty$, expressions $(\sum|\cdot|^r)^{1/r}$ are read as a supremum.
+
+\noindent\textbf{The group and the order.} Let $\Gamma$ be a countable (finite or infinite) discrete abelian group written additively, and $G=\widehat\Gamma$ its compact dual with the Haar probability measure $\mu$. The value of $\gamma\in\Gamma$ at $x\in G$ is written $\gamma(x)$; thus $(\gamma+\gamma')(x)=\gamma(x)\gamma'(x)$. Let
+\[0=A_0<A_1<A_2<\cdots,\qquad \bigcup_jA_j=\Gamma,\]
+be a chain (finite, ending at $A_d=\Gamma$, or infinite) of finite subgroups in which every quotient $A_j/A_{j-1}$ is cyclic of order $m_j\ge2$. We choose $\gamma_j\in A_j$ whose coset generates $A_j/A_{j-1}$. Every $\gamma\in\Gamma$ has a unique representation
+\[\gamma=\sum_jn_j\gamma_j,\qquad 0\le n_j<m_j,\]
+with all but finitely many $n_j=0$, and $\gamma\in A_j$ if and only if $n_i=0$ for $i>j$. The number $n_j=n_j(\gamma)$ is called the $j$-th digit. We order $\Gamma$ as follows: $\gamma<\gamma'$ if at the largest position at which the digits differ, the digit of $\gamma$ is smaller. This is an order of type $\omega$ (or finite), and $A_j$ is the set of the first $|A_j|$ elements. Let $S_nf$ denote the sum $\sum\widehat f(\gamma)\gamma$ over the first $n$ elements, $0\le n\le|\Gamma|$, $n<\infty$, where $\widehat f(\gamma)=\int f\overline\gamma\,d\mu$.
+
+\noindent\textbf{Theorem 1.} For all $1<p<\infty$ and $\max(2,p')<r<\infty$ there exists a constant $C_{p,r}$ depending only on $p,r$ such that for all $\Gamma,(A_j),(\gamma_j)$ as above and $f\in L^p(G)$
+\[\|V^r_n(S_nf)\|_{L^p(G)}\le C_{p,r}\|f\|_{L^p(G)}.\]
+For $1<p<\infty$ we also have $\|\sup_n|S_nf|\|_p\le C_p\|f\|_p$, and when $\Gamma$ is infinite, $S_nf\to f$ almost everywhere for every $f\in L^p(G)$, $1<p<\infty$.
+
+\noindent\textbf{Corollary 2.} (a) Every finite abelian group $\Gamma$ has an order for which the estimate of Theorem 1 holds simultaneously for all $1<p<\infty$, $\max(2,p')<r<\infty$, with constants $C_{p,r}$ independent of the group. (b) The same holds for every countable torsion abelian group $\Gamma$ and a numbering of it of type $\omega$. (c) In particular, for $G=\prod_{j}\mathbb Z/m_j$ (a finite or countable product, $m_j\ge2$ arbitrary, possibly unbounded) and the characters $x\mapsto e(\sum_jn_jx_j/m_j)$ arranged according to the numbers $\sum_jn_j\prod_{i<j}m_i$, the constants depend neither on the number of factors nor on $(m_j)$.
+
+\emph{Proof of the corollary from Theorem 1.} In (a), (b) it suffices to find a chain. If $\Gamma=\{g_1,g_2,\dots\}$ is torsion, then the subgroups $\langle g_1,\dots,g_k\rangle$ are finite, increase to $\Gamma$, and the quotients of consecutive ones are cyclic, because they are generated by the coset of $g_k$. We omit repetitions. The order does not depend on $p,r$. When $\Gamma$ is trivial, the claim is obvious. In (c) we take $A_j=\{n:n_i=0\text{ for }i>j\}$ and $\gamma_j$ equal to the $j$-th unit vector. $\square$
+
+\noindent\textbf{Convention on constants.} $C$ denotes a constant depending only on the exponents ($p,q,r,s,\theta,p_*$) and on the function $\chi$ fixed below; it may change from line to line. It never depends on the group, the chain, the numbers $m_j$ or the linearization.
+
+\noindent\textbf{External facts.}
+
+\par\noindent (Z1) Oberlin, Seeger, Tao, Thiele, Wright, \emph{A variation norm Carleson theorem}, Theorem 1.1: for $2<r<\infty$, $r'<q<\infty$ and $f\in L^q(\mathbb R/\mathbb Z)$ we have $\|V^r_{n\ge0}(\sum_{|k|\le n}\widehat f(k)e(k\cdot))\|_q\le C_{q,r}\|f\|_q$.
+\par\noindent (Z2) Lépingle's inequality (Zorin-Kranich, \emph{Weighted Lépingle inequality}, Theorem 1.1, with weight $1$): for $1<q<\infty$, $r>2$ and a real-valued martingale $X_n=\mathbb E(X|\mathcal F_n)$ on a probability space, $\|V^r_n(X_n)\|_q\le C_{q,r}\|X\|_q$. For complex martingales we apply it to the real and imaginary parts. For $r=\infty$ it follows from the case $r=3$.
+\par\noindent (Z3) Burkholder (Bañuelos, \emph{The foundational inequalities of D. L. Burkholder and some of their ramifications}, Theorem 1.1.1): a martingale transform with predictable multipliers of modulus $\le1$ is bounded on $L^q$, $1<q<\infty$, with a constant depending only on $q$ (for complex martingales: the real and imaginary parts separately). Applying it to constant signs $\varepsilon_j=\pm1$ (in both directions, since applying the same signs twice gives the identity), averaging over the signs and using Khinchin's inequality, we obtain for finite martingales with differences $d_j$, also complex ones: $C^{-1}\|\sum d_j\|_q\le\|(\sum|d_j|^2)^{1/2}\|_q\le C\|\sum d_j\|_q$.
+\par\noindent (Z4) Standard facts, quoted without reference: Khinchin's inequality; the Hausdorff–Young inequality; Bernstein's inequality $\|P'\|_{L^r(\mathbb R/\mathbb Z)}\le2\pi L\|P\|_r$ for trigonometric polynomials of degree $\le L$; boundedness of the Hardy–Littlewood maximal function on $\mathbb Z/m$ with a constant independent of $m$; the Marcinkiewicz interpolation theorem in the Stein–Weiss version (a sublinear operator of restricted weak type for all $p$ in an open interval is of strong type inside that interval); Riesz–Thorin interpolation for linear operators $L^p\to L^p(\ell^r_J)$ (mixed-norm spaces, Benedek–Panzone); the duality $A^{\perp\perp}=A$ for subgroups of a finite abelian group; Doob's martingale convergence theorem.
+
+\noindent\textbf{Reduction to finite groups.} It suffices to prove the variational inequality for finite chains. Indeed, let the chain be infinite, $G_d=A_d^\perp$, and let $\mathbb E_d$ denote averaging over the cosets of $G_d$. For $n\le|A_d|$ we have $S_nf=S_n\mathbb E_df$, and $\mathbb E_df$ is a function on the finite group $G/G_d$ with dual $A_d$. Let us justify the identification. The restriction $G\to\widehat{A_d}$ has kernel $G_d$ and is surjective. Indeed, given a character $\psi$ on $A_j$ for $j\ge d$, we choose a number $z$ of modulus one with $z^{m_{j+1}}=\psi(m_{j+1}\gamma_{j+1})$. The rule $\widetilde\psi(a+k\gamma_{j+1})=\psi(a)z^k$ for $a\in A_j$, $k\in\mathbb Z$, gives a character on $A_{j+1}$ extending $\psi$, because $k\gamma_{j+1}\in A_j$ exactly for $m_{j+1}\mid k$, and then $z^k=\psi(k\gamma_{j+1})$. The compatible extensions determine a character on the discrete increasing union $\bigcup_{j\ge d}A_j=\Gamma$. The resulting isomorphism $G/G_d\to\widehat{A_d}$ preserves the Haar measures of mass one and the values of all characters from $A_d$, by the definition of restriction. Hence $\|V^r_{n\le|A_d|}(S_nf)\|_p\le C\|\mathbb E_df\|_p\le C\|f\|_p$ and we let $d\to\infty$ (monotone convergence). Since $S_0f=0$, for every $r$ we have $\sup_n|S_nf|\le V^r_n(S_nf)$, which gives the maximal estimate (we take e.g. $r=\max(2,p')+1$). Finite $r$-variation gives the Cauchy condition, so $S_nf$ converges a.e., and its subsequence $S_{|A_d|}f=\mathbb E_df$ tends to $f$ a.e., because the subgroups $G_d$ decrease to $\{0\}$ and the $\sigma$-algebras generated by their cosets generate the Borel $\sigma$-algebra of $G$.
+
+\noindent\textbf{From now on $\Gamma=A_d$ is finite, $d\ge1$.} The functions $f$ are arbitrary functions $G\to\mathbb C$.
+
+\section*{1. One digit}
+
+Let $m\ge2$, $Z=\mathbb Z/m$. For $t\in Z$ let $|t|\in[0,m/2]$ be the distance from zero, $B(u,\rho)=\{v:|u-v|\le\rho\}$. The average $\langle g\rangle_B$ is taken with counting measure, and $\|a\|_q=\langle|a|^q\rangle_Z^{1/q}$. For $a:Z\to\mathbb C$, $\widehat a(s)=\langle a\,e(-s\cdot/m)\rangle_Z$ and $0\le M\le m$ we put
+\[D_Ma(u)=\sum_{0\le s<M}\widehat a(s)e(su/m)=\sum_{t\in Z}D_M(t)a(u-t),\qquad D_M(t)=\frac1m\sum_{0\le s<M}e(st/m).\]
+
+\noindent\textbf{Lemma 1.1.} For $2<r\le\infty$, $r'<q<\infty$ we have $\|V^r_{0\le M\le m}(D_Ma)\|_q\le C\|a\|_q$, with a constant depending only on $q,r$.
+
+\emph{Proof.} For $r=\infty$ we choose a finite $r_1>\max(2,q')$ and use $V^\infty\le V^{r_1}$. Let $r<\infty$. Let $F_n(t)=\sum_{|k|<n}(1-|k|/n)e(kt)\ge0$ and $K=2F_{2m}-F_m$. Then $\widehat K(k)=1$ for $|k|\le m$, $\widehat K(k)=0$ for $|k|\ge2m$, and $|K|\le W:=2F_{2m}+F_m$. We have $\int W=3$ and $\frac1m\sum_{l=0}^{m-1}W(t-l/m)=3+2\cos(2\pi mt)\le5$, since in the average over the grid only the frequencies divisible by $m$ remain. Let $Q(t)=\frac1m\sum_lK(t-l/m)a(l)$. By Jensen's inequality $\|Q\|_{L^q(\mathbb R/\mathbb Z)}\le5\|a\|_q$. Moreover $\widehat Q(k)=\widehat K(k)\widehat a(k\bmod m)$, so $\widehat Q(k)=\widehat a(k)$ for $0\le k<m$. The function $e(2mt)Q(t)$ has frequencies in $(0,4m)$. Its symmetric partial sums with indices $n=2m-1+M$, $0\le M\le m$, differ from the sum with index $2m-1$ exactly by $e(2mt)q_M(t)$, where $q_M(t)=\sum_{0\le k<M}\widehat a(k)e(kt)$. Hence (Z1) gives $\|V^r_M(q_M)\|_{L^q(\mathbb R/\mathbb Z)}\le C\|a\|_q$. Finally $D_Ma(l)=q_M(l/m)=\int K(l/m-t)q_M(t)\,dt$, because the frequencies of $q_M$ lie in $[0,m)$. Hence $V^r_M(D_Ma(l))\le\int W(l/m-t)V^r_M(q_M(t))dt$ and, again by Jensen's inequality, the norm in $L^q$ increases at most $5$ times. $\square$
+
+We fix an even $\chi\in C^\infty(\mathbb R)$, $0\le\chi\le1$, $\chi=1$ on $[-\frac12,\frac12]$, $\operatorname{supp}\chi\subset(-1,1)$. For integers $b\ge0$ let $\chi_b(t)=\chi(2^b|t|/m)$, $t\in Z$. We have $\chi_0\equiv1$. We put
+\[E^b_Ma(u)=\sum_{t\in Z}D_M(t)(1-\chi_b(t))a(u-t),\qquad E^0_M=0.\]
+
+\noindent\textbf{Lemma 1.2.} Let $2<r\le\infty$ and $r'<q<\infty$. There exist $s\in(r',q)$ depending only on $q,r$ and a map $\mathcal W$ (depending also on $m$) which assigns to a function $a:Z\to\mathbb C$ a function $\mathcal Wa:Z\to[0,\infty)$, with the properties:
+
+\par\noindent (1) $\|\mathcal Wa\|_{\tilde q}\le C_{\tilde q}\|a\|_{\tilde q}$ for every $\tilde q\in(s,\infty)$, with $C_{\tilde q}$ independent of $m$;
+\par\noindent (2) $V^r_{0\le M\le m}(D_Ma(u))\le\mathcal Wa(u)$ and $V^r_{0\le M\le m}(E^b_Ma(u'))\le\mathcal Wa(u)$ whenever $b\ge0$, $2^b\le2m$ and $|u-u'|\le4m2^{-b}$;
+\par\noindent (3) $\mathcal W(a+a')\le\mathcal Wa+\mathcal Wa'$, $\mathcal W(ca)=|c|\mathcal Wa$ for $c\in\mathbb C$, and $\mathcal W$ commutes with translations on $Z$;
+\par\noindent (4) $\mathcal W(e(k\cdot/m))$ is a constant function $\le C$ for every $k$.
+
+\emph{Proof.} Let $s=(r'+q)/2$, $\mathcal M_sa(u)=\sup_{\rho\ge0}\langle|a|^s\rangle^{1/s}_{B(u,\rho)}$ and
+\[\mathcal Wa=C_0\big(V^r_M(D_Ma)+\mathcal M_s(V^r_M(D_Ma))+\mathcal M_sa\big)\]
+with a large constant $C_0\ge1$. Property 1 follows from Lemma 1.1 and the maximal function theorem, 3 is obvious. Property 4: a translate of a character is its product with a constant of modulus 1, so by 3 the function $\mathcal W(e(k\cdot/m))$ is constant, and by 1 its norm is $\le C$. The first part of 2 is obvious. It remains to prove the second, in which we assume $b\ge1$, since $E^0=0$.
+
+\emph{Small $m$.} When $m\le16$, we have $|D_M(t)|\le1$, so $V^r_M(E^b_Ma(u'))\le2\sum_{M\le m}|E^b_Ma(u')|\le C\langle|a|\rangle_Z\le C\mathcal M_sa(u)$. From now on $m>16$. Let $R=m2^{-b}$, so $\frac12\le R\le\frac m2$.
+
+\emph{The kernel.} For $t\ne0$ let $\kappa(t)=\frac1{m(e(t/m)-1)}$. Then $D_M(t)=\kappa(t)(e(Mt/m)-1)$ and $|\kappa(t)|=\frac1{2m|\sin(\pi t/m)|}\le\frac1{4|t|}$. Let $\kappa^b=\kappa(1-\chi_b)$, $\kappa^b(0)=0$. We have $\kappa^b(t)=0$ for $|t|\le R/2$, so $|\kappa^b(t)|\le C/\max(|t|,R)$. We claim that
+\[|\kappa^b(t+h)-\kappa^b(t)|\le\frac{CR}{\max(|t|,R)^2}\qquad(t,h\in Z,\ |h|\le8R).\tag{1.1}\]
+For $|t|<16R$ this follows from estimating both terms by $C/R$. Let $|t|\ge16R$. On the shortest path from $t$ to $t+h$ with steps $\pm1$ all points have $|\cdot|\ge|t|/2\ge8R$, so $\chi_b=0$ and $\kappa^b=\kappa$, and for neighbouring points
+$|\kappa(\tau+1)-\kappa(\tau)|=\frac{|e((\tau+1)/m)-e(\tau/m)|}{m|e(\tau/m)-1||e((\tau+1)/m)-1|}\le\frac{2\pi}{16|\tau||\tau+1|}\le\frac C{|t|^2}.$
+The number of steps is $|h|\le8R$, which gives (1.1).
+
+\emph{(i) A polynomial with short support.} Let $L\ge1$ and $g:Z\to\mathbb C$, $g(t)=0$ for $|t|>L$. Then
+\[V^r_{0\le M\le m}\Big(\sum_{t\in Z}g(t)e(Mt/m)\Big)\le CL^{1/r}\Big(\sum_t|g(t)|^{r'}\Big)^{1/r'}.\tag{1.2}\]
+For $r=\infty$ this is the triangle inequality. Let $r<\infty$. We choose representatives $t\in(-m/2,m/2]$ and $P(\alpha)=\sum_tg(t)e(t\alpha)$, a polynomial of degree $\le L$. For $0\le\alpha<\beta\le1$ we have
+\[|P(\beta)-P(\alpha)|^r\le C\int_\alpha^\beta\big(L|P|^r+L^{1-r}|P'|^r\big).\]
+When $\beta-\alpha\le1/L$, this follows from Hölder's inequality for $\int_\alpha^\beta P'$. When $\beta-\alpha>1/L$, on $I=[\alpha,\alpha+1/L]$ there is a point $\tau$ with $|P(\tau)|^r\le L\int_I|P|^r$, and $|P(\alpha)-P(\tau)|^r\le L^{1-r}\int_I|P'|^r$; we estimate $P(\beta)$ in the same way on $[\beta-1/L,\beta]$. Summing over disjoint intervals and applying Bernstein's inequality, we obtain $V^r(P;[0,1])^r\le CL\|P\|_{L^r}^r$. The Hausdorff–Young inequality $\|P\|_{L^r}\le\|g\|_{\ell^{r'}}$ completes the proof of (1.2).
+
+\emph{(ii) Decaying kernels.} Let $k:Z\to\mathbb C$ satisfy $|k(t)|\le R\max(|t|,R)^{-2}$. For $v,w\in Z$, $|v-w|\le8R$,
+\[V^r_{0\le M\le m}\Big(\sum_{y\in Z}k(v-y)e(M(w-y)/m)a(y)\Big)\le C\sup_{\rho\ge R}\langle|a|^{r'}\rangle^{1/r'}_{B(v,\rho)}.\tag{1.3}\]
+We decompose $k=\sum_{i\ge0}k_i$, where $k_0$ is the restriction to $|t|\le R$, and $k_i$ to $2^{i-1}R<|t|\le2^iR$. We have $|k_i|\le4\cdot2^{-2i}/R$. In the term with index $i$ we substitute $t=w-y$; then $|t|\le2^iR+8R\le9\cdot2^iR=:L_i$ and $L_i\ge1$. By (1.2) the variation of this term is at most
+\[\begin{aligned}&C(2^iR)^{1/r}\,\frac{2^{-2i}}R\Big(\sum_{y\in B(v,2^iR)}|a(y)|^{r'}\Big)^{1/r'}\\
+&\qquad \le C(2^iR)^{1/r+1/r'}\frac{2^{-2i}}R\langle|a|^{r'}\rangle^{1/r'}_{B(v,2^iR)}=C2^{-i}\langle|a|^{r'}\rangle^{1/r'}_{B(v,2^iR)},\end{aligned}\]
+because $|B(v,2^iR)|\le2\cdot2^iR+1\le4\cdot2^iR$. We sum over $i$.
+
+\emph{(iii) Change of the point.} Let $|u'-v|\le5R$, $h=u'-v$, and let $\mathcal G_w(M)=\sum_y\kappa^b(w-y)e(M(w-y)/m)a(y)$. Since $E^b_Ma(w)=\mathcal G_w(M)-\mathcal G_w(0)$, the variations over $M$ of the two sequences are equal. We have
+\[\mathcal G_{u'}(M)=\sum_y[\kappa^b(v-y+h)-\kappa^b(v-y)]e(M(u'-y)/m)a(y)+e(Mh/m)\mathcal G_v(M).\]
+The variation of the first term is estimated by (1.1) with (1.3) (where $w=u'$). We shall show that
+\[V^r_{0\le M\le m}(e(Mh/m)\mathcal G_v(M))\le C\,V^r_{0\le M\le m}(\mathcal G_v(M)).\tag{1.4}\]
+The function $\mathcal G=\mathcal G_v$ is $m$-periodic on $\mathbb Z$ and $\mathcal G(M)=\sum_tg(t)e(Mt/m)$, where $g(t)=\kappa^b(t)a(v-t)$ vanishes for $|t|\le R/2$. Let $n=\lfloor R/2\rfloor+1$. Then $g(t)=0$ for $|t|<n$, and since $R\le m/2$ and $m>16$, we have $1\le n\le m/4+1\le m/2$. Let
+\[\Phi(M)=\frac1m\sum_{|k|<n}\Big(1-\frac{|k|}n\Big)e(Mk/m)=\frac1mF_n(M/m)\ge0.\]
+We have $\sum_{M\in\mathbb Z/m}\Phi(M)=1$ and $\Phi(M)\le\frac{m}{4n|M|^2}$ for $M\not\equiv0$, because $F_n(\alpha)=\frac{\sin^2\pi n\alpha}{n\sin^2\pi\alpha}\le\frac1{4n\alpha^2}$ for $0<|\alpha|\le\frac12$. Moreover
+\[\sum_{M'\in\mathbb Z/m}\Phi(M')\mathcal G(M-M')=0\qquad\text{for every }M,\tag{1.5}\]
+since this sum equals $\sum_tg(t)c(t)e(Mt/m)$, where $c(t)=\sum_{M'}\Phi(M')e(-M't/m)$ vanishes provided $t$ is not congruent modulo $m$ to a number $k$ with $|k|<n$, that is, provided $|t|\ge n$.
+
+Let $\lambda=\lceil m/n\rceil$. We divide $\{0,1,\dots,m\}$ into consecutive intervals $\beta$ with $\lambda$ elements (the last one may be shorter). For $M<M'$ we have
+\[|e(M'h/m)\mathcal G(M')-e(Mh/m)\mathcal G(M)|\le|\mathcal G(M')-\mathcal G(M)|+|e((M'-M)h/m)-1||\mathcal G(M)|.\]
+For an increasing sequence $(M_l)$, the increments with both ends in one interval $\beta$ contribute to the sum of $r$-th powers of the second term at most $\big(\sum_l2\pi|M_l-M_{l-1}||h|/m\big)^r\sup_\beta|\mathcal G|^r\le(2\pi\lambda|h|/m)^r\sup_\beta|\mathcal G|^r\le C\sup_\beta|\mathcal G|^r$, because $\lambda|h|/m\le5R(\frac1n+\frac1m)\le C$. There is at most one increment that starts in $\beta$ and leaves $\beta$, with contribution $\le2^r\sup_\beta|\mathcal G|^r$. Hence the left-hand side of (1.4) is $\le V^r(\mathcal G)+C(\sum_\beta\sup_\beta|\mathcal G|^r)^{1/r}$ (for $r=\infty$ analogously with a supremum). Let $M_\beta\in\beta$ attain $\sup_\beta|\mathcal G|$. By (1.5) and Minkowski's inequality, with representatives $M'\in(-m/2,m/2]$,
+\[\Big(\sum_\beta|\mathcal G(M_\beta)|^r\Big)^{1/r}\le\sum_{M'}\Phi(M')\Big(\sum_\beta|\mathcal G(M_\beta)-\mathcal G(M_\beta-M')|^r\Big)^{1/r}.\]
+For fixed $M'$ let $\nu=\lceil|M'|/\lambda\rceil+2$. We number the intervals $\beta$ consecutively and divide them into $\nu$ classes according to the residue of the number modulo $\nu$. For distinct $\beta,\beta'$ from one class $|M_\beta-M_{\beta'}|>(\nu-1)\lambda\ge|M'|$, so the intervals with endpoints $M_\beta-M'$, $M_\beta$ are disjoint within a class. They lie in $[-m,2m]$, and $V^r(\mathcal G;[-m,2m])\le3V^r(\mathcal G;[0,m])$ by periodicity and the triangle inequality (we split the increments at the points $0$ and $m$). The inner sum therefore gives at most $3\nu^{1/r}V^r(\mathcal G)\le C(1+n|M'|/m)^{1/r}V^r(\mathcal G)$. Finally
+\[\sum_{M'}\Phi(M')\Big(1+\frac{n|M'|}m\Big)^{1/r}\le2+C\sum_{|M'|>m/n}\frac m{n|M'|^2}\Big(\frac{n|M'|}m\Big)^{1/r}\le C,\]
+because $\sum_{|M'|>x}|M'|^{-2+1/r}\le Cx^{-1+1/r}$ for $x\ge1$. This proves (1.4). Altogether
+\[V^r_M(E^b_Ma(u'))\le C\,V^r_M(E^b_Ma(v))+C\sup_{\rho\ge R}\langle|a|^{r'}\rangle^{1/r'}_{B(v,\rho)}\qquad(|u'-v|\le5R).\tag{1.6}\]
+
+\emph{(iv) Averaging.} Let $|u-u'|\le4R$ and $v\in B(u,R)$; then (1.6) applies. Let $a_1=a\mathbf 1_{B(u,3R)}$, $a_2=a-a_1$. If $a_2(y)\ne0$, then $|v-y|>2R$, so $\chi_b(v-y)=0$. Hence $E^b_Ma_2(v)=D_Ma_2(v)$ and
+\[E^b_Ma(v)=D_Ma(v)-D_Ma_1(v)+E^b_Ma_1(v).\]
+In $E^b_Ma_1(v)$ only $t=v-y$ with $|t|\le4R$ occur, on which $|\kappa^b(t)|\le C/R\le CR\max(|t|,R)^{-2}$; by (1.3) (with $w=v$, after subtracting a term independent of $M$) the variation of this term is $\le C\sup_{\rho\ge R}\langle|a|^{r'}\rangle^{1/r'}_{B(v,\rho)}$. For $\rho\ge R\ge\frac12$ and $|u-v|\le R$ we have $B(v,\rho)\subset B(u,2\rho)$ and $|B(u,2\rho)|\le C|B(v,\rho)|$, so this supremum is $\le C\mathcal M_{r'}a(u)\le C\mathcal M_sa(u)$. Hence for every $v\in B(u,R)$
+\[V^r_M(E^b_Ma(u'))\le C\big(V^r_M(D_Ma(v))+V^r_M(D_Ma_1(v))+\mathcal M_sa(u)\big).\]
+We take the $L^s$ average over $v\in B(u,R)$. The first term gives $\mathcal M_s(V^r_M(D_Ma))(u)$. The second, by Lemma 1.1 with exponent $s>r'$, gives at most $C\big(|B(u,R)|^{-1}\sum|a_1|^s\big)^{1/s}\le C\langle|a|^s\rangle^{1/s}_{B(u,3R)}\le C\mathcal M_sa(u)$. This proves property 2 for a suitably large $C_0$. $\square$
+
+\noindent\textbf{Arcs.} We identify $Z$ with $\{0,\dots,m-1\}$. Let $\mathcal A_0=\{Z\}$, and let $\mathcal A_{h+1}$ arise from $\mathcal A_h$ by dividing every interval with $\ell\ge2$ elements into two consecutive intervals of lengths $\lfloor\ell/2\rfloor$ and $\lceil\ell/2\rceil$; one-element intervals remain. The elements of $\bigcup_h\mathcal A_h$ are called arcs. Two arcs are disjoint or one contains the other. For an arc $S$ let $h(S)=\min\{h:S\in\mathcal A_h\}$, $\ell(S)$ the number of elements, and $S^*$ the union of $S$ and the elements of $\mathcal A_{h(S)}$ cyclically adjacent to $S$ (at most two).
+
+\noindent\textbf{Lemma 1.3.}
+\par\noindent (1) Every $S\in\mathcal A_h$ satisfies $|\ell(S)-m2^{-h}|<1$.
+\par\noindent (2) If $u\in S$, $|t|<m2^{-h(S)}$, then $u-t\in S^*$.
+\par\noindent (3) Every arc in $\mathcal A_{h(S)}$ has length $\le3\ell(S)$; in particular $\ell(S^*)\le7\ell(S)$.
+\par\noindent (4) $S\subset S'$ implies $h(S)\ge h(S')$ and $S^*\subset S'^*$.
+\par\noindent (5) If $\ell(S)\ge2$, then $m2^{-h(S)}>1$ and $\ell(S)<2m2^{-h(S)}$. Always $2^{h(S)}\le2m$.
+
+\emph{Proof.} (1) Induction: if $\ell\ge2$ and $|\ell-x|<1$, then $\lfloor\ell/2\rfloor\ge\frac{\ell-1}2>\frac x2-1$ and $\lceil\ell/2\rceil\le\frac{\ell+1}2<\frac x2+1$; if $\ell=1$ and $|1-x|<1$, then $0<x<2$ and $|1-\frac x2|<1$. (2) The length $\ell'$ of an adjacent arc satisfies $\ell'+1>m2^{-h(S)}>|t|$, so $\ell'\ge|t|$. (3) By (1) two lengths in $\mathcal A_{h(S)}$ differ by less than $2$, that is, $\ell'\le\ell(S)+1\le2\ell(S)$. (4) $\mathcal A_{h(S)}$ refines $\mathcal A_{h(S')}$, and adjacent arcs lie in arcs that are equal or adjacent. (5) The first part follows from (1). When $\ell(S)\ge2$, then $2^{h(S)}<m$. When $\ell(S)=1$ and $h=h(S)\ge1$, the ancestor of $S$ in $\mathcal A_{h-1}$ has at least $2$ elements, so $m2^{-h+1}>1$. $\square$
+
+\section*{2. Pairs on the group}
+
+Let $G_j=A_j^\perp$. Then $G=G_0>G_1>\dots>G_d=\{0\}$ and $[G_{j-1}:G_j]=m_j$. Let $\mathbb E_j$ denote averaging over the cosets of $G_j$; it is the conditional expectation with respect to the $\sigma$-algebra $\mathcal F_j$ generated by these cosets, $\mathcal F_0\subset\mathcal F_1\subset\cdots$.
+
+\noindent\textbf{The digit on a coset.} Let $K\in G/G_{j-1}$. On $G_{j-1}$ the character $\gamma_j$ takes values in the $m_j$-th roots of unity, because $m_j\gamma_j\in A_{j-1}$, and its kernel in $G_{j-1}$ is $(A_{j-1}+\mathbb Z\gamma_j)^\perp=G_j$. After choosing $x_K\in K$, the formula $\gamma_j(x-x_K)=e(u_K(x)/m_j)$ defines a surjective map $u_K:K\to\mathbb Z/m_j$ whose fibres are cosets of $G_j$. The sets $u_K^{-1}(S)$, where $S$ is an arc in $\mathbb Z/m_j$, are called arcs in $K$ and denoted by the same letter $S$; we keep the notation $h(S)$, $S^*$. The properties from Lemma 1.3 carry over, with measure $\mu(S)=\mu(G_j)\ell(S)$.
+
+\noindent\textbf{Pairs.} A \emph{pair} of level $j$ ($1\le j\le d$) is $p=(S,\omega)$, where $S$ is an arc in some coset $K\in G/G_{j-1}$, and $\omega\in\Gamma/A_j$. The set $\omega$ consists of the elements with prescribed digits at positions $i>j$ and arbitrary digits at positions $\le j$; it is an interval in the order of $\Gamma$. The level and $K$ are determined by $p$, because $|\omega|=|A_j|$. A pair is called \emph{full} when $S=K$, and a \emph{leaf} when $\ell(S)=1$, that is, $S\in G/G_j$. The set of all pairs is denoted by $\mathfrak P$; it is finite. We write
+\[p\le p'\iff S_p\subset S_{p'}\ \text{and}\ \omega_p\supset\omega_{p'}.\]
+This is a partial order.
+
+\noindent\textbf{Lemma 2.1.} (1) If $S_p\cap S_{p'}\ne\varnothing$ and $\omega_p\cap\omega_{p'}\ne\varnothing$, then $p,p'$ are comparable. (2) If $p\le p'$, then $S_p^*\subset S_{p'}^*$.
+
+\emph{Proof.} (1) Let $j,j'$ be the levels. When $j=j'$, the cosets $K$ and the sets $\omega$ are equal, and the arcs are nested. When $j<j'$, then $\omega_p\subset\omega_{p'}$. The set $S_p$ is a union of cosets of $G_j$, and $S_{p'}$ lies in one coset of $G_{j'-1}$, hence in one coset of $G_j$, which intersects $S_p$. Hence $S_{p'}\subset S_p$ and $p'\le p$. (2) For equal levels this is Lemma 1.3(4). Otherwise the level $j$ of the pair $p$ is greater than the level $j'$ of the pair $p'$ and $S_p^*\subset K_p$ lies in one coset of $G_{j'}$, which intersects $S_{p'}$, so it lies in $S_{p'}$. $\square$
+
+\noindent\textbf{Local functions.} For $\omega\in\Gamma/A_j$ let $\gamma_\omega=\sum_{i>j}n_i\gamma_i\in\omega$ ($n_i$: the common digits) and $\Pi_\omega f=\sum_{\gamma\in\omega}\widehat f(\gamma)\gamma$. Since $\omega=\gamma_\omega+A_j$, we have
+\[\Pi_\omega f=\gamma_\omega\,\mathbb E_j(f\overline{\gamma_\omega}).\tag{2.1}\]
+Hence on $K\in G/G_{j-1}$ we have $\Pi_\omega f(x)=\gamma_\omega(x)a_{K,\omega}(u_K(x))$ for some $a_{K,\omega}:\mathbb Z/m_j\to\mathbb C$. For $0\le s<m_j$ let $\omega_s=\{\gamma\in\omega:n_j(\gamma)=s\}=\gamma_\omega+s\gamma_j+A_{j-1}$. By (2.1) at level $j-1$, on $K$ the function $\overline{\gamma_\omega}\Pi_{\omega_s}f$ is a constant times $\gamma_j^s$, that is, a constant times $e(su_K/m_j)$. Summing over $s$, we see that $\overline{\gamma_\omega}\Pi_{\omega_s}f$ is on $K$ the component of $a_{K,\omega}$ with frequency $s$, so
+\[\sum_{0\le s<M}\Pi_{\omega_s}f(x)=\gamma_\omega(x)\,(D_Ma_{K,\omega})(u_K(x)),\qquad x\in K,\ 0\le M\le m_j.\tag{2.2}\]
+For $p=(S,\omega)$ of level $j$ we put $f_p=\mathbf 1_{K}\Pi_\omega f$. By (2.1) $|f_p|\le\mathbf 1_K\mathbb E_j|f|$.
+
+\noindent\textbf{Operators.} For $p=(S,\omega)$ of level $j$, $h=h(S)$, $0\le M\le m_j$ let
+\[T_p^Mf(x)=\mathbf 1_S(x)\gamma_\omega(x)\cdot\begin{cases}(E^{h+1}_M-E^h_M)a_{K,\omega}(u_K(x)),&\ell(S)\ge2,\\(D_M-E^h_M)a_{K,\omega}(u_K(x)),&\ell(S)=1.\end{cases}\]
+The kernels of these operators are $D_M(\chi_h-\chi_{h+1})$ and $D_M\chi_h$; they vanish for $|t|\ge m_j2^{-h}$, so by Lemma 1.3(2) $T_p^Mf$ depends only on the restriction of $a_{K,\omega}$ to $S^*$, that is, on $f_p\mathbf1_{S^*}$.
+
+For $N\in\Gamma$ let $\mathcal S_Nf=\sum_{\gamma<N}\widehat f(\gamma)\gamma$. We have
+\[\mathcal S_Nf(x)=\sum_{p:\ x\in S_p,\ N\in\omega_p}T_p^{N_{j(p)}}f(x),\tag{2.3}\]
+where $j(p)$ is the level of $p$, and $N_j=n_j(N)$. Indeed, for fixed $j$ a pair $p$ on the right has $K=x+G_{j-1}$, $\omega=\omega_j(N):=N+A_j$, and the arcs containing $x$ form a chain from $K$ to a leaf, in which $h$ increases by $1$ at each step. The sum telescopes to $D_{N_j}-E^0_{N_j}=D_{N_j}$, and from (2.2) we obtain the sum of $\widehat f(\gamma)\gamma(x)$ over $\gamma$ agreeing with $N$ at positions $i>j$, with $n_j(\gamma)<N_j$. These sets for $1\le j\le d$ give a disjoint partition of $\{\gamma<N\}$.
+
+\section*{3. The linearized form, density, trees, size}
+
+We fix $2<r\le\infty$, $J\ge1$, a set $E\subset G$, functions $N_0(x)\le N_1(x)\le\dots\le N_J(x)$ with values in $\Gamma$ and $w_1(x),\dots,w_J(x)\in\mathbb C$ with $(\sum_l|w_l(x)|^{r'})^{1/r'}\le1$. Let
+\[\Lambda(f)=\int_E\sum_{l=1}^Jw_l\,(\mathcal S_{N_l}f-\mathcal S_{N_{l-1}}f)\,d\mu .\]
+For a set of pairs $P$ let $C^P_Nf(x)=\sum_{p\in P,\,x\in S_p,\,N\in\omega_p}T_p^{N_{j(p)}}f(x)$ and $\Lambda_P(f)=\int_E\sum_lw_l(C^P_{N_l}f-C^P_{N_{l-1}}f)d\mu$. By (2.3) $\Lambda=\Lambda_{\mathfrak P}$, and $\Lambda_P$ is additive with respect to disjoint unions of sets $P$.
+
+\noindent\textbf{Density.} Let $w_p(x)=\Big(\sum_{l:\,N_l(x)\in\omega_p\text{ or }N_{l-1}(x)\in\omega_p}|w_l(x)|^{r'}\Big)^{1/r'}\le1$ and
+\[\operatorname{d}(p)=\sup_{p'\ge p}\Big(\frac1{\mu(S_{p'})}\int_{S_{p'}\cap E}w_{p'}^{r'}\Big)^{1/r'}\le1 .\]
+If $p\le q$, then $\operatorname d(p)\ge\operatorname d(q)$.
+
+A set $P\subset\mathfrak P$ is \emph{convex} when $p\le q\le p'$, $p,p'\in P$ implies $q\in P$. For $p_0\in\mathfrak P$ the set $\{p:p\le p_0\}$ is called the lower set of $p_0$. If $P$ is convex, then its intersection with the lower set of $p_0$ and its difference with it are convex. A \emph{tree} is a triple $(T,p_T,\xi_T)$, where $T$ is convex and contained in the lower set of $p_T\in\mathfrak P$, and $\xi_T\in\omega_{p_T}$. Then $\xi_T\in\omega_p$ for $p\in T$. We do not require $p_T\in T$. We write $S_T=S_{p_T}$.
+
+\noindent\textbf{Increments.} For $\xi\in\Gamma$ and $0\le j\le d$ let $\omega_j(\xi)=\xi+A_j$, $F^\xi_j=\mathbb E_j(f\overline\xi)=\overline\xi\,\Pi_{\omega_j(\xi)}f$. For $1\le j\le d$ let
+\[\Delta^\xi_jf=\Pi_{\omega_j(\xi)}f-\Pi_{\omega_{j-1}(\xi)}f=\Delta_j^{\xi,-}f+\Delta_j^{\xi,+}f,\]
+where $\Delta^{\xi,-}_j$ (respectively $\Delta_j^{\xi,+}$) is the sum of $\widehat f(\gamma)\gamma$ over $\gamma\in\omega_j(\xi)$ with $n_j(\gamma)<n_j(\xi)$ (respectively $>$). The functions $\overline\xi\Delta_j^\xi f=F_j^\xi-F_{j-1}^\xi$ and $\overline\xi\Delta_j^{\xi,\pm}f$ have frequencies in $A_j\setminus A_{j-1}$, so they are $\mathcal F_j$-measurable and are annihilated by $\mathbb E_{j-1}$: they are martingale differences. For $x\in G$ let $P_j^\xi(x)=(x+G_{j-1},\omega_j(\xi))$, a full pair of level $j$.
+
+\noindent\textbf{Size.} Let $1<q\le2$, $q>r'$. For $P\subset\mathfrak P$
+\[s_1(P)=\sup_{p\in P}\Big(\frac1{\mu(S_p^*)}\int_{S_p^*}|f_p|^q\Big)^{1/q},\]
+\[s_2^\pm(P)=\sup_{p_0\in\mathfrak P,\ \xi\in\omega_{p_0}}\Big(\frac1{\mu(S_{p_0})}\int_{S_{p_0}}\Big(\sum_{j:\,P_j^\xi(x)\in P,\ P_j^\xi(x)\le p_0}|\Delta_j^{\xi,\pm}f(x)|^2\Big)^{q/2}d\mu(x)\Big)^{1/q},\]
+$s(P)=s_1(P)+s_2^+(P)+s_2^-(P)$. All these quantities increase with $P$.
+
+\noindent\textbf{Lemma 3.1 (square functions).} Let $\mathcal W$ be from Lemma 1.2 for $q$ and $r$, and for $1\le j\le d$ let the function $\delta_j:G\to\mathbb C$ be $\mathcal F_j$-measurable. Define $\mathcal W_j\delta_j$ on each coset $K\in G/G_{j-1}$ as $\mathcal W$ on $\mathbb Z/m_j$ applied to $\delta_j|_K$ as a function of $u_K$ (the result does not depend on the choice of $x_K$, because $\mathcal W$ commutes with translations). Then
+\[\Big\|\Big(\sum_j(\mathcal W_j\delta_j)^2\Big)^{1/2}\Big\|_{L^q(G)}\le C\Big\|\Big(\sum_j|\delta_j|^2\Big)^{1/2}\Big\|_{L^q(G)}.\]
+
+\emph{Proof.} Lemma 1.2(1) applies with $\tilde q=q$ and $\tilde q=2$. For $q=2$ it suffices to integrate over each coset $K$ and sum. Let $1<q<2$, $y_j=\mathcal W_j\delta_j$. For $a>0,t\ge0$ let $\Phi(a,t)=(a^2+t^2)^{q/2}-a^q$. We have
+\[c\min(a^{q-2}t^2,t^q)\le\Phi(a,t)\le\min(a^{q-2}t^2,t^q)\tag{3.1}\]
+with $c=c_q>0$: the upper estimates follow from the concavity of $\tau\mapsto\tau^{q/2}$, the lower one for $t\le a$ from the estimate of the derivative $\frac q2(2a^2)^{q/2-1}$, and for $t=\lambda a>a$ from the fact that $((1+\lambda^2)^{q/2}-1)\lambda^{-q}$ is continuous and positive on $[1,\infty)$ and tends to $1$. The function $\Phi$ is increasing in $t$, decreasing in $a$, and by (3.1) $\Phi(a,t+t')\le C(\Phi(a,t)+\Phi(a,t'))$.
+
+Let $\varepsilon>0$, $\mathbf A_j^2=\varepsilon^2+\sum_{i<j}(|\delta_i|^2+y_i^2)$, $\mathbf B_j^2=\varepsilon^2+\sum_{i<j}|\delta_i|^2$. They are constant on $K\in G/G_{j-1}$. On $K$ let $\delta_j=\delta'+\delta''$, where $\delta'=\delta_j\mathbf1_{|\delta_j|\le\mathbf A_j}$. Then $y_j\le\mathcal W_j\delta'+\mathcal W_j\delta''$ and by (3.1) and the boundedness of $\mathcal W$ on $L^2$ and $L^q$
+\[\begin{aligned}&\int_K\Phi(\mathbf A_j,y_j)\le C\int_K\big(\mathbf A_j^{q-2}(\mathcal W_j\delta')^2+(\mathcal W_j\delta'')^q\big)\\
+&\qquad \le C\int_K\big(\mathbf A_j^{q-2}|\delta'|^2+|\delta''|^q\big)\le C\int_K\Phi(\mathbf A_j,|\delta_j|).\end{aligned}\]
+Hence
+\[\begin{aligned}&\int\mathbf A_{d+1}^q-\varepsilon^q=\sum_j\int\Phi\big(\mathbf A_j,(|\delta_j|^2+y_j^2)^{1/2}\big)\\
+&\qquad \le C\sum_j\int\Phi(\mathbf A_j,|\delta_j|)\le C\sum_j\int\Phi(\mathbf B_j,|\delta_j|)=C\Big(\int\mathbf B_{d+1}^q-\varepsilon^q\Big).\end{aligned}\]
+We let $\varepsilon\to0$. $\square$
+
+\section*{4. The estimate on a tree}
+
+\noindent\textbf{Lemma 4.1.} Let $(T,p_T,\xi)$ be a tree, $T\neq\varnothing$, and let $0<\eta\le1$ satisfy $\mu(E\cap S_p)\le\eta\mu(S_p)$ for every $p\in T$. Then
+\[|\Lambda_T(f)|\le C\,\eta^{1/r}\,\sup_{p\in T}\operatorname d(p)\;s(T)\;\mu(S_T).\]
+(For $r=\infty$ the factor $\eta^{1/r}$ equals $1$.)
+
+\emph{Proof.} We write $F_j=F_j^\xi$, $\omega_j=\omega_j(\xi)$, $\xi_j=n_j(\xi)$, $\Delta_j=\Delta^\xi_j$.
+
+\emph{Step 1. Chains.} For $x\in G$ the set $\mathfrak P(x)=\{p\in\mathfrak P:x\in S_p,\xi\in\omega_p\}$ is a chain (Lemma 2.1(1)). Descending from the largest element, one passes at each level $j=1,\dots,d$ successively through the arcs of the coset $x+G_{j-1}$ containing $x$, from the whole coset to the leaf $x+G_j$. Let $T(x)=T\cap\mathfrak P(x)$. Every $p\in T$ with $x\in S_p$ belongs to $T(x)$. By the convexity of $T$ the set $T(x)$ is an interval in the chain $\mathfrak P(x)$. If $T(x)\neq\varnothing$, let $p_x$ be its smallest and $p^x$ its largest element. For $p\in T$ let $R_p=\{x:T(x)\ne\varnothing,p_x=p\}\subset S_p$. The sets $R_p$ are disjoint and lie in $S_T$, and $C^T_Nf(x)=0$ outside their union.
+
+We have $R_p=\varnothing$ or $\mu(R_p)\ge\frac13\mu(S_p)$. Indeed, if $p$ is not a leaf, directly below $p$ in $\mathfrak P$ (among pairs with $\xi\in\omega$) there are two pairs with arcs equal to the halves of $S_p$ and the same $\omega$. By convexity $R_p$ is $S_p$ minus those of the halves whose pairs belong to $T$, and each half has at least $\lfloor\ell/2\rfloor\ge\ell/3$ elements. If $p$ is a leaf of level $j<d$, directly below it there is one pair (full, of level $j+1$) with the same set $S$, so $R_p\in\{\varnothing,S_p\}$. If $p$ is a leaf of level $d$, then $R_p=S_p$.
+
+If $x,y\in R_p$, then $p^x=p^y$, because both contain $S_p\ni x,y$, and hence belong to $T(x)\cap T(y)$.
+
+\emph{Step 2. Decomposition into levels.} Fix $p=p_x$ of level $i$, $p^x$ of level $c\le i$. For $c\le j\le i$ let
+\[\begin{aligned}&U_j(M)=\sum_{p\in T(x),\,j(p)=j}T_p^Mf(x),\quad 0\le M\le m_j;\\
+&\qquad \qquad\text{then}\qquad C_N^Tf(x)=\sum_{c\le j\le i,\ N\in\omega_j}U_j(N_j).\end{aligned}\]
+Let $a_j=a_{K_j,\omega_j}$, $K_j=x+G_{j-1}$, and $u_j=u_{K_j}$. The decomposition $\Pi_{\omega_j}f=\Pi_{\omega_{j-1}}f+\Delta_jf$ gives on $K_j$, by (2.2) and the description of the components,
+\[a_j=\alpha_je(\xi_j\cdot/m_j)+a_j^\flat,\qquad|\alpha_j|=|F_{j-1}|,\qquad\gamma_{\omega_j}a_j^\flat(u_j)=\Delta_jf,\tag{4.1}\]
+where $F_{j-1}$ is constant on $K_j$, and $a_j^\flat$ has no component with frequency $\xi_j$. For $c<j<i$ the set $T(x)$ contains the pairs for all arcs of the coset $K_j$ containing $x$, so $U_j(M)=\gamma_{\omega_j}(x)D_Ma_j(u_j(x))$, that is,
+\[\begin{aligned}&U_j(M)=\mathbf1_{M>\xi_j}\xi(x)F_{j-1}(x)+U_j^\flat(M),\\
+&\qquad \quad U_j^\flat(M)=\gamma_{\omega_j}(x)D_Ma_j^\flat(u_j(x)),\quad U_j^\flat(\xi_j)=\Delta_j^-f(x),\end{aligned}\tag{4.2}\]
+with $\Delta_j^-=\Delta_j^{\xi,-}$. Always $U_j(0)=0=U_j^\flat(0)$.
+
+\emph{Step 3. Variation over $N$.} We shall estimate $V^r_{N\in\Gamma}(C^T_Nf(x))$. We use the following fact. If $I$ is the union of consecutive intervals $I_1<\dots<I_n$ and $z_t=y_k+h_t$ for $t\in I_k$, then
+\[V^r(z;I)\le V^r(y)+3\Big(\sum_k\big(\sup_{I_k}|h|+V^r(h;I_k)\big)^r\Big)^{1/r}.\tag{4.3}\]
+Indeed, the increments of $h$ inside a single $I_k$ give at most $\sum_kV^r(h;I_k)^r$, and among the increments between different intervals at most one starts and at most one ends in each $I_k$.
+
+The sequence of sets $\omega_i\supset\omega_{i-1}\supset\dots\supset\omega_0=\{\xi\}$ consists of intervals in $\Gamma$. For $1\le j\le i$ let $B_j^-$ (respectively $B_j^+$) be the set of $N\in\omega_j$ with $N_j<\xi_j$ (respectively $N_j>\xi_j$). Then $\Gamma$ is the union of consecutive intervals: the part below $\omega_i$, $B_i^-,\dots,B_1^-,\{\xi\},B_1^+,\dots,B_i^+$, the part above $\omega_i$ (some may be empty). Outside $\omega_i$ we have $C_N^Tf(x)=0$. For $N\in B_j^\pm$ we have $N\in\omega_{j'}$ exactly for $j'\ge j$, and $N_{j'}=\xi_{j'}$ for $j'>j$. Let $Y_j=\sum_{\max(c,j+1)\le j'\le i}U_{j'}(\xi_{j'})$, $0\le j\le i$; $Y_i=0$ and $Y_j=Y_0$ for $j<c$. Hence
+\[C_N^Tf(x)=Y_j+\mathbf1_{j\ge c}U_j(N_j)\ \ (N\in B_j^\pm),\qquad C^T_\xi f(x)=Y_0 .\]
+By (4.2) this has the form in (4.3), in which $y$ on $B_j^\pm$ equals $Y_j$, increased by $\xi F_{j-1}$ for $B_j^+$ and $c<j<i$, while $h_N=U_j^\flat(N_j)$ for $c<j<i$, $h_N=U_j(N_j)$ for $j\in\{c,i\}$, and $h_N=0$ in the remaining cases. On $B_j^\pm$ the digit $N_j$ is a nondecreasing function of $N$, and $U_j$, $U_j^\flat$ vanish at $M=0$. Hence $\sup|h|+V^r(h)$ on $B_j^\pm$ is $\le2V^r_M(U_j^\flat)$, respectively $\le2V^r_M(U_j)$. Further, $V^r(y)\le2V^r_j(Y_j)+V^r_{c<j<i}(F_{j-1})+4\sup_{c<j<i}|F_{j-1}|$, and the increment $Y_{j-1}-Y_j$ equals $U_j(\xi_j)$ for $c\le j\le i$ and $0$ for $j<c$. Since $|U_j(\xi_j)|\le V^r_M(U_j)$ and $r\ge2$, from (4.2) we obtain
+\[\begin{aligned}&V_N^r(C_N^Tf(x))\le C\Big[V^r_M(U_c)+V^r_M(U_i)+\Big(\sum_{c<j<i}V^r_M(U_j^\flat)^2\Big)^{1/2}\\
+&\qquad +\sup_{c<j<i}|F_{j-1}|+V^r_{c\le j<i}(F_j)+V^r_{c\le j<i}\Big(\sum_{c<j'\le j}\overline\xi\Delta^-_{j'}f\Big)\Big].\end{aligned}\tag{4.4}\]
+In the last term we also used that $\overline\xi(x)$ is a constant of modulus $1$ for fixed $x$.
+
+\emph{Step 4. A majorant almost constant on $R_p$.} Let $\mathcal W$ be from Lemma 1.2 (for $m=m_j$ at level $j$). We claim that for all $x,y\in R_p$
+\[V_N^r(C^T_Nf(x))\le C\,W(y),\tag{4.5}\]
+where, with $c=c(y)$, $i=i(y)$ and $S^+=S_{p^y}$,
+\[\begin{aligned}&W=\mathcal W\big(a_c\mathbf 1_{S^{+*}}\big)(u_c)+\mathbf1_{c<i}\Big[\sup_{c<j\le i}|F_{j-1}|+\Big(\sum_{c<j\le i}\mathcal W(a_j^\flat)(u_j)^2\Big)^{1/2}\\
+&\qquad +V^r_{c\le j<i}(F_j)+V^r_{c\le j<i}\Big(\sum_{c<j'\le j}\overline\xi\Delta^-_{j'}f\Big)\Big].\end{aligned}\]
+The levels $c,i$ and the arc $S^+$ are common to $x$ and $y$. The set $S_p$ lies in one coset of $G_{i-1}$, and hence in one coset of $G_j$ for $j<i$. Therefore for $j<i$ the functions $u_j$, $F_j$ and $\overline\xi\Delta_j^-f$ (all $\mathcal F_j$-measurable) have the same values at $x$ and $y$. This takes care of the fourth, fifth and sixth terms of (4.4), and by Lemma 1.2(2) also of the third: $V^r_M(U_j^\flat)\le\mathcal W(a_j^\flat)(u_j(x))=\mathcal W(a_j^\flat)(u_j(y))$.
+
+Let $S=S_p$, $h=h(S)$, and let $h^+=h(S^+)$. For $c<i$: $U_i(M)$ is equal to $\gamma_{\omega_i}(x)E_M^{h+1}a_i(u_i(x))$ when $p$ is not a leaf, and to $\gamma_{\omega_i}(x)D_Ma_i(u_i(x))$ when it is. In the first case by Lemma 1.3(5) $|u_i(x)-u_i(y)|\le\ell(S)<2m_i2^{-h}=4m_i2^{-(h+1)}$ and $2^{h+1}\le2m_i$, and in the second $u_i(x)=u_i(y)$. Lemma 1.2(2) therefore gives $V^r_M(U_i)\le\mathcal W(a_i)(u_i(y))\le C|F_{i-1}(y)|+\mathcal W(a_i^\flat)(u_i(y))$, where we used (4.1) and Lemma 1.2(3),(4). Also for $c<i$: $U_c(M)=\gamma_{\omega_c}(x)(D_M-E_M^{h^+})a_c(u_c(x))$, $u_c(x)=u_c(y)$, and since $T_p^M$ depends only on the values on $S_p^*\subset S^{+*}$, one can replace $a_c$ by $a_c\mathbf1_{S^{+*}}$. Lemma 1.2(2) (with $2^{h^+}\le2m_c$) gives $V^r_M(U_c)\le2\mathcal W(a_c\mathbf1_{S^{+*}})(u_c(y))$. Finally for $c=i$: $U_i(M)=\gamma_{\omega_i}(x)(E^{h+1}_M-E^{h^+}_M)a_i(u_i(x))$ or the same with $D_M$ in place of $E^{h+1}_M$ for a leaf; again one can replace $a_i$ by $a_i\mathbf1_{S^{+*}}$. In the first case $|u_i(x)-u_i(y)|<4m_i2^{-(h+1)}\le4m_i2^{-h^+}$, in the second $u_i(x)=u_i(y)$, and Lemma 1.2(2) gives $V_M^r(U_i)\le2\mathcal W(a_i\mathbf1_{S^{+*}})(u_i(y))$. When $c=i$, the sum in (4.4) and the further terms are empty or zero. This proves (4.5).
+
+\emph{Step 5. The norm of the majorant.} We put $W=0$ on $S_T$ outside $\bigcup_pR_p$. We shall show that
+\[\int_{S_T}W^q\,d\mu\le C\,s(T)^q\mu(S_T).\tag{4.6}\]
+
+(a) The maximal elements $p^+$ of the set $T$ have pairwise disjoint $S_{p^+}$ (Lemma 2.1(1)), and $p^x$ is maximal in $T$. The integral of the $q$-th power of the first term is therefore $\le\sum_{p^+}\int_{K_{p^+}}\mathcal W(a\mathbf1_{S^{+*}})(u)^q\le C\sum_{p^+}\int_{S_{p^+}^*}|f_{p^+}|^q\le Cs_1(T)^q\sum_{p^+}\mu(S_{p^+}^*)\le Cs_1(T)^q\mu(S_T)$.
+
+(b) Let $c<j\le i$. The leaf $q_j=(x+G_{j-1},\omega_{j-1})$ of level $j-1$ lies in $\mathfrak P(x)$ between $p_x$ and $p^x$, so it belongs to $T$. On $S_{q_j}$ we have $|f_{q_j}|=|F_{j-1}|$ and this is a constant, so from $\mu(S^*_{q_j})\le7\mu(S_{q_j})$ we have $|F_{j-1}(x)|\le7s_1(T)$.
+
+(c) For $1\le j\le d$ let $I_j(x)=1$ when $j\ge2$, $P_j^\xi(x)\in T$ and $q_j(x)\in T$, and $I_j(x)=0$ otherwise. For $x$ with $T(x)\neq\varnothing$ the condition $I_j(x)=1$ holds exactly for $c<j\le i$, because $P^\xi_j(x)$ is the largest and $q_j(x)$ the smallest pair of its level in $\mathfrak P(x)$; elsewhere $I_j=0$. The function $I_j$ is $\mathcal F_{j-1}$-measurable. Let $\delta_j(x)=I_j(x)\,a_j^\flat(u_j(x))$, where $a_j^\flat$ is defined on the coset $K_j=x+G_{j-1}$ by formula (4.1), which makes sense for every $x\in G$ and $j$. The function $\delta_j$ is $\mathcal F_j$-measurable, $|\delta_j|=I_j|\Delta_jf|$, and since $I_j$ is constant on $K_j$, we have $I_j\,\mathcal W(a_j^\flat)(u_j)=\mathcal W_j\delta_j$. Lemma 3.1 gives
+\[\begin{aligned}&\Big\|\Big(\sum_{c<j\le i}\mathcal W(a_j^\flat)(u_j)^2\Big)^{1/2}\Big\|_{L^q(S_T)}\le C\Big\|\Big(\sum_jI_j|\Delta_jf|^2\Big)^{1/2}\Big\|_{L^q(G)}\\
+&\qquad \le C\big(s_2^+(T)+s_2^-(T)\big)\mu(S_T)^{1/q}.\end{aligned}\]
+In the last inequality we used that $I_j(x)=1$ implies $P_j^\xi(x)\in T$, so $P_j^\xi(x)\le p_T$ and $x\in S_T$, and the definition of $s_2^\pm(T)$ for $(p_T,\xi)$.
+
+(d) The sequences $\sum_{j'\le j}I_{j'}\overline\xi\Delta_{j'}f$ and $\sum_{j'\le j}I_{j'}\overline\xi\Delta_{j'}^-f$ are martingales with respect to $(\mathcal F_j)$. For $c\le j<i$ the increments of the first are the increments of $F_j$, and the increments of the second are the increments of the sum in the last term of $W$. By (Z2) and (Z3) the $L^q$ norms of the last two terms of $W$ are $\le C\|(\sum_jI_j|\Delta_jf|^2)^{1/2}\|_q+C\|(\sum_jI_j|\Delta_j^-f|^2)^{1/2}\|_q\le Cs(T)\mu(S_T)^{1/q}$, as in (c).
+
+Together we obtain (4.6).
+
+\emph{Step 6. Conclusion.} Let $x\in R_p$. The largest among the sets $\omega_{p'}$, $p'\in T(x)$, is $\omega_p$, so $C_N^Tf(x)=0$ for $N\notin\omega_p$. The term $w_l(C^T_{N_l}f-C^T_{N_{l-1}}f)(x)$ can be nonzero only when $N_l(x)\in\omega_p$ or $N_{l-1}(x)\in\omega_p$. By Hölder's inequality and (4.5)
+\[\Big|\sum_lw_l(C^T_{N_l}f-C^T_{N_{l-1}}f)(x)\Big|\le w_p(x)V_N^r(C^T_Nf(x))\le Cw_p(x)\inf_{R_p}W .\]
+Moreover, when $R_p\ne\varnothing$, by Hölder's inequality
+\[\begin{aligned}&\int_{R_p\cap E}w_p\le\mu(S_p)\Big(\frac{\mu(E\cap S_p)}{\mu(S_p)}\Big)^{1/r}\Big(\frac1{\mu(S_p)}\int_{S_p\cap E}w_p^{r'}\Big)^{1/r'}\\
+&\qquad \le3\eta^{1/r}\operatorname d(p)\mu(R_p).\end{aligned}\]
+Hence $|\Lambda_T(f)|\le C\eta^{1/r}\sup_T\operatorname d\cdot\sum_p\mu(R_p)\inf_{R_p}W\le C\eta^{1/r}\sup_T\operatorname d\int_{S_T}W$, and by (4.6) and Hölder's inequality $\int_{S_T}W\le Cs(T)\mu(S_T)$. $\square$
+
+\section*{5. Selection of trees}
+
+\noindent\textbf{Wave packets.} For $\omega\in\Gamma/A_j$ and $L\in G/G_j$, $0\le j\le d$, let $\varphi_{L,\omega}=\mu(L)^{-1/2}\mathbf1_L\gamma_\omega$.
+
+\noindent\textbf{Lemma 5.1.} (1) If $L\cap L'=\varnothing$ or $\omega\cap\omega'=\varnothing$, then $\varphi_{L,\omega}\perp\varphi_{L',\omega'}$ (the levels may be different). (2) $\mathbf1_L\Pi_\omega f=\langle f,\varphi_{L,\omega}\rangle\varphi_{L,\omega}$.
+
+\emph{Proof.} (2) follows from (2.1). In (1) assume $L\cap L'\neq\varnothing$, $\omega\cap\omega'=\varnothing$ and levels $j\le j'$. Then $L'\subset L$. If $\gamma_\omega-\gamma_{\omega'}\in A_{j'}$, we would have $\omega\subset\gamma_\omega+A_{j'}=\omega'$. Hence $\gamma_\omega-\gamma_{\omega'}\notin A_{j'}=G_{j'}^\perp$, so this character is nontrivial on $G_{j'}$ and its integral over the coset $L'$ of the group $G_{j'}$ is zero. $\square$
+
+\noindent\textbf{Lemma 5.2.} Let $P$ be convex and $\tau>0$. There exists a decomposition $P=P'\cup\bigcup_kT_k$ into disjoint sets, in which $P'$ and $P\setminus P'$ are convex, $(T_k)$ are trees, $s_1(P'),s_2^+(P'),s_2^-(P')\le\tau$ and
+\[\sum_k\mu(S_{T_k})\le C\tau^{-2}\|f\|_2^2 .\]
+
+\emph{Proof.} We shall successively remove from $P$ its intersections with certain lower sets. The remaining part is then always convex, the removed parts are convex, and the whole removed set is the intersection of $P$ with a union of lower sets, so it is also convex.
+
+\emph{Step 1 ($s_1$).} Let $\mathcal Q$ be the set of pairs $p''\in\mathfrak P$ with $\frac1{\mu(S_{p''})}\int_{S_{p''}}|f_{p''}|^2>\tau^2$, and $\mathcal Q_{\max}$ the set of its maximal elements. For distinct $p'',p'''\in\mathcal Q_{\max}$, by Lemma 2.1(1) $S_{p''}\cap S_{p'''}=\varnothing$ or $\omega_{p''}\cap\omega_{p'''}=\varnothing$. For $p''$ of level $j$ the set $S_{p''}$ is a union of cosets $L\in G/G_j$, so by Lemma 5.1 and Bessel's inequality
+\[\tau^2\sum_{p''\in\mathcal Q_{\max}}\mu(S_{p''})\le\sum_{p''}\sum_{L\subset S_{p''}}|\langle f,\varphi_{L,\omega_{p''}}\rangle|^2\le\|f\|_2^2 .\]
+Let $p\in P$ satisfy $\frac1{\mu(S_p^*)}\int_{S_p^*}|f_p|^q>\tau^q$. The set $S_p^*$ is a disjoint union of at most three arcs from $\mathcal A_{h(S_p)}$ in $K_p$, so for one of them, $S'$, the average of $|f_p|^q$ exceeds $\tau^q$, and since $q\le2$, the average of $|f_p|^2$ exceeds $\tau^2$. Hence $p'=(S',\omega_p)\in\mathcal Q$ (we have $f_{p'}=f_p$) and $p'\le p''$ for some $p''\in\mathcal Q_{\max}$. If $p''$ has a lower level than $p$, then $K_p$ lies in one coset of $G_{j(p'')}$ intersecting $S_{p''}$, so $S_p\subset K_p\subset S_{p''}$ and $p\le p''$. If the levels are equal, then $S'\subset S_{p''}$, $h(S_{p''})\le h(S')\le h(S_p)$ and $S_p$, equal or adjacent to $S'$ in $\mathcal A_{h(S_p)}$, lies in an arc from $\mathcal A_{h(S_{p''})}$ equal or adjacent to $S_{p''}$. In both cases $p\le(S^\circ,\omega_{p''})$ for one of the at most three arcs $S^\circ\in\mathcal A_{h(S_{p''})}$ that make up $S_{p''}^*$. We remove from $P$ successively the intersections with the lower sets of the pairs $(S^\circ,\omega_{p''})$, $p''\in\mathcal Q_{\max}$, with arbitrary $\xi\in\omega_{p''}$. The sum of the measures of the tops is $\le7\sum\mu(S_{p''})\le7\tau^{-2}\|f\|_2^2$, and for the remaining set $s_1\le\tau$.
+
+\emph{Step 2 ($s_2^-$).} Let $P_1$ be the set remaining after Step 1. As long as for the current set $P_n$ we have $s_2^-(P_n)>\tau$, we choose a pair $(p_0,\xi)$, $\xi\in\omega_{p_0}$, for which the expression in the definition of $s_2^-(P_n)$ exceeds $\tau$, with the smallest possible $\xi$ in the order of $\Gamma$. We put $T_n=\{p\in P_n:p\le p_0\}$, $p_{T_n}=p_0$, $\xi_{T_n}=\xi$, $P_{n+1}=P_n\setminus T_n$. The set $T_n$ is nonempty, so the process terminates. Since $P_{n+1}\subset P_n$, a pair not eligible at step $n$ is not eligible later, so $\xi_{T_1}\le\xi_{T_2}\le\cdots$.
+
+By $q\le2$ and Lemma 5.1(2), summing over the full pairs $Q=(K,\omega)\in T_n$ (each such pair is of the form $P_j^\xi(x)$, $x\in K\subset S_{p_0}$, $\omega=\omega_j(\xi)$),
+\[\begin{aligned}&\tau^2\mu(S_{T_n})\le\int_{S_{p_0}}\sum_{j:P_j^\xi(x)\in T_n}|\Delta_j^{\xi,-}f|^2\\
+&\qquad =\sum_{Q=(K,\omega)\in T_n\text{ full}}\ \sum_{0\le s<n_{j(Q)}(\xi)}|\langle f,\varphi_{K,\omega_s}\rangle|^2.\end{aligned}\tag{5.1}\]
+Here $K\in G/G_{j-1}$, $\omega_s\in\Gamma/A_{j-1}$, and the terms of $\Delta_j^{\xi,-}f=\sum_{s<n_j(\xi)}\Pi_{\omega_s}f$ are orthogonal on $K$. We claim that all wave packets from the right-hand sides of (5.1), for all $n$, are pairwise orthogonal (for distinct triples $(n,Q,s)$). Suppose not. By Lemma 5.1(1) there exist distinct triples $(n,Q,s)$, $(n',Q',s')$, $Q=(K,\omega)$, $Q'=(K',\omega')$ of levels $j\le j'$, with $K\cap K'\ne\varnothing$ and $\omega_s\cap\omega'_{s'}\neq\varnothing$. When $j=j'$, then $K=K'$ and $\omega_s=\omega'_{s'}$, so $\omega=\omega'$, $s=s'$ and $Q=Q'$; since the sets $T_n$ are disjoint, $n=n'$, a contradiction. Let $j<j'$. Then $K'\subset K$. Since $\omega\in\Gamma/A_j$, $\omega'_{s'}\in\Gamma/A_{j'-1}$, $j\le j'-1$, and these sets intersect, $\omega\subset\omega'_{s'}\subset\omega'$. Hence $Q'\le Q\le p_{T_n}$. Moreover $\xi_{T_n}\in\omega\subset\omega'_{s'}$, while $\xi_{T_{n'}}\in\omega'$ and $s'<n_{j'}(\xi_{T_{n'}})$. The elements $\xi_{T_n}$ and $\xi_{T_{n'}}$ therefore have the same digits at positions $>j'$, and at position $j'$ the first has the digit $s'$, smaller than the second. Hence $\xi_{T_n}<\xi_{T_{n'}}$, whence $n<n'$. The pair $Q'\in T_{n'}$ belonged to $P_n$ and $Q'\le p_{T_n}$, so $Q'\in T_n$, a contradiction with disjointness. Bessel's inequality and (5.1) give $\sum_n\mu(S_{T_n})\le\tau^{-2}\|f\|_2^2$.
+
+\emph{Step 3 ($s_2^+$).} To the remaining set we apply the same with $\Delta^{\xi,+}$, the condition $s>n_j(\xi)$ and the choice of the largest $\xi$; in the proof of orthogonality the inequalities between digits are reversed. The quantities $s_1$, $s_2^-$ do not increase under removal. $\square$
+
+\noindent\textbf{Lemma 5.3.} Let $\delta>0$ and let $U$ be a convex set of pairs with $\operatorname d(p)>\delta/2$. Then $U$ is a disjoint union of trees $T_k$ with $\sum_k\mu(S_{T_k})\le C\delta^{-r'}\mu(E)$.
+
+\emph{Proof.} Let $\mathcal R$ be the set of $p'\in\mathfrak P$ with $\int_{S_{p'}\cap E}w_{p'}^{r'}>(\delta/2)^{r'}\mu(S_{p'})$, and $\mathcal R_{\max}$ the set of maximal elements. Every $p\in U$ is $\le$ some $p'\in\mathcal R_{\max}$. We remove successively from $U$ the intersections with the lower sets of the elements of $\mathcal R_{\max}$; we obtain trees with arbitrary $\xi\in\omega_{p'}$. If distinct $p',p''\in\mathcal R_{\max}$ have a common point $x\in S_{p'}\cap S_{p''}$, then $\omega_{p'}\cap\omega_{p''}=\varnothing$. Hence for every $x$ and $l$ at most two $p'\in\mathcal R_{\max}$ with $x\in S_{p'}$ contain in $\omega_{p'}$ the element $N_l(x)$ or $N_{l-1}(x)$, and
+\[(\delta/2)^{r'}\sum_{p'\in\mathcal R_{\max}}\mu(S_{p'})\le\int_E\sum_{p'\in\mathcal R_{\max},\,x\in S_{p'}}w_{p'}(x)^{r'}\le2\mu(E).\qquad\square\]
+
+\noindent\textbf{Corollary 5.4.} Let $P_0\subset\mathfrak P$ be convex, $s_1(P_0),s_2^\pm(P_0)\le\sigma_0$, $\operatorname d(p)\le\delta_0$ for $p\in P_0$, $\mu(E\cap S_p)\le\eta\mu(S_p)$ for $p\in P_0$, $0<\eta\le1$. Then
+\[|\Lambda_{P_0}(f)|\le C\eta^{1/r}\sum_{\delta}\sum_\sigma\delta\sigma\min\big(\sigma^{-2}\|f\|_2^2,\ \delta^{-r'}\mu(E)\big),\tag{5.2}\]
+where $\delta$ runs over $\delta_02^{-n}$, and $\sigma$ runs over $\sigma_02^{-n}$, $n\ge0$.
+
+\emph{Proof.} We may assume $\sigma_0,\delta_0>0$. Let $\mathfrak P_\delta=\{p\in P_0:\delta/2<\operatorname d(p)\le\delta\}$; this set is convex by the monotonicity of $\operatorname d$. For $p$ with $\operatorname d(p)=0$ we have $w_p=0$ on $S_p\cap E$, so $\Lambda_{\{p\}}(f)=0$. Fix $\delta$ and let $P^{(0)}=\mathfrak P_\delta$. Given a convex $P^{(n)}$ with $s_1,s_2^\pm\le\sigma=\sigma_02^{-n}$, we apply Lemma 5.2 with $\tau=\sigma/2$ and obtain $P^{(n+1)}=P'$ and a convex $U_n=P^{(n)}\setminus P^{(n+1)}$. The set $U_n$ is, by Lemma 5.2, a union of trees with sum of the measures of the tops $\le C\sigma^{-2}\|f\|_2^2$, and by Lemma 5.3, with a different decomposition, a union of trees with sum $\le C\delta^{-r'}\mu(E)$. For every tree $T\subset U_n$ we have $s(T)\le3\sigma$. Choosing the better decomposition and applying Lemma 4.1 to each tree, we obtain $|\Lambda_{U_n}(f)|\le C\eta^{1/r}\delta\sigma\min(\cdots)$. The sets $P^{(n)}$ decrease and are finite, so from some point on they are constant and equal to $P^{(\infty)}$ with $s(P^{(\infty)})=0$. Every pair $p\in P^{(\infty)}$ forms a one-element tree, so by Lemma 4.1 $\Lambda_{\{p\}}(f)=0$. We sum over $n$ and $\delta$. $\square$
+
+\newpage
+\section*{6. Restricted weak type estimates}
+
+Let $\mathcal M^*g(x)=\sup\{\frac1{\mu(S_p^*)}\int_{S_p^*}|g|:p\in\mathfrak P,x\in S_p^*\}$.
+
+\noindent\textbf{Lemma 6.1.} $\mu(\{\mathcal M^*g>\lambda\})\le C\lambda^{-1}\|g\|_1$.
+
+\emph{Proof.} From the family of sets $S^*_p$ with average of $|g|$ greater than $\lambda$ we choose greedily pairwise disjoint $S_1^*,S_2^*,\dots$, taking each time a set disjoint from the previous ones with the lexicographically smallest (level, $h(S)$). Every set $S^*$ of the family intersects some chosen $S_k^*$ with a not larger pair (level, $h$). If the level of $S_k$ is smaller, then $S^*$ lies in one coset of $G_{j(S_k)}$, intersecting $S_k^*$, so $S^*\subset S_k^*$. If the levels are equal, then both cosets $K$ are equal and $h(S)\ge h(S_k)=:h$, so $\mathcal A_{h(S)}$ refines $\mathcal A_h$. Let $Q\in\mathcal A_h$ contain $S$. The arcs adjacent to $S$ in $\mathcal A_{h(S)}$ lie in $Q$ or in arcs adjacent to $Q$ in $\mathcal A_h$, so $S^*$ lies in the union of $Q$ and its neighbours from $\mathcal A_h$. This union intersects $S_k^*$, that is, the union of $S_k$ and its neighbours from $\mathcal A_h$. Hence $S^*$ lies in the union of at most seven cyclically consecutive arcs from $\mathcal A_h$ with middle arc $S_k$. By Lemma 1.3(3) the measure of this union is $\le21\mu(S_k)$. Hence the union of the family has measure $\le C\sum_k\mu(S_k^*)\le C\lambda^{-1}\|g\|_1$. $\square$
+
+For $f$ with $|f|\le\mathbf1_F$, $F\subset G$, we have $\|f\|_2^2\le\mu(F)$. We write $|F|=\mu(F)$. All constants below are independent of $J$, $N_l$, $w_l$.
+
+\noindent\textbf{Proposition 6.2.} Let $2<r<\infty$, $2<p<\infty$. For $|f|\le\mathbf1_F$ we have $|\Lambda(f)|\le C|F|^{1/p}|E|^{1/p'}$.
+
+\emph{Proof.} We take $q=2$ ($q>r'$). Let $|E|,|F|>0$. Always $s_1\le1$, because $|f_p|\le1$. For $(p_0,\xi)$ in the definition of $s_2^\pm$, on $K_j\subset S_{p_0}$ the function $\Delta_j^{\xi,\pm}f$ depends only on $f\mathbf1_{S_{p_0}}$ and the integral in the definition is, as in (5.1), a sum of $|\langle f\mathbf1_{S_{p_0}},\varphi\rangle|^2$ over pairwise orthogonal wave packets (for fixed $\xi$ the sets $\omega_s$, $s\ne n_j(\xi)$, from different levels $j$ are disjoint, and at one level different wave packets have disjoint $K$ or disjoint $\omega_s$). Hence $s_2^\pm\le1$. Fix $p_*$ with $2<p_*<\min(p,r)$ and $\theta=1/p_*$. By $\min(X,Y)\le X^\theta Y^{1-\theta}$ the right-hand side of (5.2) is at most
+\[\begin{aligned}&C\eta^{1/r}|F|^{1/p_*}|E|^{1/p_*'}\sum_\sigma\sigma^{1-2/p_*}\sum_\delta\delta^{1-r'/p_*'}\\
+&\qquad \le C\eta^{1/r}|F|^{1/p_*}|E|^{1/p_*'}\sigma_0^{1-2/p_*}\delta_0^{1-r'/p_*'},\end{aligned}\tag{6.1}\]
+where both exponents are positive, because $2<p_*<r$.
+
+\emph{When $|F|\le|E|$}, we take $P_0=\mathfrak P$, $\sigma_0=\delta_0=\eta=1$ and obtain $|\Lambda(f)|\le C|F|^{1/p_*}|E|^{1/p_*'}\le C|F|^{1/p}|E|^{1/p'}$, since $p>p_*$.
+
+\emph{When $|F|>|E|$}, let $\rho=|E|/|F|<1$ and $F'=F\setminus\{\mathcal M^*\mathbf1_E>C_1\rho\}$, where $C_1$ from Lemma 6.1 ensures $|F'|\ge\frac12|F|$. Let first $|f|\le\mathbf1_{F'}$ and $P_0=\{p:S_p^*\cap F'\ne\varnothing\}$. The set $P_0$ is convex, because by Lemma 2.1(2) together with $p$ it contains all $p'\ge p$. For $p\notin P_0$ the function $f_p$ vanishes on $S_p^*$ (by (2.1), because $S_p^*$ is a union of cosets of $G_{j(p)}$), so $T^M_pf=0$ and $\Lambda(f)=\Lambda_{P_0}(f)$. For $p\in P_0$ we have $\mu(E\cap S_p)\le\mu(E\cap S^*_p)\le C_1\rho\mu(S_p^*)\le7C_1\rho\mu(S_p)$. Since $w_{p'}\le1$ and $p'\ge p\in P_0$ gives $p'\in P_0$, we have $\operatorname d(p)\le(7C_1\rho)^{1/r'}$. In (6.1) we can therefore take $\eta=\min(1,7C_1\rho)$, $\delta_0=(7C_1\rho)^{1/r'}$, $\sigma_0=1$, which gives
+\[|\Lambda(f)|\le C\rho^{\frac1r+\frac1{r'}-\frac1{p_*'}}|F|^{1/p_*}|E|^{1/p_*'}=C\rho^{1-1/p_*'}\rho^{1/p_*'}|F|=C|E|.\]
+For arbitrary $f$ with $|f|\le\mathbf1_F$ we define $H_0=F$, $H_{k+1}=H_k\setminus H_k'$, where $H_k'$ arises from $H_k$ as $F'$ from $F$, as long as $|H_k|>|E|$. We have $|H_k|\le2^{-k}|F|$, so the number of steps is at most $1+\log_2(|F|/|E|)$. By the linearity of $\Lambda$ and the case $|F|\le|E|$ for the last set
+\[|\Lambda(f)|\le C|E|\Big(1+\log_2\frac{|F|}{|E|}\Big)+C|E|\le C|F|^{1/p}|E|^{1/p'}.\qquad\square\]
+
+\noindent\textbf{Proposition 6.3.} Let $r=\infty$, $1<p<2$. For $|f|\le\mathbf1_F$ we have $|\Lambda(f)|\le C|F|^{1/p}|E|^{1/p'}$.
+
+\emph{Proof.} We fix $q\in(1,p)$; now $r'=1$ and $q>r'$. For $\theta\in(0,\frac12)$ the right-hand side of (5.2) (with $\eta=1$, $\delta_0=1$) is at most
+\[C|F|^\theta|E|^{1-\theta}\sum_\sigma\sigma^{1-2\theta}\sum_\delta\delta^\theta\le C|F|^\theta|E|^{1-\theta}\sigma_0^{1-2\theta}.\tag{6.2}\]
+We estimate the sizes. First, $|f_p|\le\mathbf1_K\mathbb E_j\mathbf1_F\le1$, and $S_p^*$ is a union of cosets of $G_j$, so $\int_{S_p^*}|f_p|^q\le\mu(F\cap S_p^*)$. Second, for $P\subset\mathfrak P$ and $(p_0,\xi)$, $\xi\in\omega_{p_0}$,
+\[\int_{S_{p_0}}\Big(\sum_{j:P_j^\xi(x)\in P,P_j^\xi(x)\le p_0}|\Delta_j^{\xi,\pm}f|^2\Big)^{q/2}\le C\,\mu(F\cap S_{p_0}).\tag{6.3}\]
+Indeed, we sum here over $j$ with $K_j=x+G_{j-1}\subset S_{p_0}$, and on $K_j$ the function $\Delta_j^{\xi,\pm}f$ depends only on $f\mathbf1_{S_{p_0}}$. We can therefore replace $f$ by $f\mathbf1_{S_{p_0}}$, and extend the sum to all $j$ and $x\in G$. In the notation of (4.1) $|\Delta_j^{\xi,-}f|=|D_{\xi_j}a_j^\flat(u_j)|\le\mathcal W(a_j^\flat)(u_j)$, and $|\Delta_j^{\xi,+}f|\le|\Delta_j^\xi f|+|\Delta_j^{\xi,-}f|$. Lemma 3.1 (with $\delta_j=a_j^\flat(u_j)$, $|\delta_j|=|\Delta_j^\xi f|$) and (Z3) bound the $L^q$ norm of the square function by $C\|(\sum_j|\Delta_j^\xi f|^2)^{1/2}\|_q\le C\|f\mathbf1_{S_{p_0}}\|_q$, which gives (6.3).
+
+In particular, always $s_1,s_2^\pm\le C$. \emph{When $|E|\le|F|$}, from (6.2) with $P_0=\mathfrak P$, $\sigma_0=C$ and arbitrary $\theta<\frac12<\frac1p$ we have $|\Lambda(f)|\le C|F|^\theta|E|^{1-\theta}\le C|F|^{1/p}|E|^{1/p'}$.
+
+\emph{When $|E|>|F|>0$}, let $\rho=|F|/|E|$ and $E'=E\setminus\{\mathcal M^*\mathbf1_F>C_1\rho\}$, $|E'|\ge\frac12|E|$. Consider the form $\Lambda$ with $E'$ in place of $E$. Let $P_0=\{p:S_p\cap E'\neq\varnothing\}$. Together with $p$ it contains all $p'\ge p$, so it is convex, and pairs outside $P_0$ give no contribution. For $p\in P_0$ we have $\mu(F\cap S_p^*)\le C_1\rho\mu(S_p^*)$, so $s_1(P_0)\le C\rho^{1/q}$. If the integral in the definition of $s_2^\pm(P_0)$ for $(p_0,\xi)$ is nonzero, then there exists $p\in P_0$, $p\le p_0$, so $S_{p_0}\cap E'\ne\varnothing$ and $\mu(F\cap S_{p_0})\le7C_1\rho\mu(S_{p_0})$. By (6.3) $s_2^\pm(P_0)\le C\rho^{1/q}$. By (6.2) with $\sigma_0=C\rho^{1/q}$
+\[|\Lambda|\le C|E|\rho^{\theta+(1-2\theta)/q}\le C|E|\rho^{1/p}=C|F|^{1/p}|E|^{1/p'},\]
+if $\theta>0$ is chosen so small that $\theta+(1-2\theta)/q\ge1/p$; this is possible, because $1/q>1/p$. For the whole $E$ we iterate: $H_0=E$, $H_{k+1}=H_k\setminus H_k'$, as long as $|H_k|>|F|$. The form is additive with respect to $E$, $|H_k|\le2^{-k}|E|$, so the sum of the contributions is $\le C|F|^{1/p}\sum_k(2^{-k}|E|)^{1/p'}\le C|F|^{1/p}|E|^{1/p'}$, and the last set, of measure $\le|F|$, gives a contribution $\le C|F|^{1/p}|H_k|^{1/p'}$ by the previous case. $\square$
+
+\newpage
+\section*{7. End of the proof of Theorem 1}
+
+For fixed $J$ and $N_0\le\dots\le N_J$ (functions $G\to\Gamma$) consider the linear operator
+\[\mathcal Lf(x)=\big(\mathcal S_{N_l(x)}f(x)-\mathcal S_{N_{l-1}(x)}f(x)\big)_{l=1}^J .\]
+Choosing for given $f$ and $E$ coefficients $w_l(x)$ that realize the $\ell^r_J$ norm by duality with $\ell^{r'}_J$, we obtain from Propositions 6.2 and 6.3: for $|f|\le\mathbf1_F$ and every $E$
+\[\int_E\|\mathcal Lf(x)\|_{\ell^r_J}d\mu\le C|F|^{1/p}|E|^{1/p'}\]
+when ($2<r<\infty$ and $2<p<\infty$) or ($r=\infty$ and $1<p<2$). Taking $E=\{\|\mathcal Lf\|_{\ell^r_J}>\lambda\}$, we obtain the restricted weak type for the sublinear operator $f\mapsto\|\mathcal Lf\|_{\ell^r_J}$, and from the Marcinkiewicz theorem (in these open ranges of $p$) the inequality
+\[\|\mathcal Lf\|_{L^p(\ell^r_J)}\le C_{p,r}\|f\|_p,\tag{7.1}\]
+with a constant independent of $J$, $(N_l)$ and the group, in both ranges mentioned.
+
+Now let $1<p\le2$ and $p'<r<\infty$, where $r>2$. We look for $p_1>2$, $r_1>2$, $p_2\in(1,2)$ and $\vartheta\in(0,1)$ with
+\[\frac1p=\frac{1-\vartheta}{p_1}+\frac\vartheta{p_2},\qquad\frac1r=\frac{1-\vartheta}{r_1}.\]
+We have $0<\frac1r<\frac1{p'}\le\frac12$. When $p<2$, we choose $\vartheta\in(0,1)$ so that $\frac2r<1-\vartheta<\frac2{p'}$, which is possible, because $\frac1r<\frac1{p'}$ and $\frac2{p'}<1$. When $p=2$, we choose $\vartheta$ so that $\frac2r<1-\vartheta<1$. In both cases $r_1:=(1-\vartheta)r>2$. When $p_1$ tends to $2$ from above, the value $\frac1{p_2}$ determined from the first equation tends to $\frac1\vartheta(\frac1p-\frac{1-\vartheta}2)$. For $p<2$ this number is smaller than $1$, because this is equivalent to the inequality $\frac{1-\vartheta}2<\frac1{p'}$, and greater than $\frac12$, because $\frac1p>\frac12$. For $p=2$ it equals $\frac12$, and for $p_1>2$ the value $\frac1{p_2}$ is greater than $\frac12$. Hence for $p_1>2$ sufficiently close to $2$ we have $p_2\in(1,2)$. The choice depends only on $p,r$. Interpolating (7.1) for the fixed linear operator $\mathcal L$ between $L^{p_1}\to L^{p_1}(\ell^{r_1}_J)$ and $L^{p_2}\to L^{p_2}(\ell^\infty_J)$, we obtain (7.1) for $(p,r)$.
+
+Hence (7.1) holds for all $1<p<\infty$ and $\max(2,p')<r<\infty$. The group $G$ is finite, so for given $f$ one can choose $J=|\Gamma|$ and functions $N_l$ (with repetitions) for which $\|\mathcal Lf(x)\|_{\ell^r_J}=V^r_{N\in\Gamma}(\mathcal S_Nf(x))$ for every $x$. The sequence $(\mathcal S_Nf)_{N\in\Gamma}$ is $(S_nf)_{0\le n<|\Gamma|}$. The remaining sum $S_{|\Gamma|}f$ differs from $S_{|\Gamma|-1}f$ by one term $\widehat f(\gamma)\gamma$ of modulus $\le\|f\|_1\le\|f\|_p$, so
+\[V^r_{0\le n\le|\Gamma|}(S_nf)\le V^r_{0\le n<|\Gamma|}(S_nf)+\|f\|_p .\]
+This proves the variational inequality for finite groups, and by the reduction in §0 the whole of Theorem 1. $\square$
+
+\czesc{Part II. Blocks with a uniform estimate at the endpoints}
+
+For a finite set $B\subset\Gamma$ let $T_Bf=\sum_{\gamma\in B}\widehat f(\gamma)\chi_\gamma$. In this part $1<p<\infty$; $\T=\mathbb R/\Z$, $\chi_y(\theta)=e(y\cdot\theta)$ on finite-dimensional tori; for a vector (or a finitely supported sequence) $x$ we write $\abs x=\max_i\abs{x_i}$, $x_{\le i}=(x_1,\dots,x_i)$, $x_{<i}=x_{\le i-1}$. We denote a Fourier multiplier and its symbol by the same letter. For polynomials we allow arbitrary sets $B$ in $T_B$, and we extend the operator by density once an estimate has been proved.
+
+\akapit{Theorem E.} \emph{For every $G$ there exist finite sets $\varnothing=F_0\subseteq F_1\subseteq F_2\subseteq\cdots$, $\bigcup_kF_k=\Gamma$, such that for all admissible pairs $(p,r)$ and $f\in L^p(G)$
+\[\norm{V^r(T_{F_k}f:k\ge0)}_p\le B_{p,r}\norm f_p,\]
+and for all $1<p<\infty$, with $h_k=(T_{F_k}-T_{F_{k-1}})f$,
+\[\Bnorm{\Big(\sum_{k\ge1}\abs{h_k}^2\Big)^{1/2}}_p\le B_p\norm f_p.\]
+The constants $B_{p,r}$, $B_p$ do not depend on $G$, and the sets $F_k$ do not depend on $p,r,f$.}
+
+\section*{E1. Tools}
+
+\akapit{Lemma E.1 (Marcinkiewicz--Zygmund).} \emph{Let $W$ be a bounded linear operator on complex $L^p(\nu)$, $\nu$ $\sigma$-finite. For finite families $(f_a)$}
+\[\Bnorm{\Big(\sum_a\abs{Wf_a}^2\Big)^{1/2}}_p\le\norm W\,\Bnorm{\Big(\sum_a\abs{f_a}^2\Big)^{1/2}}_p.\]
+\dowod Let $(g_a)$ be independent standard complex Gaussian variables. For scalars $z_a$ the variable $\sum g_az_a$ has the distribution of $(\sum\abs{z_a}^2)^{1/2}g_1$, so $\EE\abs{\sum g_az_a}^p=\kappa_p(\sum\abs{z_a}^2)^{p/2}$, $\kappa_p=\EE\abs{g_1}^p\in(0,\infty)$. For fixed values of $g_a$ we have $\norm{\sum g_aWf_a}_p^p\le\norm W^p\norm{\sum g_af_a}_p^p$. We take expectations and apply Fubini's theorem. \koniec
+
+\akapit{Lemma E.2 (square functions).} \emph{There exists $b_p\ge1$ such that for every finite martingale in $L^p$ on a probability space with values in complex $\ell^2_M$, with differences $d_0,\dots,d_J$ (including the initial term $d_0$),}
+\[b_p^{-1}\Bnorm{\sum_jd_j}_{L^p(\ell^2)}\le\Bnorm{\Big(\sum_j\norm{d_j}_{\ell^2}^2\Big)^{1/2}}_p\le b_p\Bnorm{\sum_jd_j}_{L^p(\ell^2)},\]
+\emph{where $b_p$ does not depend on $M$, the space, the filtration or the length.}
+\dowod Fix a filtration $(\mathcal F_j)_{j=0}^J$ and signs $\varepsilon_j=\pm1$. The operator
+\[W_\varepsilon=\varepsilon_0\EE[\cdot\mid\mathcal F_0]+\sum_{j=1}^J\varepsilon_j\big(\EE[\cdot\mid\mathcal F_j]-\EE[\cdot\mid\mathcal F_{j-1}]\big)\]
+on $L^p(\mathcal F_J)$ maps $h=\sum d_j$ to $\sum\varepsilon_jd_j$. For real $h$ this is a martingale transform with constant multipliers (with an initial term), so by (Z3) $\norm{W_\varepsilon h}_p\le c_p\norm h_p$; $W_\varepsilon$ commutes with conjugation, so on complex $L^p$ its norm does not exceed $\beta_p=2c_p$. By Lemma E.1, applied to the coordinates, $W_\varepsilon$ acting coordinatewise has norm $\le\beta_p$ on $L^p(\ell^2)$. Since $W_\varepsilon^2$ is the identity on $L^p(\mathcal F_J)$,
+\[\beta_p^{-1}\Bnorm{\sum d_j}_{L^p(\ell^2)}\le\Bnorm{\sum\varepsilon_jd_j}_{L^p(\ell^2)}\le\beta_p\Bnorm{\sum d_j}_{L^p(\ell^2)}.\]
+We average the $p$-th powers over independent uniform signs. By (Z5) the norms $(\EE\norm{\sum\varepsilon_jv_j}^p)^{1/p}$ and $(\EE\norm{\sum\varepsilon_jv_j}^2)^{1/2}$ are comparable with constants depending only on $p$, and in $\ell^2$ we have $\EE\norm{\sum\varepsilon_jv_j}^2=\sum\norm{v_j}^2$. We apply this pointwise to $v_j=d_j(\omega)$ and integrate. \koniec
+
+Let $\le_\lex$ denote the lexicographic order on $\Z^n$, with the first coordinate most significant. On polynomials on $\T^n$ let $P_w=T_{\{y\ge_\lex w\}}$.
+
+\akapit{Lemma E.3.} \emph{Uniformly in $n$ we have $\norm{P_wg}_p\le\rho_p\norm g_p$ and $P_wg=\chi_wP_0(\chi_{-w}g)$.}
+\dowod By (Z1), with $r>\max(2,p')$ and thanks to $\sup_N\abs{\sigma_N}\le\abs{\sigma_0}+V^r_{N\ge0}(\sigma_N)$ for the symmetric sums $\sigma_N$ on $\T$, the maximal function of the symmetric partial sums is bounded on $L^p(\T)$ (the Carleson--Hunt theorem). Modulating the spectrum of a polynomial on $\T$ into the positive integers (the symmetric partial sums are then exactly the initial segments of the spectrum), we obtain a constant $\rho_p$, depending only on $p$, which bounds the maximum of all initial segments of the sums for an arbitrary finite spectrum, and by the reflection $x\mapsto-x$ also of all final segments. For $n$ dimensions: if the spectrum of $g$ lies in $[-K,K]^n$, $K\ge1$, put $q=2K+1$ and $v=(q^{n-1},\dots,q,1)$. On this box the map $y\mapsto y\cdot v$ strictly preserves the order: when the first difference of $y<_\lex y'$ is at position $i$, then $(y'-y)\cdot v\ge q^{n-i}-2K\sum_{j>i}q^{n-j}=1$. We therefore apply the result on the circle to $s\mapsto g(\theta+sv)$ for each $\theta$: the final segments of the spectrum in the two orders are the same. We integrate over $\theta$ and use translation invariance. The modulation identity follows from the invariance of the lexicographic order under translations. We extend the linear operators by density. \koniec
+
+\section*{E2. The tree}
+
+Fix $n,N\ge1$. The \emph{nodes} are certain sequences of integers of length $0,\dots,n-1$, the root being $\varnothing$. To every node $c$ we assign an integer $M_c\ge N$. A node $c$ of length less than $n-1$ has children $(c,j)$, $\abs j\le M_c$. We visit the nodes in depth-first order: first the node, then the subtrees of its children $(c,j)$ in order of \emph{decreasing} $j$, from $M_c$ to $-M_c$. Let $c_1=\varnothing,c_2,\dots,c_L$ be the resulting arrangement; we call $m$ the \emph{number} of the node $c_m$. Every descendant has a larger number than the node, and the subtree of a node occupies a block of consecutive numbers. Let $r_m=M_{c_m}$. We choose the numbers $r_m,R_m$ successively so that
+\begin{equation}\tag{E2.1}
+r_1=N,\qquad R_m\ge2^m\cdot16\,n\,r_m(2r_m+1)^n,\qquad r_{m+1}=R_m.
+\end{equation}
+This is well defined, because which node is the $(m+1)$-st depends only on $r_1,\dots,r_m$. The tree is finite. The sequence $(r_m)$ is increasing and $R_{m+1}\ge2R_m$. Let
+\begin{equation}\tag{E2.2}
+A=\big\{x\in\Z^n:\ \abs{x_{i+1}}\le M_{x_{\le i}}\ \text{for }i=0,\dots,n-1\big\},
+\end{equation}
+where the conditions are read successively: the conditions with smaller $i$ guarantee that $x_{\le i}$ is a node. Since $N\le M_c\le r_L$, we have $[-N,N]^n\cap\Z^n\subset A\subset\{\abs x\le r_L\}$; in particular $A$ is finite. For $c=c_m$ of length $k$ let
+\begin{equation}\tag{E2.3}
+\begin{split}
+H_m={}&\big\{x\in\Z^n:\ \exists\,1\le i\le k:\ x_{<i}=c_{<i},\ -M_{c_{<i}}\le x_i<c_i\big\}\\
+&\cup\big\{x\in\Z^n:\ x_{\le k}=c,\ \abs{x_{k+1}}\le r_m\big\}.
+\end{split}
+\end{equation}
+
+\akapit{Lemma E.4.} \emph{Let $r_0=-1$ and $1\le m\le L$. If $r_{m-1}<\abs x<R_m$, then $x\in A$ if and only if $x\in H_m$.}
+\dowod Let $c=c_m$ have length $k$. Assume $x\in A$. For some $i$ we have $r_{m-1}<\abs{x_{i+1}}\le M_{x_{\le i}}$. Since $(r_l)$ is increasing, the node $x_{\le i}$ has number $\ge m$. The node $v=x_{\le n-1}$ is equal to $x_{\le i}$ or is a descendant of it, so it also has number $\ge m$. If $v$ lies in the subtree of $c$ (including $c$), then $x_{\le k}=c$ and $\abs{x_{k+1}}\le M_c=r_m$. Otherwise $v$ occurs after the whole subtree of $c$. Since $v$ has length $n-1\ge k$ and does not lie in the subtree of $c$, we have $x_{\le k}\ne c$; let $i\le k$ be the first index with $x_i\ne c_i$. The nodes $(c_{<i},x_i)$ and $(c_{<i},c_i)$ are children of the same node, $v$ lies in the subtree of the first, $c$ in the subtree of the second. Since $v$ comes after $c$, the first child is visited after the second, so $x_i<c_i$. Finally, $x\in A$ gives $x_i\ge-M_{c_{<i}}$. In both cases $x\in H_m$.
+
+Conversely, let $x\in H_m$. We first show that there exists $j\le n$ such that the conditions (E2.2) with indices $<j$ are satisfied and, if $j\le n-1$, the node $x_{\le j}$ has number greater than $m$. In the first set of (E2.3) take $j=i$: $x_{<i}=c_{<i}$ is a node, the conditions with indices $<i-1$ are satisfied because $c_{\le i-1}$ is a node, and $-M_{c_{<i}}\le x_i<c_i\le M_{c_{<i}}$, so $x_{\le i}$ is a child of $c_{<i}$ visited after the child $c_{\le i}$, and hence after the whole subtree of $c_{\le i}$, which contains $c$. In the second set take $j=k+1$: $x_{\le k}=c$ is a node and $\abs{x_{k+1}}\le r_m=M_c$, so the conditions with indices $\le k$ are satisfied, and if $k+1\le n-1$, then $x_{\le k+1}$ is a child of $c$. If $j=n$, then $x\in A$. Otherwise $x_{\le j}$ is a node with number $>m$ (so $m<L$) and we use induction on $l=j,\dots,n-1$: if $x_{\le l}$ is a node with number $>m$, then $M_{x_{\le l}}\ge r_{m+1}=R_m>\abs x\ge\abs{x_{l+1}}$, so the condition with index $l$ is satisfied, and if $l+1\le n-1$, then $x_{\le l+1}$ is a child of $x_{\le l}$ and has number greater than $m$. Hence $x\in A$. \koniec
+
+\section*{E3. A simultaneous estimate for cylindrical projections}
+
+We take an arbitrary finite list of sets (E2.3), from different trees and possibly of different dimensions $\le n$. We treat each of them as a cylinder in $\Z^n$ (the additional coordinates are arbitrary). We also allow, for each position of the list, a different positive integer dilation $b$: all constants in the tests (E2.3), including the coordinates of prefixes and the bounds, are multiplied by $b$, and we take all integer points satisfying the tests (without divisibility conditions). We number the list $1,\dots,L$, remembering for each position the node, the labels of its tree and the radius.
+
+\akapit{Proposition E.5.} \emph{Let $v_p=4\rho_pb_p^2$. For all trigonometric polynomials $g_1,\dots,g_L$ on $\T^n$}
+\[\Bnorm{\Big(\sum_{m=1}^L\abs{T_{H_m}g_m}^2\Big)^{1/2}}_p\le v_p\Bnorm{\Big(\sum_{m=1}^L\abs{g_m}^2\Big)^{1/2}}_p.\]
+\dowod \emph{Step 1.} Using the rescaled values $c_i$, $M_{c_{<i}}$, $r_m$ in each test, let $\hat c_m\in\Z^n$ be $c_m$ extended by zeros and $h_m=\chi_{-\hat c_m}g_m$. Then $\abs{h_m}=\abs{g_m}$ and $\abs{T_{H_m}g_m}=\abs{T_{H_m-\hat c_m}h_m}$. For $y\ne0$ let $i(y)$ be the index of the first nonzero coordinate. If $c=c_m$ has length $k$, then by (E2.3)
+\begin{equation}\tag{E3.1}
+H_m-\hat c_m=\{0\}\cup\{y\ne0:\ y_{i(y)}\in J^m_{i(y)}\},
+\end{equation}
+where
+\[J^m_i=\begin{cases}[-M_{c_{<i}}-c_i,\,-1]\cap\Z,&i\le k\ (\text{possibly empty}),\\([-r_m,r_m]\cap\Z)\setminus\{0\},&i=k+1,\\\Z\setminus\{0\},&i>k+1.\end{cases}\]
+
+\emph{Step 2.} Let $d_i$, $1\le i\le n$, be the multiplier with symbol $\one_{\{y\ne0,\ i(y)=i\}}$, and $d_\infty$ integration over $\T^n$. Then $d_i=\EE[\cdot\mid\theta_i,\dots,\theta_n]-\EE[\cdot\mid\theta_{i+1},\dots,\theta_n]$, so $d_\infty,d_n,d_{n-1},\dots,d_1$ are the initial term and the differences of a martingale with respect to the filtration $\sigma(\theta_i,\dots,\theta_n)$, which increases as $i$ decreases; the filtration does not depend on $m$, and $d_\infty+d_n+\dots+d_1$ is the identity. By Lemma E.2, for functions $F=(F_m)_{m=1}^L\in L^p(\T^n;\ell^2_L)$
+\begin{equation}\tag{E3.2}
+b_p^{-1}\norm F_{L^p(\ell^2)}\le\Bnorm{\Big(\sum_{i,m}\abs{d_iF_m}^2\Big)^{1/2}}_p\le b_p\norm F_{L^p(\ell^2)},
+\end{equation}
+where $i\in\{1,\dots,n,\infty\}$. For $F_m=T_{H_m-\hat c_m}h_m$ we obtain from (E3.1) $d_iF_m=Q^m_id_ih_m$ ($1\le i\le n$) and $d_\infty F_m=d_\infty h_m$, where $Q^m_i$ has symbol $\one_{\{y_i\in J^m_i\}}$.
+
+\emph{Step 3.} Let $K\ge1$ be an integer greater than the absolute values of all coordinates of all points of the spectra of $h_1,\dots,h_L$. If $y$ belongs to one of these spectra and $i(y)=i$, then for every $\alpha\in\Z$
+\[y_i\ge\alpha\iff y\ge_\lex w(i,\alpha):=(0,\dots,0,\alpha,-K,\dots,-K),\]
+where $\alpha$ stands at position $i$. Indeed, the first $i-1$ coordinates of both vectors vanish; for $y_i\ne\alpha$ position $i$ decides, and for $y_i=\alpha$ either $i=n$ and $y=w(i,\alpha)$, or $y_{i+1}>-K$. Moreover, every $y$ with $\abs y<K$, including $y=0$, satisfies $y\ge_\lex w_*:=(-K,\dots,-K)$. The spectrum of $d_ih_m$ consists of the points of the spectrum of $h_m$ with $i(y)=i$, so the truncation of $d_ih_m$ to $\{\alpha\le y_i\le\beta\}$ ($\alpha\le\beta$) is equal to $P_{w(i,\alpha)}d_ih_m-P_{w(i,\beta+1)}d_ih_m$. The set $J^m_i$ is empty, equal to $\Z\setminus\{0\}$, or a union of at most two finite intervals; in the second case $Q^m_id_ih_m=d_ih_m=P_{w_*}d_ih_m$, and also $d_\infty h_m=P_{w_*}d_\infty h_m$. Hence for every pair $(i,m)$, $i\in\{1,\dots,n,\infty\}$,
+\[Q^m_id_ih_m=\sum_{s=1}^4\tau^s_{i,m}P_{w^s_{i,m}}d_ih_m,\qquad\tau^s_{i,m}\in\{-1,0,1\},\ w^s_{i,m}\in\Z^n,\]
+(for $i=\infty$ the left side means $d_\infty h_m$). By Lemma E.3 $\abs{P_wg}=\abs{P_0(\chi_{-w}g)}$. For each $s$, Lemma E.1 applied to $P_0$ (of norm $\le\rho_p$) and the family $(\chi_{-w^s_{i,m}}d_ih_m)_{i,m}$ gives
+\[\Bnorm{\Big(\sum_{i,m}\abs{\tau^s_{i,m}P_{w^s_{i,m}}d_ih_m}^2\Big)^{1/2}}_p\le\rho_p\Bnorm{\Big(\sum_{i,m}\abs{d_ih_m}^2\Big)^{1/2}}_p.\]
+We sum over $s$ and apply the triangle inequality in $L^p(\ell^2)$:
+\[\Bnorm{\Big(\sum_{i\le n,m}\abs{Q^m_id_ih_m}^2+\sum_m\abs{d_\infty h_m}^2\Big)^{1/2}}_p\le4\rho_p\Bnorm{\Big(\sum_{i,m}\abs{d_ih_m}^2\Big)^{1/2}}_p.\]
+The left side is equal to $\norm{(\sum_{i,m}\abs{d_iF_m}^2)^{1/2}}_p$. Applying (E3.2) once to $F$ (the left inequality) and once to $(h_m)$ (the right one), we obtain $\norm F_{L^p(\ell^2)}\le4\rho_pb_p^2\norm{(h_m)}_{L^p(\ell^2)}$. \koniec
+
+\section*{E4. One sequence of scales for all subgroups}
+
+Let $\gamma_1,\gamma_2,\dots$ exhaust $\Gamma$ (with repetitions if necessary), $\Gamma_k=\langle\gamma_1,\dots,\gamma_k\rangle$. Let $\mathsf T$ be the torsion subgroup of $\Gamma$, $\mathsf T_k=\mathsf T\cap\Gamma_k$, of finite order $t_k$. There exists a homomorphism
+\[x:\Gamma\to\Q^{(\mathbb N)},\qquad\ker x=\mathsf T,\qquad x(\Gamma_k)\subset q_k^{-1}\Z^k\]
+(with zeros appended), where $q_k$ are positive integers, $q_k\mid q_{k+1}$. Indeed, we go successively through the cosets of the generators in $\Gamma/\mathsf T$ and keep those which are independent over $\Z$ of those already kept. Every coset has a positive multiple in the span of those kept up to that moment; expressing it through this independent list and dividing the coordinates by the multiplicity, we obtain a well-defined additive map, injective on the quotient, because the quotient is torsion-free. To the successive kept generators we assign successive unit vectors, and we clear denominators cumulatively. For every $d$ we have an injective homomorphism
+\begin{equation}\tag{E4.1}
+\Gamma_d\to\Z^d\oplus\mathsf T_d,\qquad\gamma\mapsto(q_dx(\gamma),\tau_d(\gamma)),
+\end{equation}
+where $\tau_d$ is the projection onto $\mathsf T_d$ in an arbitrary decomposition of $\Gamma_d$ into a free and a torsion part (the projections for different $d$ need not be compatible). The model group is $\T^d\times\widehat{\mathsf T_d}$.
+
+We apply Section E2 successively in dimensions $k=1,2,\dots$. We number the nodes globally from $1$, tree $k$ occupies the interval $I_k=[a_k,b_k]\cap\Z$, and for $m\in I_k$ we write $n_m=k$. Here $r_m,R_m$ are physical radii: the integer parameters of tree $k$ at node $m$ are $q_kr_m$, $q_kR_m$ (and $N=q_kr_{a_k}$). We put $r_1=1$ and choose successively integers
+\[R_m\ge2^{m+4}kr_mt_k(2q_kr_m+1)^k,\qquad r_{m+1}=R_m,\]
+also between trees. This implies the conditions (E2.1) in the local numbering of each tree. Let $A^{(k)}$ be the set (E2.2) of tree $k$ and
+\[F_0=\varnothing,\qquad F_k=\{\gamma\in\Gamma_k:\ q_kx(\gamma)\in A^{(k)}\}.\]
+Inside $\Gamma_k$ the set $F_k$ contains all $\gamma$ with $\abs{x(\gamma)}\le r_{a_k}$ and is contained in $\{\abs{x(\gamma)}\le r_{b_k}\}$. The fibres of $x$ in $\Gamma_k$ have at most $t_k$ elements. Hence the sets $F_k$ are finite and increasing: $F_k\subset F_{k+1}$, because $r_{a_{k+1}}=R_{b_k}\ge r_{b_k}$. They exhaust $\Gamma$, because $r_{a_k}\to\infty$.
+
+For a node $m\in I_k$ let $\HH_m$ be the set of all $\gamma\in\Gamma$ satisfying the tests (E2.3) on the first $k$ coordinates of $q_kx(\gamma)$, read as equalities and inequalities also for non-integer values. On $\Gamma_k$ the coordinates are integers and by Lemma E.4, writing $x=x(\gamma)$,
+\begin{equation}\tag{E4.2}
+\one_{F_k}(\gamma)=\one_{\HH_m}(\gamma)\quad\text{when }\gamma\in\Gamma_k,\ \abs x<R_m\ \text{and}\ (m=a_k\ \text{or}\ \abs x>r_{m-1}).
+\end{equation}
+On $\Gamma_d$, $d\ge k$, these tests become cylindrical tests on the first factor of (E4.1) with dilation $q_d/q_k$. Hence Proposition E.5 applies simultaneously to $\HH_m$, $m\le b_d$, on polynomials with spectrum in $\Gamma_d$: we transfer the distribution through (E4.1) and integrate the estimate on the torus over the finite variable.
+
+Fix $d$ and $L=b_d$. For $l\in I_k$, $l\le L$, let $\Phi_l$ be the convolution on $G$ with symbol
+\[\Phi_l(\gamma)=\one_{\Gamma_k}(\gamma)\prod_{i=1}^k\big(1-\abs{x_i(\gamma)}/R_l\big)_+.\]
+This is the Fourier transform of a symmetric probability density. Indeed, the symbol has finite support, is even, equal to one at zero and positive definite: the indicator of a subgroup is a Gram kernel on differences (unit vectors indexed by cosets), each triangular factor is a Gram kernel (translates of the normalized indicator of an interval of length $R_l$ on the line), and a product of such kernels is positive definite. The polynomial with these coefficients therefore has a nonnegative integral against every squared modulus of a polynomial; it is real and nonnegative everywhere by density (for square roots of nonnegative continuous functions) and the full support of Haar measure. Let
+\[U_m=\prod_{l=m}^L\Phi_l^2\ (1\le m\le L),\qquad U_m=0\ (m\le0),\]
+\[D_m=U_m-U_{m-1}\ (1\le m\le L),\qquad D_0=D_{L+1}=0,\qquad\widetilde D_m=D_{m-1}+D_m+D_{m+1}.\]
+The symbols $U_m$ increase with $m$ from zero and are $\le1$; $D_m$ and $\widetilde D_m=U_{\min(m+1,L)}-U_{m-2}$ take values in $[0,1]$. The symbols $U_m$, $D_m$ vanish outside $\Gamma_{n_m}\cap\{\abs x<R_m\}$. For $\gamma\in\Gamma_{n_m}$
+\begin{equation}\tag{E4.3}
+1-U_m(\gamma)\le2n_m\abs x\sum_{l=m}^LR_l^{-1}\le4n_m\abs x/R_m,
+\end{equation}
+because the further coordinates of $x$ are zeros (so for each $l$ at most $2n_m$ factors differ from one), $1-\prod t_i\le\sum(1-t_i)$ for $t_i\in[0,1]$ and $R_{l+1}\ge2R_l$. Let $\eta_m=4n_mr_m/R_m$; by the choice of $R_m$
+\[\eta_mt_{n_m}(2q_{n_m}r_m+1)^{n_m}\le2^{-m}/4.\]
+
+\akapit{Lemma E.6.} \emph{For $f\in L^p(G)$ and $g_1,\dots,g_L\in L^p(G)$}
+\[\Bnorm{\Big(\sum_{m=1}^L\abs{D_mf}^2\Big)^{1/2}}_p\le b_p\norm f_p,\qquad\Bnorm{\sum_{m=1}^LD_mg_m}_p\le b_{p'}\Bnorm{\Big(\sum_{m=1}^L\abs{g_m}^2\Big)^{1/2}}_p.\]
+\dowod Let $Z_0$ be uniformly distributed on $G$, and let $\xi_l$ have the density with transform $\Phi_l$, all independent. Let $Z_j=Z_{j-1}+\xi_{L-j+1}$ ($1\le j\le L$) and $\GG_j=\sigma(Z_j,\dots,Z_L)=\sigma(Z_j,\xi_{L-j},\dots,\xi_1)$; these $\sigma$-algebras decrease with $j$. By the invariance of Haar measure $Z_j$ is uniform and independent of $(\xi_1,\dots,\xi_L)$, so $Z_j$, $\xi_L+\dots+\xi_{L-j+1}$ and $(\xi_{L-j},\dots,\xi_1)$ are jointly independent. Since $Z_0=Z_j-(\xi_L+\dots+\xi_{L-j+1})$ and the kernels are symmetric,
+\[\EE[f(Z_0)\mid\GG_j]=(\Phi_L\cdots\Phi_{L-j+1}f)(Z_j),\qquad\EE[u(Z_j)\mid Z_0]=(\Phi_L\cdots\Phi_{L-j+1}u)(Z_0).\]
+Let $Jf=f(Z_0)$ (an isometry), $J^*=\EE[\cdot\mid Z_0]$, identifying functions of $Z_0$ with functions on $G$. Taking $j=L-m+1$, we obtain $U_m=J^*\EE[\cdot\mid\GG_{L-m+1}]J$ for $1\le m\le L$, and $\GG_{L-m+1}$ increase with $m$. Hence $D_mf=J^*\delta_m$, where $\delta_1=\EE[Jf\mid\GG_L]$, $\delta_m=\EE[Jf\mid\GG_{L-m+1}]-\EE[Jf\mid\GG_{L-m+2}]$ are the initial term and the differences of a martingale with last term $\EE[Jf\mid\GG_1]$. Conditional expectation is a contraction on $L^p(\ell^2)$, so by Lemma E.2 ($M=1$)
+\[\Bnorm{\Big(\sum\abs{D_mf}^2\Big)^{1/2}}_p\le\Bnorm{\Big(\sum\abs{\delta_m}^2\Big)^{1/2}}_p\le b_p\norm{\EE[Jf\mid\GG_1]}_p\le b_p\norm f_p.\]
+For the second inequality let $h\in L^{p'}(G)$. The symbols $D_m$ are real, so $\int(D_mg_m)\overline h=\int g_m\overline{D_mh}$ and by the Schwarz and Hölder inequalities and the first inequality for $p'$
+\[\Big\lvert\int\Big(\sum D_mg_m\Big)\overline h\Big\rvert\le b_{p'}\Bnorm{\Big(\sum\abs{g_m}^2\Big)^{1/2}}_p\norm h_{p'}.\]
+\koniec
+
+\akapit{Lemma E.7.} \emph{For $r>2$ and $0=m_0<m_1<\dots<m_s\le L$}
+\[\norm{V^r(U_mf:0\le m\le L)}_p\le C_{p,r}\norm f_p,\qquad\Bnorm{\Big(\sum_{j=1}^s\abs{(U_{m_j}-U_{m_{j-1}})f}^2\Big)^{1/2}}_p\le b_p\norm f_p.\]
+\dowod Let $M_m=\EE[Jf\mid\GG_{L-m+1}]$, $1\le m\le L$; then $U_mf=J^*M_m$. Lépingle's inequality (Z2) (separately for the real and imaginary parts, with the filtration extended beyond the last term) gives $\norm{V^r(M_m:1\le m\le L)}_p\le C_{p,r}\norm{Jf}_p$. Adjoining a zero at the beginning costs at most $\abs{M_1}$ in the variation: the extended list is the sum of the list with $M_1$ repeated at the beginning and a correction at the first index. For the second estimate, the sampled martingale $M_{m_1},\dots,M_{m_s}$ satisfies Lemma E.2, including the initial term. The variation and the square norm of the increments are convex functions of a finite list, so the conditional Jensen inequality for $J^*$ gives both estimates. \koniec
+
+\section*{E5. Comparison of the block endpoints with a martingale}
+
+Let $A_k=T_{F_k}$, $B_k=U_{a_k-1}$, $W_k=A_k-B_k$ for $1\le k\le d$ and $A_0=B_0=W_0=0$.
+
+\akapit{Proposition E.8.} \emph{For real constants $\abs{s_k}\le1$}
+\[\Bnorm{\sum_{k=1}^ds_kW_kf}_p\le M_p\norm f_p,\qquad M_p=1+3b_{p'}v_pb_p.\]
+\dowod We first prove the decomposition
+\begin{equation}\tag{E5.1}
+W_k=\sum_{m\in I_k}\widetilde D_mT_{\HH_m}D_m+\mathcal E_k,\qquad\sum_{k=1}^d\norm{\mathcal E_k}_{p\to p}\le1.
+\end{equation}
+The support of $B_k$ lies in $F_k$: for $k>1$ it is contained in $\Gamma_{k-1}\cap\{\abs x<r_{a_k}\}$, and $B_1=0$. Hence $A_kB_k=B_k$. Telescoping $D_m$ over $I_k$, we see that the symbol of the remainder is
+\[e_k=\one_{F_k}(1-U_{b_k})+\sum_{m\in I_k}\big(\one_{F_k}-\widetilde D_m\one_{\HH_m}\big)D_m.\]
+The first term does not exceed $\eta_{b_k}$ on $F_k$ by (E4.3). Fix $m\in I_k$; it suffices to consider $\gamma\in\Gamma_k$ with $\abs x<R_m$, because otherwise $D_m=0$. If $m\ge2$, $\gamma\in\Gamma_{n_{m-1}}$ and $\abs x\le r_{m-1}$, then the modulus of the summand does not exceed $D_m(\gamma)\le1-U_{m-1}(\gamma)\le\eta_{m-1}$. On the rest of the support (E4.2) applies: when $m>a_k$, we have $\Gamma_{n_{m-1}}=\Gamma_k$, so $\abs x>r_{m-1}$; at the root $m=a_k$ the equality requires no condition. Moreover, on the rest $U_{m-2}(\gamma)=0$: for $m\le2$ by definition; for $m\ge3$ either $\gamma\notin\Gamma_{n_{m-1}}$ (so $\gamma\notin\Gamma_{n_{m-2}}$), or $\abs x>r_{m-1}=R_{m-2}$. Hence on the rest the modulus of the summand does not exceed $\one_{F_k}(\gamma)\big(1-U_{\min(m+1,L)}(\gamma)\big)$. For $m<L$ this is at most $\eta_{m+1}$, because $\gamma\in\Gamma_{n_{m+1}}$ and $\abs x<R_m=r_{m+1}$. For $m=L$ (that is, $k=d$) we obtain from $F_d\subset\Gamma_d\cap\{\abs x\le r_L\}$ the bound $\eta_L$.
+
+Each bound $\eta_j$ was thus used only on $\Gamma_{n_j}\cap\{\abs x\le r_j\}$, a set with at most $t_{n_j}(2q_{n_j}r_j+1)^{n_j}$ elements, and each index $j$ occurs, in all trees together, at most four times (as the end of a tree, a predecessor, a successor and the last index). Hence
+\[\sum_k\sum_\gamma\abs{e_k(\gamma)}\le4\sum_{j=1}^L\eta_jt_{n_j}(2q_{n_j}r_j+1)^{n_j}\le1.\]
+The projection onto a single frequency has norm $\le1$ (Hölder), which proves (E5.1).
+
+Now let $g_m=s_{n_m}T_{\HH_m}D_mf$. The second inequality of Lemma E.6, applied separately to the three shifts after renumbering and appending zeros, gives
+\[\Bnorm{\sum_m\widetilde D_mg_m}_p\le3b_{p'}\Bnorm{\Big(\sum\abs{g_m}^2\Big)^{1/2}}_p\le3b_{p'}v_pb_p\norm f_p;\]
+the last step is Proposition E.5 through (E4.1) for all cylinders at once ($D_mf$ has spectrum in $\Gamma_d$) and the first inequality of Lemma E.6. This and (E5.1) complete the proof. \koniec
+
+\section*{E6. Proof of Theorem E}
+
+\akapit{Lemma E.9.} \emph{Let $0=N_0\le N_1\le\dots\le N_d$ be integers, $z=(z_j)_{j=0}^{N_d}$ a sequence, $r\ge1$, $v_k=V^r(z_j:N_{k-1}\le j\le N_k)$. Then}
+\[V^r(z_j:0\le j\le N_d)\le V^r(z_{N_k}:0\le k\le d)+2\Big(\sum_{k=1}^dv_k^r\Big)^{1/r}.\]
+\dowod Fix a list of increments. If an interval $[u,w]$ contains no endpoint $N_k$, we regard the whole increment as a left one. Otherwise we split it at the first and the last endpoint in $[u,w]$; the part in between is the middle increment (missing parts are zeros). The middle intervals have disjoint interiors and fit into a single partition of the sequence of endpoints (with gaps inserted). All left and right intervals lie in single blocks and have disjoint interiors, so the $\ell^r$ norm of the left increments, and likewise of the right ones, does not exceed $(\sum v_k^r)^{1/r}$. We apply the triangle inequality in $\ell^r$ and take the supremum. \koniec
+
+\akapit{Proof of Theorem E.} Let $(p,r)$ be admissible. We work up to block $d$. By Proposition E.8 and (Z5),
+\begin{equation}\tag{E6.1}
+\Bnorm{\Big(\sum_{k=1}^d\abs{W_kf}^2\Big)^{1/2}}_p\le C_pM_p\norm f_p,
+\end{equation}
+because pointwise the square function is the second moment of $\sum\varepsilon_kW_kf$ over independent signs, which we compare with the $p$-th one and integrate. The variation of a finite sequence $(w_k)$ (with $w_0=0$) does not exceed $2\norm{(w_k)}_{\ell^r}\le2\norm{(w_k)}_{\ell^2}$, because $r\ge2$. Since $B_0=B_1=0$, and the remaining $B_k$ sample $U_m$, Lemma E.7 and (E6.1) give $\norm{V^r(A_kf:0\le k\le d)}_p\le C_{p,r}\norm f_p$. For $h_k=(A_k-A_{k-1})f$ the increments of $B_kf$ satisfy the second estimate of Lemma E.7 (after omitting the repeated zero), and the increments of $W_kf$ cost at most twice the left side of (E6.1); hence $\norm{(\sum_{k\le d}\abs{h_k}^2)^{1/2}}_p\le B_p\norm f_p$, where $B_p$ depends only on $p$ (the estimate (E6.1) does not use $r$). Both estimates are uniform in $d$, and the sets $F_k$ do not depend on $d$; passing to the limit $d\to\infty$ by monotone convergence completes the proof. \koniec
+
+\czesc{Part III. An additional digit and the enumeration}
+
+For a linear order $\prec$ on $\Gamma$ and a trigonometric polynomial $g$ let $\W_rg$ denote the $r$-variation of the partial sums of its finite spectrum in this order, including zero and the whole polynomial. The order need not be an enumeration. Inserting zero coefficients does not change this variation.
+
+\akapit{Lemma T.} \emph{There exists a single linear order $\prec$ on $\Gamma$ such that for every finite list of polynomials $g_1,\dots,g_d$ and all admissible pairs
+\begin{equation}\tag{T.1}
+\Bnorm{\Big(\sum_{k=1}^d(\W_rg_k)^r\Big)^{1/r}}_p\le K_pC^{\mathrm I}_{p,r}\Bnorm{\Big(\sum_{k=1}^d\abs{g_k}^2\Big)^{1/2}}_p,
+\end{equation}
+where $C^{\mathrm I}_{p,r}$ is the constant from Theorem 1 of Part~I, and $K_p$ the upper constant in Khintchine's inequality for complex scalars.}
+\dowod We embed $\Gamma$ in $\Q^{(\mathbb N)}\oplus(\Q/\Z)^{(\mathbb N)}$ (the parentheses denote finite support). We start from the trivial subgroup and adjoin generators $u$ successively to a subgroup $A$ on which the embedding $\varphi$ is already defined. If no positive multiple of $u$ belongs to $A$, we assign to $u$ a fresh rational unit vector. Otherwise let $n$ be the least positive integer with $nu\in A$. We take an element $w$ supported on the coordinates of $\varphi(nu)$ with $nw=\varphi(nu)$ (both groups are divisible) and put $\varphi(u)=w+\frac1n$ on a fresh torsion coordinate. All relations involving $u$ follow from $nu\in A$, because their coefficients at $u$ form $n\Z$. The fresh coordinate forces an element $a+ju$ of the kernel ($a\in A$) to satisfy $n\mid j$, so it lies in $A$, where $\varphi$ is injective. The order $\prec$ is the lexicographic order first by the rational coordinates, then by the torsion representatives in $[0,1)$, in both cases starting from the first coordinate.
+
+Fix the polynomials. Clearing denominators on their joint spectrum, we embed the subgroup generated by it in $\Z^a\oplus(\Z/b\Z)^c$ with some $a,c\ge0$, $b\ge2$, preserving the order: we multiply the rational coordinates by a common denominator and identify the torsion ones with multiples of $1/b$. Let $X=\T^a\times(\Z/b\Z)^c$ and let $G_k$ be the corresponding polynomials on $X$ with cyclic characters $e(jy/b)$. The joint distributions of the characters are preserved, also for continuous functions of finitely many sums.
+
+Let $M=N!$, where $N$ is so large that $b\mid M$, $d\le M$ and $1+a+c\le N$. We translate all free frequencies by the same $v\in\Z^a$ so that they are nonnegative, and take $N$ so large that they are less than $M$ in each coordinate. We encode the frequency $(u,w)$ of the polynomial $G_k$ as
+\[(k-1,\ u+v,\ (M/b)w,\ 0,\dots,0)\in H_N:=(\Z/M\Z)^N.\]
+The lexicographic order of the representatives from $\{0,\dots,M-1\}$, with the first coordinate most significant, is the digit order from Part~I for the chain in which we adjoin the coordinates successively from the last to the first. The supports of different blocks $k$ are disjoint, the blocks follow one another in the order of $k$, and the order inside a block agrees with $\prec$. At a point $(t,z,y,\dots)$ of the dual grid the polynomial of block $k$ multiplied by the sign $\varepsilon_k$ is equal to
+\[\varepsilon_k\,e((k-1)t/M)\,e(v\cdot z/M)\,G_k(z/M,\;y\bmod b),\]
+and likewise for every initial segment inside the block. The distribution of $(z/M,y\bmod b)$ is uniform on the grid of mesh $1/M$ in $\T^a$ times the full finite factor.
+
+The variation of the whole signed polynomial dominates pointwise the $\ell^r$ norm of the variations of the individual blocks: the maximizing lists in each block can be extended to the endpoints of the block and joined, removing repeated indices; the value carried over from earlier blocks cancels in every increment. We apply Theorem 1 of Part~I on $H_N$, raise to the power $p$ and average over independent signs. The phase factors have modulus one, so a lower bound for the left side is the $p$-th power of the left side of (T.1) on the grid. On the right, Khintchine's inequality applied pointwise gives the $p$-th power of the right side of (T.1) on the grid. As $N\to\infty$ (with $b\mid N!$), the averages over the grid converge to integrals over $X$, because both integrands are continuous (a finite variation is a maximum of finitely many continuous expressions). We transfer the result back to $G$. The order $\prec$ was chosen before the polynomials and the exponents. \koniec
+
+\section*{Proof of Theorems A(i) and B(i)}
+
+B(i) is Corollary 2(a) of Part~I. Let $G$ be infinite.
+
+\emph{The case of torsion $\Gamma$.} Corollary 2(b) of Part~I gives an enumeration of type $\omega$ for which Theorem 1 of Part~I gives $(\ast)$ with constant $C^{\mathrm I}_{p,r}$, and also almost everywhere convergence.
+
+\emph{The case when $\Gamma$ has an element of infinite order.} Take $F_k$ from Theorem~E and the order $\prec$ from Lemma~T. The enumeration: successively the nonempty differences $F_k\setminus F_{k-1}$, each in the order $\prec$. This is an enumeration of the whole of $\Gamma$, independent of $p,r,f$. Let $h_k=(T_{F_k}-T_{F_{k-1}})f$. Up to the $d$-th block (empty blocks are allowed), by Lemma E.9
+\[V^r(S_mf:0\le m\le\abs{F_d})\le V^r(T_{F_k}f:0\le k\le d)+2\Big(\sum_{k\le d}(\W_rh_k)^r\Big)^{1/r},\]
+because inside a block $S_mf$ differs from the partial sums of $h_k$ by a constant. Theorem~E and Lemma~T give
+\[\norm{V^r(S_mf:m\le\abs{F_d})}_p\le\big(B_{p,r}+2K_pC^{\mathrm I}_{p,r}B_p\big)\norm f_p,\]
+and we let $d\to\infty$. The constant does not depend on $G$.
+
+\emph{Convergence (in both cases).} For given $p$ choose one admissible $r$. Finite variation gives the Cauchy condition almost everywhere (otherwise there would exist infinitely many disjoint jumps of a fixed size), and $\sup_m\abs{S_mf}\le V^r(S_mf)$, because $S_0f=0$. The uniform boundedness of $S_m$ on $L^p$ and the density of polynomials (for which $S_mg=g$ from some point on) give convergence in norm to $f$, which identifies the pointwise limit. \koniec
+
+\czesc{Part IV. Lower bounds}
+
+This part does not use Parts I--III. The enumeration of the dual is arbitrary.
+
+\section*{O1. Test sets}
+
+\akapit{Lemma O.1.} \emph{Let $1<p<\infty$. {\rm (a)} If $A\subset\Gamma$ is a finite subgroup of order $D$ and $f=\sum_{\gamma\in A}\chi_\gamma$, then $\norm f_p=D^{1/p'}$. {\rm (b)} If $\gamma\in\Gamma$ has infinite order and $f=\sum_{j=1}^D\chi_{j\gamma}$, then $\norm f_p\le c_pD^{1/p'}$.}
+\dowod (a) $f=D\one_{A^\perp}$, where $A^\perp$ is the subgroup of points at which all characters from $A$ are equal to $1$; $\mu(A^\perp)=1/D$. (b) By the remark on transference, the distribution of $f$ is the distribution of $R_D(x)=\sum_{j=1}^De(jx)$ on $\T$, and $\abs{R_D(x)}\le\min(D,1/(2\abs x))$ for $0<\abs x\le1/2$; we integrate, splitting the interval at $\abs x=1/(2D)$. \koniec
+
+\akapit{Corollary O.2.} \emph{If $\Gamma$ is infinite, then for arbitrarily large $D$ there exists a set $E\subset\Gamma$ of cardinality $D$ with $\norm{\sum_E\chi_\gamma}_p\le c_pD^{1/p'}$.}
+\dowod If $\Gamma$ has an element of infinite order, we apply Lemma O.1(b). Otherwise $\Gamma$ is torsion and infinite, so it has finite (because finitely generated) subgroups of arbitrarily large order; we apply O.1(a). \koniec
+
+\section*{O2. The case $r<p'$}
+
+In an arbitrary enumeration let the $\gamma$ from $E$ stand at positions $i_1<\dots<i_D$. The list of indices $0,i_1,\dots,i_D$ has, for $f=\sum_E\chi_\gamma$, increments equal to single characters, so $V^r(S_mf:m\ge0)\ge D^{1/r}$ everywhere. The estimate $(\ast)$ would give $D^{1/r}\le C\,c_pD^{1/p'}$, which for arbitrarily large $D$ requires $r\ge p'$.
+
+\section*{O3. The case $r=p'$ with $1<p<2$: energy of blocks}
+
+Let $\phi_1,\dots,\phi_D$ be orthonormal on a probability space, $\abs{\phi_i}=1$, and let $V$ be the $r$-variation of the sums $\sum_{i\le n}\phi_i$, $0\le n\le D$, where $r=p'>2$. For $L=2^j\le D$ we divide the indices into consecutive blocks of length $L$ (the last one may be shorter), and by $B$ we denote the sums over the blocks. Let $A_L=D^{-1}\sum_B\abs B^2$. By orthonormality $\int A_L=1$, and $A_L\le L$, because a block of length $l\le L$ contributes at most $l^2\le Ll$. There are at most $2D/L$ blocks, and their sums are increments along a single list of indices, so by Hölder's inequality
+\[A_L\le D^{-1}(2D/L)^{1-2/r}V^2\le2D^{-2/r}L^{2/r-1}V^2.\]
+Let $W=V/D^{1/r}$ and $a=1-2/r=2/p-1>0$. Then $A_L\le\min(L,2W^2L^{-a})$. At a fixed point we sum over dyadic lengths: the lengths $L\le W^p$ give together at most $2W^p$, the remaining ones at most $C_pW^2(W^p)^{-a}=C_pW^p$, because $2-pa=p$ (for $W=0$ there is nothing to prove). Hence
+\[1+\lfloor\log_2D\rfloor=\int\sum_{2^j\le D}A_{2^j}\le C_p\int W^p,\]
+that is, $\norm V_p\ge c_pD^{1/r}(1+\log D)^{1/p}$.
+
+Apply this to $\phi_i=$ the characters of the set $E$ from Corollary O.2 in the order determined by the enumeration. The sums $\sum_{i\le n}\phi_i$ are values of $S_mf$, so $V\le V^r(S_mf:m\ge0)$. Hence
+\[\frac{\norm{V^r(S_mf)}_p}{\norm f_p}\ge c_p'(1+\log D)^{1/p}\to\infty,\]
+and $(\ast)$ does not hold for $r=p'$, $1<p<2$.
+
+\section*{O4. The case $r\le2$ with $p\ge2$}
+
+It suffices to exclude $r=2$, because the variation increases when $r$ decreases. (For $p<2$ and $r\le2$ we have $r<p'$, which is settled by O2.) We first show that $(\ast)$ with $r=2$ implies the same estimate for the sums $Y_k=\sum_{j\le k}Z_j$, $Y_0=0$, of independent variables $Z_j$ with a common uniform distribution on the unit circle or on the roots of unity of a fixed prime degree:
+\begin{equation}\tag{O.1}
+\norm{V^2(Y_k:0\le k\le n)}_p\le C\norm{Y_n}_p\qquad(n\ge1).
+\end{equation}
+We consider either one infinite group (Theorem A), or a sequence of finite groups $G_s$ with $\abs{G_s}\to\infty$ and constants uniformly bounded by $C$ (passing to a subsequence if necessary) (Theorem B).
+
+\emph{Unbounded orders.} Let the orders of the elements of $\Gamma$ (respectively $\Gamma_s$, along a subsequence) be unbounded, where infinite order also counts. For fixed $n$ we take the characters $b^ju_b$, $1\le j\le n$, with integers $b\to\infty$ and $\operatorname{ord}(u_b)>b^{n+1}$. For large $b$ they are distinct, and for a fixed nonzero integer vector $(a_j)$ the number $\sum a_jb^j$ is, for large $b$, nonzero and smaller in absolute value than $b^{n+1}$, so $(\sum a_jb^j)u_b\ne0$. The joint distributions therefore converge (by moments) to independent uniform variables on the circle. We pass to a subsequence on which the permutation determined by the enumeration is constant. We apply $(\ast)$ to the sum of these characters: after removing repetitions, the partial sums are the successive sums in this permutation. The $p$-th power of their variation and the $p$-th power of the modulus of the final value are continuous functions, so the estimate passes to the limit, and the limiting distribution is invariant under permutations.
+
+\emph{Bounded orders.} Let some number $Q$ annihilate $\Gamma$ (respectively all $\Gamma_s$). For an infinite group, for some prime divisor $q$ of the number $Q$ the kernel $\Gamma[q]=\{\gamma:q\gamma=0\}$ is infinite: otherwise multiplication by $Q$, as a composition of multiplications by primes with finite kernels, would have a finite kernel, whereas it is the zero map. For finite groups $\abs{\Gamma_s}\le\prod_q\abs{\Gamma_s[q]}^{e_q}$, where $Q=\prod q^{e_q}$, so along a subsequence, for some $q$, we have $\abs{\Gamma_s[q]}\to\infty$. We choose $n$ vectors linearly independent over $\mathbb F_q$ in $\Gamma[q]$ (respectively $\Gamma_s[q]$). Their characters are independent and uniform on the roots of degree $q$ (moments), and since the distribution is invariant under permutations, we obtain (O.1) as above.
+
+\emph{Contradiction.} The variables $Z_j$ are centred and $\abs{Z_j}=1$. For an integer $l$ with $2l\ge p$, in the expansion of $\EE\abs{Y_n}^{2l}$ the terms with an index occurring exactly once vanish, so there remain terms with at most $l$ distinct indices, $O_l(n^l)$ in number; hence $\norm{Y_n}_p\le C_p\sqrt n$. Let $Q_n=V^2(Y_k:0\le k\le n)^2$. From (O.1) and $p\ge2$ it follows that $A:=\sup_n\EE Q_n/n<\infty$. For fixed $h$ the variable $Q_n$ dominates the sum of $\lfloor n/h\rfloor$ independent copies of $Q_h$ from consecutive blocks (we join their maximizing lists). The weak law of large numbers therefore gives $\PP\{Q_n/n<\EE Q_h/h-\delta\}\to0$ for $\delta>0$. Choosing $h$ with $\EE Q_h/h>A-\delta$ and using $(A-Q_n/n)_+\le A$, we obtain $\EE(A-Q_n/n)_+\to0$. Since $\EE Q_n/n\le A$, the positive deviations have no larger mean, so $Q_n/n\to A$ in probability. But $Q_n\ge\abs{\Re Y_n}^2$, and the central limit theorem for the real parts (of positive variance) gives a positive $\liminf_n\PP\{\abs{\Re Y_n}^2/n>A+1\}$. A contradiction. \koniec
+
+\section*{Proof of Theorems A(ii) and B(ii)}
+
+Let $1<p<\infty$, $1\le r<\infty$, $r\le\max(2,p')$. The possibilities are: $r<p'$ (O2); $r=p'$ and $p<2$ (O3); $r\le2$ and $p\ge2$ (O4; for $p=2$ this includes $r=2=p'$). They exhaust the condition $r\le\max(2,p')$. For A(ii) we apply O2--O4 on a single infinite $G$. For B(ii) suppose that along some subsequence the constants are bounded by $C$. In O2 and O3 we take $E=\Gamma_s$ (Lemma O.1(a) with $D=\abs{G_s}\to\infty$), and O4 is formulated also for sequences of finite groups. We obtain a contradiction. \koniec
+
+\czesc{Division of work}
+
+The base argument of Part~I was found in work with Claude; OpenAI Codex added the extension of characters needed for infinite chains. Part~II comes from an earlier draft written by OpenAI Codex, building on tree and martingale arguments from earlier drafts of the same project. Part~III is due to OpenAI Codex. The multiscale energy argument at the endpoint $r=p'$ in Part~IV was proposed during planning and written by OpenAI Codex. Claude assembled the parts, simplified the test sets in Part~IV, and translated the text into English.
+
+\begin{thebibliography}{PSTW}
+\bibitem[Ba]{Banuelos} R.~Ba\~nuelos, \emph{The foundational inequalities of D.~L.~Burkholder and some of their ramifications}, arXiv:1012.4850v2.
+\bibitem[CT]{CT} M.~Cowling and T.~Tao, \emph{Some light on Littlewood--Paley theory}, Math. Ann. \textbf{321} (2001); arXiv:math/0011246.
+\bibitem[HLP]{HLP} T.~P.~Hyt\"onen, M.~T.~Lacey and I.~Parissis, \emph{A variation norm Carleson theorem for vector-valued Walsh--Fourier series}, Rev. Mat. Iberoam. \textbf{30} (2014), 979--1014; arXiv:1209.3383.
+\bibitem[HR]{HR} E.~Hewitt and G.~Ritter, \emph{Fourier series on certain solenoids}, Math. Ann. \textbf{257} (1981), 61--83.
+\bibitem[LL]{LL} A.~Lewko and M.~Lewko, \emph{Estimates for the square variation of partial sums of Fourier series and their rearrangements}, arXiv:1106.0871.
+\bibitem[vN]{vN} J.~van Neerven, \emph{$\gamma$-Radonifying operators -- a survey}, arXiv:0911.3788v2.
+\bibitem[OSTTW]{OSTTW} R.~Oberlin, A.~Seeger, T.~Tao, C.~Thiele and J.~Wright, \emph{A variation norm Carleson theorem}, arXiv:0910.1555v2.
+\bibitem[PSTW]{PSTW} L.-E.~Persson, F.~Schipp, G.~Tephnadze and F.~Weisz, \emph{An analogy of the Carleson--Hunt theorem with respect to Vilenkin systems}, J. Fourier Anal. Appl. \textbf{28} (2022), article 48.
+\bibitem[Sch]{Schipp} F.~Schipp, \emph{On orthonormal product systems}, Acta Math. Acad. Paedagog. Nyh\'azi. \textbf{20} (2004), 185--206.
+\bibitem[ZK]{ZK} P.~Zorin-Kranich, \emph{Weighted L\'epingle inequality}, arXiv:1908.05937.
+\end{thebibliography}
+\end{document}
