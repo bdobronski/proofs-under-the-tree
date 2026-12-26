@@ -1,0 +1,328 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\setlength{\textwidth}{6.2in}\setlength{\oddsidemargin}{0.15in}\setlength{\evensidemargin}{0.15in}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+% Clickable links are optional: without hyperref's dependencies the file still compiles.
+\IfFileExists{kvsetkeys.sty}%
+  {\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}}%
+  {\newcommand{\href}[2]{##2}\newcommand{\texorpdfstring}[2]{##1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Bnorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+
+\title[Character bases on compact abelian groups]{Schauder bases of characters\\ on compact metrizable abelian groups}
+\date{December 26, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For every compact metrizable abelian group $G$ we construct one enumeration of its characters which is a Schauder basis of $L^p(G)$ simultaneously for all $1<p<\infty$. The norms of the partial sum operators are bounded by a constant that depends only on $p$, and not on $G$. The proof reduces the problem to a dimension-free theorem on tori, proved in a separate paper. The remaining steps are a uniform bound for finite groups and a transfer of multiplier norms between groups, which does not use Pontryagin duality.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\small\textbf{Draft status (remove before circulation as a finished paper).}
+The proof was found and written by an AI system (Claude, Anthropic). Another one (OpenAI Codex) reviewed an earlier version and wrote a part of the formalization. The text has been checked only by AI reviewers. Theorem~\ref{thm:main}, together with everything it depends on, has been verified in the Lean proof assistant (Section~\ref{sec:lean}). The argument in this text reduces Theorem~\ref{thm:main} to Theorem~\ref{thm:sets}, which is proved in another draft of the same kind \cite{CB}. Neither draft has been reviewed by a human expert, and the novelty of the result has not been established. Bibliography items marked ``not consulted'' are known only through the works named there.}}
+\end{center}
+
+\section{Introduction}
+
+Compact groups are assumed to be Hausdorff. Let $G$ be a compact abelian group with its Haar probability measure, and let $L^p(G)$ be the complex space. A \emph{character} is a continuous homomorphism from $G$ to the unit circle. We ask whether the characters of $G$ can be enumerated so that they form a Schauder basis of $L^p(G)$, that is, so that every $f\in L^p(G)$ has a unique expansion $f=\sum_l\alpha_l\chi_l$ which converges in norm in the given order.
+
+\begin{theorem}\label{thm:main}
+There are constants $K_p$, $1<p<\infty$, depending only on $p$, with the following property. For every compact metrizable abelian group $G$ there is an enumeration of all its characters which is a Schauder basis of $L^p(G)$ for every $1<p<\infty$, and whose partial sum operators have norm at most $K_p$ on $L^p(G)$. If $G$ is finite, the enumeration is finite and ``Schauder basis'' means a linear basis.
+\end{theorem}
+
+One enumeration serves all exponents. Nothing is claimed about unconditional or pointwise convergence, or about $p=1$ and $p=\infty$.
+
+Metrizability cannot be omitted. If $\gamma\ne\gamma'$ are characters, then $\int(\gamma\overline{\gamma'}-1)=-1$, hence
+\begin{equation}\label{eq:separated}
+\norm{\gamma-\gamma'}_\infty\ge\norm{\gamma-\gamma'}_p\ge\norm{\gamma-\gamma'}_1\ge1 .
+\end{equation}
+The characters separate the points of $G$ \cite[Proposition 7.15]{Sanders}. If there were only countably many of them, they would define an injective continuous map of $G$ into a countable product of circles, which is a homeomorphism onto its image because $G$ is compact, and $G$ would be metrizable. Hence if $G$ is not metrizable, it has uncountably many characters, and by \eqref{eq:separated} the space $L^p(G)$ is not separable and has no Schauder basis.
+
+For $G=\T^\infty$ the theorem was proved in \cite{CB}, where it contradicts a conjecture of Pe\l czy\'nski \cite[Problem 5.1]{Pelczynski} as it is quoted in \cite[Example 8.5]{RWZ}. The main step there is the following statement. For $A\subset\Z^n$ let $\norm A_p$ be the norm on $L^p(\T^n)$ of the Fourier multiplier with symbol $\one_A$.
+
+\begin{theorem}[{\cite[Theorem 1.2]{CB}}]\label{thm:sets}
+There are constants $C_p\ge1$, $1<p<\infty$, such that for all integers $n,N\ge1$ there is a finite set $A$ with $[-N,N]^n\cap\Z^n\subset A\subset\Z^n$ and $\norm A_p\le C_p$ for every $1<p<\infty$.
+\end{theorem}
+
+The present paper reduces the general case to this one. What is proved here is the following implication.
+
+\begin{theorem}\label{thm:reduction}
+Suppose that the constants $C_p\ge1$, $1<p<\infty$, have the property stated in Theorem~\ref{thm:sets}. Then the conclusion of Theorem~\ref{thm:main} holds with
+\[
+K_p=C_p(3+2\rho_p+2Y_p),
+\]
+where $\rho_p$ is the norm of the Riesz projection on $L^p(\T)$ and $Y_p$ is the constant of Lemma~\ref{lem:torsion}; both depend only on $p$.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from Theorems~\ref{thm:sets} and~\ref{thm:reduction}. It therefore depends on the proof of Theorem~\ref{thm:sets} in \cite{CB}, which is not repeated here. Theorem~\ref{thm:sets} cannot be avoided, since it follows in turn from Theorem~\ref{thm:main} for $G=\T^\infty$ \cite[Remark 6.1]{CB}.
+
+\subsection*{Related results}
+Hewitt and Ritter \cite[(1.6)]{HR} discuss, for an arbitrary infinite compact metric abelian group other than $\T$, how to arrange the characters into finite increasing blocks $\Gamma_0\subset\Gamma_1\subset\cdots$ which exhaust the dual group, and ask, among other questions, for an analogue of the theorem of M.~Riesz, that is, for inequalities $\norm{S_nf}_p\le A_p\norm f_p$, $1<p<\infty$, where $S_nf$ is the part of the Fourier series of $f$ with frequencies in $\Gamma_n$. Theorem~\ref{thm:main} answers this question in the affirmative: take for $\Gamma_n$ the first $n+1$ characters. It does not address their questions on pointwise convergence, summability and uniqueness. For certain solenoids they prove that such partial sums over blocks converge in $L^p$ \cite[Theorem (6.4)]{HR}.
+
+For products $\prod_k\Z/m_k\Z$ with arbitrary $m_k$, the introduction of \cite{ChenHong} attributes the uniform boundedness of the partial sums, $1<p<\infty$, to Young \cite{Young}. Lemma~\ref{lem:torsion} below is a finite form of this fact; we include a proof because we could not consult \cite{Young} and because we need the uniformity in the moduli. We do not present Lemma~\ref{lem:torsion} as new. According to \cite[(1.6)]{HR}, Gosselin \cite{Gosselin} obtained the theorem of M.~Riesz for a large class of zero-dimensional groups.
+
+\subsection*{Outline}
+The dual group $\Gamma$ is the union of an increasing sequence of finitely generated subgroups, each isomorphic to $\Z^n\oplus\Phi$ with $\Phi$ finite. In such a subgroup we take the finite sets $A\times\Phi$ with $A$ from Theorem~\ref{thm:sets}, and order the new elements first lexicographically in $\Z^n$ and then in $\Phi$ (Section~\ref{sec:proof}). This needs a bound for initial segments of $\Phi$ which does not depend on $\Phi$ (Sections~\ref{sec:cyclic} and~\ref{sec:finite}), and a comparison of multiplier norms on a group and on the dual of a subgroup of $\Gamma$ (Section~\ref{sec:transfer}).
+
+\section{Conventions and tools}\label{sec:tools}
+
+Throughout $1<p<\infty$ and $1/p+1/p'=1$. We write $e(t)=e^{2\pi it}$ and $\T=\mathbb R/\Z$. It is convenient to work with the following notion, which covers all groups that occur below.
+
+A \emph{character system} on a probability space $(X,\mu)$ is a family $(\chi_i)_{i\in I}$ of measurable functions $X\to\C$, indexed by an abelian group $I$ written additively, such that $\abs{\chi_i}=1$, $\chi_{i+j}=\chi_i\chi_j$ and $\int\chi_i\,d\mu=0$ for $i\ne0$. Then $\chi_0=1$ and $\chi_{-i}=\overline{\chi_i}$, so the $\chi_i$ are orthonormal in $L^2(\mu)$. The characters of a compact abelian group form a character system for the Haar probability measure, indexed by the dual group: if $\chi(a)\neq1$, then $\int\chi=\chi(a)\int\chi$ by invariance.
+
+A \emph{polynomial} is a finite combination $g=\sum_ia_i\chi_i$; its coefficients are unique, and $i$ is a \emph{frequency} of $g$ if $a_i\ne0$. For $E\subset I$ let $T_Eg=\sum_{i\in E}a_i\chi_i$, and let $\norm E_p\in[0,\infty]$ be the least $C$ with $\norm{T_Eg}_p\le C\norm g_p$ for all polynomials $g$. We put $0\cdot\infty=0$. On $\T^n$ we use the characters $e(y\cdot\theta)$, $y\in\Z^n$. For finite $A\subset\Z^n$ the number $\norm A_p$ is then the norm of the Fourier multiplier on $L^p(\T^n)$, as in the introduction, since polynomials are dense; for infinite sets it is defined by polynomials only. The following rules are immediate.
+\begin{equation}\label{eq:rules}
+\norm{E\cap F}_p\le\norm E_p\norm F_p,\qquad
+\norm{E\sqcup F}_p\le\norm E_p+\norm F_p,\qquad
+\norm{I\setminus E}_p\le1+\norm E_p .
+\end{equation}
+If $F\subset E$, then $\norm{E\setminus F}_p\le\norm E_p+\norm F_p$. A set with one element has norm $1$, because $\abs{a_i}=\abs{\int g\overline{\chi_i}}\le\norm g_1\le\norm g_p$. Multiplication by $\chi_i$ is an isometry, so $\norm{E+i}_p=\norm E_p$.
+
+We use three known tools.
+
+\emph{The Riesz projection.} Let $\rho_p<\infty$ be the norm on $L^p(\T)$ of the projection onto the frequencies $k\ge0$ (M.~Riesz); clearly $\rho_p\ge1$. We need the following well-known consequence.
+
+\emph{Square functions.} There is $\beta_p\ge1$, depending only on $p$, such that for every finite martingale with values in $\C$ and in $L^p$, with differences $d_0,d_1,\dots,d_r$, where $d_0$ is the initial term,
+\begin{equation}\label{eq:sq}
+\beta_p^{-1}\Bnorm{\sum_jd_j}_p\le\Bnorm{\Bigl(\sum_j\abs{d_j}^2\Bigr)^{1/2}}_p\le\beta_p\Bnorm{\sum_jd_j}_p .
+\end{equation}
+This is due to Burkholder \cite{Burkholder}. It follows from his theorem on martingale transforms \cite[Theorem 1.1.1]{Banuelos}, by which the norms of $\sum_j\varepsilon_jd_j$ and $\sum_jd_j$ in $L^p$ are comparable, uniformly in the signs $\varepsilon_j=\pm1$ (for complex martingales consider the real and imaginary parts), by averaging over all choices of signs and applying Khintchine's inequality pointwise. See also \cite[Lemma 2.2]{CB}.
+
+\emph{Schur's test.} If $H$ is a measurable kernel on the product of two probability spaces and $\int\abs{H(x,y)}\,d\nu(y)\le M$ for all $x$, $\int\abs{H(x,y)}\,d\mu(x)\le M$ for all $y$, then $f\mapsto\int H(\cdot,y)f(y)\,d\nu(y)$ has norm at most $M$ from $L^p(\nu)$ to $L^p(\mu)$. This follows from H\"older's inequality.
+
+\begin{lemma}\label{lem:lex}
+Let $n\ge1$, let $\ge_\lex$ be the lexicographic order on $\Z^n$, in which the first coordinate is the most significant, and let $a\in\Z^n$. Then $\norm{\{y\in\Z^n:y\ge_\lex a\}}_p\le\rho_p$ on $L^p(\T^n)$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Lemma 2.3]{CB}; we repeat the argument. By translation we may take $a=0$. Let $g=\sum_ya_ye(y\cdot\theta)$ have frequencies in $[-R,R]^n$ with an integer $R\ge1$, let $B=2R+1$ and $v=(B^{n-1},\dots,B,1)$. If $\abs{y_l}\le R$ for all $l$, $y\ne0$, and $y_i$ is the first nonzero coordinate of $y$, then
+\[
+\Bigl\lvert\sum_{l>i}y_lB^{n-l}\Bigr\rvert\le R\,\frac{B^{n-i}-1}{B-1}<B^{n-i}\le\abs{y_i}B^{n-i},
+\]
+so the integer $y\cdot v$ has the sign of $y_i$. Hence $y\cdot v\ge0$ if and only if $y\ge_\lex0$. Let $Pg$ be the truncation of $g$ to the frequencies $y\ge_\lex0$. For fixed $\theta$ the function $t\mapsto g(\theta+tv)=\sum_ya_ye(y\cdot\theta)e((y\cdot v)t)$ is a trigonometric polynomial on $\T$, and its Riesz projection is $t\mapsto(Pg)(\theta+tv)$. Therefore $\int_\T\abs{(Pg)(\theta+tv)}^p\,dt\le\rho_p^p\int_\T\abs{g(\theta+tv)}^p\,dt$. We integrate over $\theta\in\T^n$ and use the invariance of the measure under $\theta\mapsto\theta+tv$.
+\end{proof}
+
+\section{Intervals in a finite cyclic group}\label{sec:cyclic}
+
+Let $m\ge1$ and let $X_m=\{j/m:0\le j<m\}\subset\T$ with the uniform probability measure. The functions $x\mapsto e(kx)$ on $X_m$ depend only on $k$ modulo $m$ and form a character system indexed by $\Z/m\Z$.
+
+\begin{lemma}\label{lem:cyclic}
+For $0\le b<m$ the set $\{-b,\dots,-1\}\subset\Z/m\Z$ satisfies $\norm{\{-b,\dots,-1\}}_p\le50\rho_p$ on $L^p(X_m)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal K_s(t)=\sum_{\abs k<s}(1-\abs k/s)e(kt)\ge0$ be the Fej\'er kernel and let $V=2\mathcal K_{2m}-\mathcal K_m$. The coefficient of $V$ at $k$ equals $2(1-\frac{\abs k}{2m})-(1-\frac{\abs k}m)=1$ for $\abs k\le m$. We have $\int_\T\abs V\le3$. For every $t\in\T$ the average of $\mathcal K_s(t-x)$ over $x\in X_m$ retains only the frequencies divisible by $m$. It equals $1$ for $s=m$ and $1+\cos(2\pi mt)\le2$ for $s=2m$. Hence the average of $\abs{V(t-x)}$ over $x\in X_m$ is at most $5$ for every $t$. By Schur's test the operators
+\[
+(\mathcal Af)(t)=\frac1m\sum_{x\in X_m}V(t-x)f(x),\qquad(\mathcal Bg)(x)=\int_\T V(x-t)g(t)\,dt
+\]
+have norm at most $5$ from $L^p(X_m)$ to $L^p(\T)$ and from $L^p(\T)$ to $L^p(X_m)$, respectively.
+
+Let $f(x)=\sum_{k\in\Z/m\Z}a_ke(kx)$ on $X_m$. Then $\mathcal Af$ is a trigonometric polynomial whose coefficient at $l\in\Z$ is $a_{l\bmod m}$ times the coefficient of $V$ at $l$; for $-m\le l\le-1$ it is $a_{l\bmod m}$. The truncation $g$ of $\mathcal Af$ to the frequencies $-b,\dots,-1$ is a difference of two modulated Riesz projections, so $\norm g_{L^p(\T)}\le2\rho_p\norm{\mathcal Af}_{L^p(\T)}$, and
+\[
+g(t)=\sum_{l=-b}^{-1}a_{l\bmod m}\,e(lt).
+\]
+Since the coefficients of $V$ at $-b,\dots,-1$ are $1$, $\mathcal Bg$ is the restriction of $g$ to $X_m$, which is $T_{\{-b,\dots,-1\}}f$. Altogether the norm is at most $5\cdot2\rho_p\cdot5$.
+\end{proof}
+
+\section{Finite groups}\label{sec:finite}
+
+The next lemma is an elementary substitute for the Burkholder--Rosenthal inequality. We put $0^0=1$.
+
+\begin{lemma}\label{lem:moments}
+Let $q\ge1$ and $D\ge1$. Let $v_0,\dots,v_r$ and $w_0,\dots,w_r$ be bounded nonnegative functions on a probability space, and let $V_j=\sum_{i<j}v_i$, $V=\sum_{i\le r}v_i$ and $W=\sum_{i\le r}w_i$. If for all $0\le j\le r$
+\begin{equation}\label{eq:hyp}
+\E\bigl[v_jV_j^{q-1}\bigr]\le\E\bigl[w_jV_j^{q-1}\bigr]\qquad\text{and}\qquad\E v_j^q\le D\,\E w_j^q ,
+\end{equation}
+then $\E V^q\le M\,\E W^q$, where $M=M(q,D)=2c\bigl((2c)^{q-1}+D\bigr)$ and $c=q2^{q-1}$.
+\end{lemma}
+
+\begin{proof}
+For $a,v\ge0$ we have $(a+v)^q-a^q\le qv(a+v)^{q-1}\le cv(a^{q-1}+v^{q-1})$, because $a+v\le2\max(a,v)$. We use this with $a=V_j$, $v=v_j$ and sum over $j$. By \eqref{eq:hyp},
+\[
+\E V^q\le c\sum_j\bigl(\E[v_jV_j^{q-1}]+\E v_j^q\bigr)\le c\sum_j\bigl(\E[w_jV_j^{q-1}]+D\,\E w_j^q\bigr)\le c\,\E[WV^{q-1}]+cD\,\E W^q ,
+\]
+since $V_j\le V$ and $\sum_jw_j^q\le W^q$. For $\lambda>0$ we have pointwise $WV^{q-1}\le\lambda^{q-1}W^q+\lambda^{-1}V^q$: if $V\le\lambda W$, the first term suffices, and otherwise the second one does. With $\lambda=2c$ we get $\E V^q\le c\bigl((2c)^{q-1}+D\bigr)\E W^q+\frac12\E V^q$. As $\E V^q<\infty$, the claim follows.
+\end{proof}
+
+Let $\Phi=\bigoplus_{j=1}^r\Z/m_j\Z$ with $r\ge0$ and $m_j\ge1$. We represent the elements of $\Z/m_j\Z$ by the digits $0,\dots,m_j-1$. For $\varphi,b\in\Phi$ we write $\varphi\preceq b$ if $\varphi=b$ or if the digit of $\varphi$ is smaller than that of $b$ at the \emph{last} index at which they differ. This is a linear order on $\Phi$. Let $X_\Phi=\prod_jX_{m_j}$ with the uniform probability measure; its character system indexed by $\Phi$ is $\chi_\varphi(x)=\prod_je(\varphi_jx_j)$.
+
+\begin{lemma}\label{lem:torsion}
+There are constants $Y_p\ge1$, depending only on $p$, such that $\norm{\{\varphi:\varphi\preceq b\}}_p\le Y_p$ on $L^p(X_\Phi)$ for every $\Phi$ as above and every $b\in\Phi$.
+\end{lemma}
+
+\begin{proof}
+By translation we may consider the set $S=\{y\in\Phi:y+b\preceq b\}$ instead. It contains $0$. If $y\ne0$ and $j$ is the last index with $y_j\ne0$, then $y+b$ and $b$ agree after the $j$-th place and differ at the $j$-th place, so $y\in S$ if and only if the digit of $y_j+b_j$ is one of $0,\dots,b_j-1$, that is, if and only if
+\begin{equation}\label{eq:digit}
+y_j\in I_j:=\{-b_j,\dots,-1\}\subset\Z/m_j\Z .
+\end{equation}
+
+First let $p\ge2$ and $q=p/2$. Let $f$ be a function on $X_\Phi$; every such function is a polynomial. Let $\mathcal F_j$, $0\le j\le r$, be the $\sigma$-algebra generated by the coordinates $x_1,\dots,x_j$. Let $d_0=\E f$, and for $j\ge1$ let $d_j$ be the part of $f$ with frequencies whose last nonzero coordinate has index $j$. Averaging over the variables $x_{j+1},\dots,x_r$ removes precisely the frequencies that involve them, so $\E[f\mid\mathcal F_j]=d_0+\dots+d_j$, and the $d_j$ are the differences of the martingale generated by $f$. Let $u_0=d_0$, and for $j\ge1$ let $u_j$ be the truncation of $d_j$ to the frequencies with $y_j\in I_j$. By \eqref{eq:digit}, $T_Sf=\sum_ju_j$. The function $u_j$ depends only on $x_1,\dots,x_j$ and, as $0\notin I_j$, has average $0$ in the variable $x_j$, so the $u_j$ are martingale differences as well.
+
+We apply Lemma~\ref{lem:moments} to $v_j=\abs{u_j}^2$ and $w_j=\abs{d_j}^2$ with $D=(50\rho_p)^p$. For $j=0$ the conditions \eqref{eq:hyp} hold since $v_0=w_0$. Let $j\ge1$. For fixed values of the variables other than $x_j$, the function $u_j$ is obtained from $d_j$ by the projection onto $I_j$ in the variable $x_j$. By Parseval's identity the average of $\abs{u_j}^2$ over $x_j$ is at most that of $\abs{d_j}^2$. Since $V_j=\sum_{i<j}v_i$ does not depend on $x_j$, we may multiply by $V_j^{q-1}$ and average over the remaining variables, which gives the first condition. By Lemma~\ref{lem:cyclic}, the average of $\abs{u_j}^p$ over $x_j$ is at most $(50\rho_p)^p$ times that of $\abs{d_j}^p$, which gives the second one. Hence, with $M=M(p/2,(50\rho_p)^p)$,
+\[
+\Bnorm{\Bigl(\sum_j\abs{u_j}^2\Bigr)^{1/2}}_p\le M^{1/p}\Bnorm{\Bigl(\sum_j\abs{d_j}^2\Bigr)^{1/2}}_p ,
+\]
+and two applications of \eqref{eq:sq} yield $\norm{T_Sf}_p\le \beta_p^2M^{1/p}\norm f_p$. We put $Y_p=\beta_p^2M^{1/p}\ge1$.
+
+For $p<2$ let $Y_p=Y_{p'}$. The symbol of $T_S$ is real, so $\int(T_Sf)\overline h=\int f\,\overline{T_Sh}$ for all functions $f,h$ on $X_\Phi$, and the norms of $T_S$ on $L^p(X_\Phi)$ and $L^{p'}(X_\Phi)$ are equal.
+\end{proof}
+
+\section{Transfer between groups}\label{sec:transfer}
+
+\begin{lemma}\label{lem:transfer}
+Let $(\chi_i)_{i\in I}$ and $(\psi_j)_{j\in J}$ be character systems on probability spaces $(X,\mu)$ and $(Y,\nu)$, and let $\iota\colon J\to I$ be an injective homomorphism. Then $\norm{\iota(E)}_p\le\norm E_p$ for every $E\subset J$, where the norms are taken on $L^p(\mu)$ and $L^p(\nu)$, respectively.
+\end{lemma}
+
+\begin{proof}
+Let $a_j\in\C$, $j\in J$, be nonzero for finitely many $j$ only, and let $P=\sum_ja_j\chi_{\iota(j)}$ and $Q=\sum_ja_j\psi_j$. We claim that for every continuous $\Theta\colon\C\to\C$
+\begin{equation}\label{eq:moment}
+\int\Theta(P)\,d\mu=\int\Theta(Q)\,d\nu\qquad\text{and}\qquad\int\Theta(P)\chi_i\,d\mu=0\quad\text{for }i\in I\setminus\iota(J).
+\end{equation}
+Both $P$ and $Q$ take values in the disc $\{\abs z\le R\}$, $R=\sum_j\abs{a_j}$. By the Weierstrass theorem $\Theta$ is there a uniform limit of polynomials in $z$ and $\bar z$, so it suffices to consider $\Theta(z)=z^k\bar z^l$. Multiplying out, we find finitely many $c_j$, the same for both systems, such that $P^k\overline P^l=\sum_jc_j\chi_{\iota(j)}$ and $Q^k\overline Q^l=\sum_jc_j\psi_j$. As $\iota$ is injective, both integrals in the first part of \eqref{eq:moment} are equal to $c_0$. If $i\notin\iota(J)$, then $\iota(j)+i\ne0$ for all $j$, and the second part follows.
+
+Let $g$ be a polynomial in the system $(\chi_i)$, and let $P=T_{\iota(J)}g=\sum_ja_j\chi_{\iota(j)}$. The function $\Theta(z)=\abs z^{p-2}\bar z$, $\Theta(0)=0$, is continuous because $p>1$, and $g-P$ is a combination of $\chi_i$ with $i\notin\iota(J)$. By the second part of \eqref{eq:moment},
+\[
+\norm P_p^p=\int P\,\Theta(P)\,d\mu=\int g\,\Theta(P)\,d\mu\le\norm g_p\norm P_p^{p-1},
+\]
+so $\norm P_p\le\norm g_p$. The first part of \eqref{eq:moment} with $\Theta(z)=\abs z^p$, applied to $P$ and to $T_{\iota(E)}P$, whose counterparts are $Q$ and $T_EQ$, gives
+\[
+\norm{T_{\iota(E)}g}_p=\norm{T_{\iota(E)}P}_p=\norm{T_EQ}_p\le\norm E_p\norm Q_p=\norm E_p\norm P_p\le\norm E_p\norm g_p .\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:reduction}}\label{sec:proof}
+
+\subsection*{The groups \texorpdfstring{$\Z^n\oplus\Phi$}{Z\textasciicircum n + Phi}}
+Let $n\ge0$ and let $\Phi$ be as in Section~\ref{sec:finite}. The functions $(\theta,x)\mapsto e(y\cdot\theta)\chi_\varphi(x)$ form a character system on $\T^n\times X_\Phi$ indexed by $\Lambda=\Z^n\oplus\Phi$. We order $\Lambda$ first by the lexicographic order of $\Z^n$ and then by $\preceq$. Put $s_p=1+\rho_p+Y_p$. We claim that, with norms on $L^p(\T^n\times X_\Phi)$,
+\begin{equation}\label{eq:model}
+\norm{\{\lambda\in\Lambda:\lambda\le\lambda_0\}}_p\le s_p\quad(\lambda_0\in\Lambda),\qquad\norm{B\times\Phi}_p\le\norm B_p\quad(B\subset\Z^n).
+\end{equation}
+If $B\subset\Z^n$, then for fixed $x$ the operator $T_{B\times\Phi}$ acts as $T_B$ in the variable $\theta$. Integration over $x$ gives the second inequality, and in the same way $\norm{\Z^n\times S}_p\le\norm S_p$ for $S\subset\Phi$. For $\lambda_0=(a,b)$ the set in the first inequality is the disjoint union of $\{y<_\lex a\}\times\Phi$ and $\{a\}\times\{\varphi\preceq b\}$. By Lemma~\ref{lem:lex} and \eqref{eq:rules} the first of these sets has norm at most $1+\rho_p$; for $n=0$ it is empty. The second one is the intersection of $\{a\}\times\Phi$ and $\Z^n\times\{\varphi\preceq b\}$, so its norm is at most $Y_p$ by Lemma~\ref{lem:torsion}.
+
+\subsection*{Preliminaries on $G$}
+Let $G$ be a compact metrizable abelian group and let $\Gamma$ be the group of its characters, written additively; for $\gamma\in\Gamma$ let $\chi_\gamma$ be the corresponding function on $G$. We use the classical fact that the characters separate the points of $G$ \cite[Proposition 7.15]{Sanders}. By the Stone--Weierstrass theorem the polynomials are uniformly dense in $C(G)$, and therefore dense in $L^p(G)$. The space $C(G)$ is separable, so $\Gamma$ is countable by \eqref{eq:separated}. If $\Gamma$ is finite, then $C(G)$ has finite dimension and $G$ is finite; conversely, if $G$ is finite, then $\Gamma$ is finite, as the characters are linearly independent.
+
+By \eqref{eq:model}, Lemma~\ref{lem:transfer} and the structure theorem for finitely generated abelian groups \cite{Stacks}, we have for every finitely generated subgroup $\Lambda\subset\Gamma$ an isomorphism with some $\Z^n\oplus\Phi$, and the inequalities \eqref{eq:model} hold also for the norms on $L^p(G)$ of the corresponding subsets of $\Lambda\subset\Gamma$. The isomorphism $\Lambda\cong\Z^n\oplus\Phi$ is not unique; we fix one for each subgroup used below.
+
+Let $C_p\ge1$ be constants with the property stated in Theorem~\ref{thm:sets}, and let $K_p=C_p(1+2s_p)=C_p(3+2\rho_p+2Y_p)$.
+
+\subsection*{Finite groups}
+If $G$ is finite, then $\Gamma\cong\Phi$ for some $\Phi$ as in Section~\ref{sec:finite}. We enumerate $\Gamma$ increasingly with respect to $\preceq$. The partial sum operators are $T_{\{\varphi\preceq b\}}$, $b\in\Phi$, with norm at most $s_p\le K_p$ on $L^p(G)$ by \eqref{eq:model} with $n=0$ and Lemma~\ref{lem:transfer}. The characters span $C(G)=L^p(G)$ and are linearly independent.
+
+\subsection*{Infinite groups: the enumeration}
+Let $G$ be infinite and let $\Gamma=\{\gamma_1,\gamma_2,\dots\}$. We construct finite sets $\varnothing=F_0\subset F_1\subset F_2\subset\cdots$ in $\Gamma$ such that $\gamma_k\in F_k$ and
+\begin{equation}\label{eq:F}
+\norm{F_k}_p\le C_p\quad\text{on }L^p(G)\text{ for all }1<p<\infty .
+\end{equation}
+Given $F_{k-1}$, let $\Lambda_k$ be the subgroup generated by the finite set $F_{k-1}\cup\{\gamma_k\}$, and identify it with $\Z^n\oplus\Phi$. If $n\ge1$, choose an integer $N\ge1$ such that the $\Z^n$-components of all elements of $F_{k-1}\cup\{\gamma_k\}$ lie in $[-N,N]^n$, let $A$ be a set with the properties stated in Theorem~\ref{thm:sets} for $n$ and $N$, and let $F_k=A\times\Phi$. If $n=0$, let $F_k=\Phi$. Then $F_{k-1}\cup\{\gamma_k\}\subset F_k$, the set $F_k$ is finite, and \eqref{eq:F} follows from the second inequality in \eqref{eq:model}; for $n=0$ we have $\norm\Phi_p=1$. The construction does not involve $p$.
+
+The sets $F_k$ exhaust $\Gamma$. We enumerate $\Gamma$ by listing the finite blocks $F_1\setminus F_0$, $F_2\setminus F_1$, \dots\ one after another (some of them may be empty), and we order the block $F_k\setminus F_{k-1}$ increasingly in the order of $\Lambda_k\cong\Z^n\oplus\Phi$. Since $\Gamma$ is infinite, this is an enumeration $(\eta_l)_{l\ge1}$ of $\Gamma$ by the positive integers.
+
+\subsection*{Infinite groups: the bound}
+Consider the set $\{\eta_1,\dots,\eta_l\}$ and let $\eta_l\in F_k\setminus F_{k-1}$. Then
+\[
+\{\eta_1,\dots,\eta_l\}=F_{k-1}\sqcup\bigl((F_k\setminus F_{k-1})\cap\{\lambda\in\Lambda_k:\lambda\le\eta_l\}\bigr).
+\]
+By \eqref{eq:F}, \eqref{eq:rules} and \eqref{eq:model} its norm on $L^p(G)$ is at most $C_p+2C_ps_p=K_p$. No losses from earlier blocks accumulate, because the block $F_{k-1}$ is estimated as a whole.
+
+\subsection*{Infinite groups: the basis}
+For $f\in L^p(G)$ let $\hat f(\gamma)=\int f\overline{\chi_\gamma}$ and $S_lf=\sum_{i\le l}\hat f(\eta_i)\chi_{\eta_i}$. On polynomials $S_l=T_{\{\eta_1,\dots,\eta_l\}}$, so $\norm{S_l}\le K_p$ on $L^p(G)$ by density. If $g$ is a polynomial, then $S_lg=g$ for all large $l$. Hence for $f\in L^p(G)$ and a polynomial $g$
+\[
+\limsup_{l\to\infty}\norm{S_lf-f}_p\le(K_p+1)\norm{f-g}_p ,
+\]
+and the right-hand side can be made arbitrarily small. Thus $S_lf\to f$. If also $\sum_l\alpha_l\chi_{\eta_l}=f$ in $L^p(G)$, then applying the continuous functional $h\mapsto\hat h(\eta_i)$ we get $\alpha_i=\hat f(\eta_i)$. So the characters in the order $(\eta_l)$ form a Schauder basis of $L^p(G)$ whose partial sum operators are the $S_l$. The enumeration does not depend on $p$, and $K_p$ depends only on $p$. This completes the proof of Theorem~\ref{thm:reduction}. \qed
+
+\begin{remark}
+If every element of $\Gamma$ has finite order, then $n=0$ at every step and the sets from Theorem~\ref{thm:sets} are not used. For such groups the conclusion of Theorem~\ref{thm:main} holds with $K_p=1+2s_p$, independently of \cite{CB}.
+\end{remark}
+
+\section{Verification in Lean}\label{sec:lean}
+
+Theorem~\ref{thm:main} has been verified in Lean~4 with Mathlib. The code is in the repository named in \cite{CB}, in the folder \texttt{lean} next to this paper. In the namespace \texttt{CharacterBasisGroups} the statement is called \texttt{Theorem\_1\_1} and its proof \texttt{theorem\_1\_1}. The versions of Lean and Mathlib are fixed in the project files. The formal statement has no hypotheses beyond those of the theorem. The formal proof contains proofs of all facts that are quoted above, in the versions that are needed: Theorem~\ref{thm:sets}, the theorems of M.~Riesz and Burkholder, and the separation of points by characters. The structure theorem for finitely generated abelian groups and the Stone--Weierstrass theorem are taken from Mathlib. The arguments in Sections~\ref{sec:cyclic}--\ref{sec:proof} follow the formal proof, up to the values of the constants, which are not part of the formal statement. The formal proof does not check the introduction, in particular the relation to the literature. The proof on paper does not depend on this verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{Banuelos}
+R.~Ba\~nuelos,
+\emph{The foundational inequalities of D.~L.~Burkholder and some of their ramifications},
+preprint, \href{https://arxiv.org/abs/1012.4850}{arXiv:1012.4850v2}.
+
+\bibitem{Burkholder}
+D.~L.~Burkholder,
+\emph{Martingale transforms},
+Ann. Math. Statist. \textbf{37} (1966), 1494--1504.
+[Not consulted; the result is quoted from \cite{Banuelos}.]
+
+\bibitem{CB}
+\emph{A Schauder basis of characters for $L^p$ of the infinite-dimensional torus},
+draft written by an AI system (Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/character-basis}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{character-basis}.
+
+\bibitem{ChenHong}
+D.~Chen, G.~Hong,
+\emph{Vector-valued partial sums on unbounded Vilenkin systems},
+preprint, \href{https://arxiv.org/abs/2609.22714}{arXiv:2609.22714}.
+
+\bibitem{Gosselin}
+J.~Gosselin,
+\emph{Almost everywhere convergence of Vilenkin--Fourier series},
+Trans. Amer. Math. Soc. \textbf{185} (1973), 345--370.
+[Not consulted; the result is quoted from \cite{HR}.]
+
+\bibitem{HR}
+E.~Hewitt, G.~Ritter,
+\emph{Fourier series on certain solenoids},
+Math. Ann. \textbf{257} (1981), 61--83.
+[Consulted in the version on the second author's web page.]
+
+\bibitem{Pelczynski}
+A.~Pe\l czy\'nski,
+\emph{Selected problems on the structure of complemented subspaces of Banach spaces},
+in: Methods in Banach Space Theory, London Math. Soc. Lecture Note Ser. \textbf{337}, Cambridge Univ. Press, 2006, 341--354.
+[Not consulted; Problem 5.1 is quoted from \cite{RWZ}.]
+
+\bibitem{RWZ}
+B.~Randrianantoanina, M.~Wojciechowski, P.~Zatitskii,
+\emph{On the relations between Auerbach or almost Auerbach Markushevich systems and Schauder bases},
+preprint, \href{https://arxiv.org/abs/2401.00612}{arXiv:2401.00612v3}.
+
+\bibitem{Sanders}
+T.~Sanders,
+\emph{Topological groups, 2023--2024},
+lecture notes, University of Oxford,
+\href{https://courses.maths.ox.ac.uk/mod/resource/view.php?id=54000}{courses.maths.ox.ac.uk}.
+
+\bibitem{Stacks}
+The Stacks project authors,
+\emph{The Stacks project},
+\href{https://stacks.math.columbia.edu/tag/0ASV}{Tag 0ASV} (structure of finitely generated modules over a principal ideal domain; Lemma 15.128.9 when consulted).
+
+\bibitem{Young}
+W.-S.~Young,
+\emph{Mean convergence of generalized Walsh--Fourier series},
+Trans. Amer. Math. Soc. \textbf{218} (1976), 311--320.
+[Not consulted; the result is quoted from the introduction of \cite{ChenHong}.]
+
+\end{thebibliography}
+
+\end{document}

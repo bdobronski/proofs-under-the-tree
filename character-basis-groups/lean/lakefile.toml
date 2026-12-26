@@ -1,0 +1,17 @@
+name = "CharacterBasisGroups"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["CharacterBasisGroups"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "characterBasis"
+path = "../../character-basis/lean"
+
+[[lean_lib]]
+name = "CharacterBasisGroups"
