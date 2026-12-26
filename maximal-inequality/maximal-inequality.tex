@@ -1,0 +1,407 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\setlength{\textwidth}{6.2in}\setlength{\oddsidemargin}{0.15in}\setlength{\evensidemargin}{0.15in}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+% Clickable links are optional: without hyperref's dependencies the file still compiles.
+\IfFileExists{kvsetkeys.sty}%
+  {\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}%
+   \hypersetup{pdftitle={A maximal inequality for an ordering of all Fourier characters on the infinite torus},%
+     pdfauthor={AI-generated draft (OpenAI Codex; Claude, Anthropic)}}}%
+  {\newcommand{\href}[2]{##2}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\gelex}{\ge_{\lex}}
+\newcommand{\lelex}{\le_{\lex}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Bnorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+
+
+\title[Maximal partial sums on the infinite torus]{A maximal inequality for an ordering of all\\ Fourier characters on the infinite torus}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We order the entire dual of the countable product of circles so that the maximal partial sum operator is bounded on every $L^p$, $1<p<\infty$. The order is independent of $p$. We concatenate finite trees of frequencies in increasing dimensions. A single martingale controls the endpoints of the resulting blocks, up to errors whose arbitrary signed sums are bounded. Inside the blocks, sign averaging reduces the maximal estimate to the scalar Carleson--Hunt inequality.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\small\textbf{Draft status (remove before circulation as a finished paper).}
+The proof was found and written by an AI system (OpenAI Codex), which used the text of earlier drafts written by another one (Claude, Anthropic); see the end of Section~\ref{sec:result}. Claude made the editorial changes in the present version and wrote the discussion of earlier work. The text has \emph{not} been reviewed by a human expert, and the novelty of the result has not been established.}}
+\end{center}
+
+\section{The result}\label{sec:result}
+Let $X=\T^{\mathbb N}$ have Haar probability measure and put
+$\Gamma=\Z^{(\mathbb N)}$, the finitely supported integer sequences. We identify $\Z^n$ with the subgroup obtained by appending zeros. For a finite set $B\subset\Gamma$ write
+\[
+ T_B f=\sum_{y\in B}\widehat f(y)\chi_y.
+\]
+Here $\chi_y$ is the character with index $y$ and $\widehat f(y)$ is the Fourier coefficient; see the conventions at the end of this section.
+We also use $T_B$ on polynomials for arbitrary sets of frequencies. These characters exhaust the continuous characters of $X$. Indeed, continuity places the image of a tail subgroup inside the arc $\{\Re z>0\}$, which contains no nontrivial subgroup of the circle (take powers). Thus a character factors through a finite torus, where the usual integer characters exhaust the dual.
+\begin{theorem}\label{thm:main}
+There are a bijection $j\mapsto y_j$ from $\{1,2,\ldots\}$ onto $\Gamma$, which does not depend on $p$, and constants $C_p<\infty$, $1<p<\infty$, depending only on $p$, such that, writing $S_N=T_{\{y_1,\ldots,y_N\}}$, we have
+\[
+ \left\|\sup_{N\ge1}|S_N f|\right\|_{L^p(X)}
+ \le C_p\|f\|_{L^p(X)} \qquad(1<p<\infty,\ f\in L^p(X)).
+\]
+For each such $p$ and each $f\in L^p(X)$ the sums $S_Nf$ converge to $f$ almost everywhere and in $L^p$.
+\end{theorem}
+
+Our starting point is the finite tree construction of \cite{CB}, which gives bounded individual projections. We recall it in Section~\ref{sec:construction} and use several lemmas of \cite{CB}. A uniform bound on the individual projections alone would leave the supremum untreated. We will compare the successive projections to a single sequence of smooth operators. The comparison must survive arbitrary signs across dimensions. At each change of dimension a new coordinate appears even at low frequencies, a point addressed explicitly in Section~\ref{sec:error}.
+
+\subsection*{Relation to earlier work}
+On one circle, with symmetric partial sums, the maximal inequality is the Carleson--Hunt theorem. We use it in the form \cite[eq.~(2)]{OST}.
+
+For functions with nonnegative frequencies a maximal inequality on $X$ is known, for a different order. Let $H_p(X)$ be the space of all $f\in L^p(X)$ with $\hat f(y)=0$ for $y\notin\mathbb N_0^{(\mathbb N)}$, and let $\mathfrak p_1<\mathfrak p_2<\cdots$ be the prime numbers. Defant and Schoolmann \cite[Theorem~2.2 and Corollary~2.3]{DS} proved for $1<p<\infty$ and $f\in H_p(X)$ that the maximal function of the sums over $\{y\in\mathbb N_0^{(\mathbb N)}:\prod_j\mathfrak p_j^{y_j}\le N\}$, $N\ge1$, is bounded in $L^p$ by a constant multiple of $\norm{f}_p$, with a Carleson--Hunt constant, and that these sums converge to $f$ almost everywhere. Their theorem covers more general frequencies, and they attribute one class of cases of it to Duy \cite[Theorem~13]{Duy}. For $p=2$ the almost everywhere convergence is due to Hedenmalm and Saksman \cite[Theorem~1.5]{HS}. The same rule does not define an enumeration of $\Gamma$: for every $N\ge1$ the set of all $y\in\Gamma$ with $\prod_j\mathfrak p_j^{y_j}\le N$ is infinite.
+
+For the full dual there are negative results about particular orders. Let $\varepsilon_k>0$, $\varepsilon_k\to0$, and consider the partial sums over the finite sets $\{y\in\Gamma:\abs{y_k}\le\delta\varepsilon_k\text{ for all }k\}$, $\delta>0$. Rubio de Francia \cite[Section~2, Theorems~1 and~2]{RdF} stated, in part with sketches of proofs, that they are not uniformly bounded on $L^p(X)$ for any fixed $p\ne2$, and that for some $f\in L^2(X)$ their absolute values have infinite upper limit almost everywhere as $\delta\to\infty$. Hence not all these sets can occur among the initial segments of an enumeration as in Theorem~\ref{thm:main}.
+
+According to \cite[final example]{RWZ}, Pe\l czy\'nski \cite[Problem~5.1]{Pelczynski} conjectured that for $p\ne2$ the characters do not form a Schauder basis of $L^p(X)$ in any permutation. The enumeration of Theorem~\ref{thm:main} gives such a basis, as explained below, and so did the earlier one of \cite{CB}. This contradicts the conjecture in the form quoted in \cite{RWZ}. We have not seen the original paper.
+
+We did not find Theorem~\ref{thm:main} for the full dual in the literature we searched. This does not establish that it is new.
+
+\subsection*{Relation to other drafts}
+This text belongs to a series of drafts written by AI systems. It builds on the first of them, \cite{CB}, and its proofs use results of that draft, which are quoted with their numbers. It does not use \cite{CG} or \cite{VAR}.
+
+The draft \cite[Theorem~1.1]{CB} constructs an enumeration of $\Gamma$ for which the characters form a Schauder basis of $L^p(X)$ for every $1<p<\infty$. It bounds the operators $S_N$ one at a time and contains no maximal estimate. The enumeration of Theorem~\ref{thm:main} has this basis property as well. Indeed, $S_Nf\to f$ in $L^p$, and the coefficients of a norm convergent expansion $\sum_ja_j\chi_{y_j}$ of $f$ are the Fourier coefficients $a_j=\hat f(y_j)$, because these are continuous on $L^p(X)$. From \cite{CB} we take the classical tools collected in Lemma~\ref{lem:tools}, the finite tree and its combinatorial property (Lemma~\ref{lem:comb}), and the proofs of the estimates for cylinders and for smooth scales, which we state in the greater generality needed here (Proposition~\ref{prop:main} and Lemma~\ref{lem:scales}). The new steps are the maximal bounds in Lemmas~\ref{lem:lex} and~\ref{lem:anchor}, one sequence of scales for all dimensions (Section~\ref{sec:chain}), the comparison with arbitrary signs (Proposition~\ref{prop:sign}) and the passage to all partial sums (Section~\ref{sec:partial}).
+
+The draft \cite{CG} extends the basis theorem of \cite{CB} from $X$ to every compact metrizable abelian group. It does not treat maximal functions or pointwise convergence, and we claim nothing for groups other than $X$. Its new ingredients concern characters of finite order and the transfer between groups. They are not needed here, because $\Gamma$ has no elements of finite order except zero.
+
+The draft \cite{VAR} continues the present one and uses its enumeration and estimates. It states that the $r$-variation of the sequence $0,S_1f,S_2f,\ldots$ is bounded on $L^p(X)$ if and only if $r>\max(2,p')$. Since the sequence starts at zero, its $r$-variation dominates $\sup_N\abs{S_Nf}$, so that statement contains the maximal inequality of Theorem~\ref{thm:main}. Its proof uses the variational Carleson theorem \cite[Theorem~1.1]{OST} and L\'epingle's inequality. The proof given here uses, inside the blocks, only the scalar Carleson--Hunt inequality.
+
+\subsection*{Conventions}
+Throughout, $1<p<\infty$ and $1/p+1/p'=1$. We take $\T=\mathbb{R}/\Z$ with Lebesgue measure, and all function spaces are complex. We write $\chi_y(\theta)=e^{2\pi i y\cdot\theta}$ and $\hat f(y)=\int f\overline{\chi_y}$; a trigonometric polynomial is a finite linear combination of characters $\chi_y$, and its spectrum is $\{y:\hat f(y)\ne0\}$. For $x\in\Z^n$ we put $\abs{x}=\max_i\abs{x_i}$, $x_{\le i}=(x_1,\dots,x_i)$ and $x_{<i}=x_{\le i-1}$. Multiplier inequalities are proved for trigonometric polynomials and extended to $L^p$ by density; for infinite $B$ the operator $T_B$ is understood in this sense. We use the same letter for a multiplier and its symbol.
+
+\section{Tools}
+
+We write $\gelex$ and $\lelex$ for the lexicographic order on $\Z^n$, in which the first coordinate is the most significant. On trigonometric polynomials on $\T^n$ let $P_w=T_{\{y\gelex w\}}$, $w\in\Z^n$. The following facts are proved in \cite{CB}.
+
+\begin{lemma}[{\cite[Lemmas 2.1, 2.2 and 2.3]{CB}}]\label{lem:tools}
+\begin{enumerate}
+\item[(a)] Let $W$ be a bounded linear operator on the complex space $L^p(\mu)$ of a $\sigma$-finite measure $\mu$. Then for all finite families $(f_a)$ in $L^p(\mu)$
+\[
+\Bnorm{\Bigl(\sum_a\abs{Wf_a}^2\Bigr)^{1/2}}_p\le \norm{W}\,\Bnorm{\Bigl(\sum_a\abs{f_a}^2\Bigr)^{1/2}}_p.
+\]
+\item[(b)] There is $b_p\ge1$, depending only on $p$, such that for every finite $L^p$-martingale on a probability space with values in a finite-dimensional complex space $\ell^2$, with differences $(d_j)$ including the initial term $d_0$,
+\[
+b_p^{-1}\Bnorm{\sum_jd_j}_{L^p(\ell^2)}\le\Bnorm{\Bigl(\sum_j\norm{d_j}_{\ell^2}^2\Bigr)^{1/2}}_p\le b_p\Bnorm{\sum_jd_j}_{L^p(\ell^2)}.
+\]
+\item[(c)] Let $\rho_p$ be the norm on $L^p(\T)$ of the projection onto the frequencies $\ge0$. For all $n$ and $w\in\Z^n$ we have $P_wg=\chi_wP_0(\chi_{-w}g)$ and $\norm{P_wg}_p\le\rho_p\norm{g}_p$.
+\end{enumerate}
+\end{lemma}
+
+The constant $\rho_p$ in (c) is finite by M.~Riesz's theorem. This also follows from Lemma~\ref{lem:lex} below for $n=1$, whose proof does not use Lemma~\ref{lem:tools}: the projection of a polynomial $u$ onto the frequencies $\ge0$ is $u-T_{\{y\le-1\}}u$, so $\rho_p\le1+\gamma_p$. Clearly $\rho_p\ge1$.
+
+Next we record how the lexicographic order is encoded on the circle. For a polynomial $u$ on $\T$ and $j\in\Z$ write $\sigma_ju(x)=\sum_{l\le j}\widehat u(l)e^{2\pi ilx}$.
+
+\subsection*{Encoding}
+Let $K\ge1$ be an integer, $q=2K+1$ and $v=(q^{n-1},\dots,q,1)$. On $[-K,K]^n\cap\Z^n$ the map $y\mapsto y\cdot v$ is strictly increasing for $\lelex$. Indeed, if the first difference of two distinct points is at $i$, then the later terms of the difference of the two values contribute at most $2K(q^{n-i}-1)/(q-1)<q^{n-i}$ in absolute value. Let $g$ be a polynomial on $\T^n$ with spectrum in this box and let $\theta\in\T^n$. Then
+\[
+ g_\theta(s)=g(\theta+sv)=\sum_y\widehat g(y)\chi_y(\theta)e^{2\pi i(y\cdot v)s}
+\]
+is a polynomial on $\T$, in which different $y$ have different frequencies. For $w\in\Z^n$ let $j(w)$ be the largest value of $y\cdot v$ over the points $y\lelex w$ of the spectrum of $g$, and let $j(w)$ be a fixed integer smaller than all values $y\cdot v$ on the spectrum if there is no such point. Then $j(w)$ is nondecreasing in $w$, and by the monotonicity of the encoding
+\begin{equation}\label{eq:encode}
+ (T_{\{y\lelex w\}}g)(\theta+sv)=(\sigma_{j(w)}g_\theta)(s).
+\end{equation}
+Finally, $\int_{\T^n}\int_{\T}F(\theta+sv)\,ds\,d\theta=\int_{\T^n}F$ for every nonnegative measurable $F$, by translation invariance.
+
+Put $\mathcal C g=\sup_{w\in\Z^n}|T_{\{y\lelex w\}}g|$ for polynomials $g$ on $\T^n$.
+\begin{lemma}\label{lem:lex}
+There is $\gamma_p$, depending only on $p$, such that $\|\mathcal C g\|_p\le\gamma_p\|g\|_p$ for all $n$ and all polynomials $g$ on $\T^n$.
+\end{lemma}
+\begin{proof}
+Let $u$ be a polynomial on $\T$, and choose an integer $M$ such that $\widetilde u(x)=e^{2\pi iMx}u(x)$ has positive frequencies only. Then $e^{2\pi iMx}\sigma_ju(x)$ is the symmetric partial sum of $\widetilde u$ of order $j+M$ if $j\ge-M$, and $\sigma_ju=0$ if $j<-M$. Hence the Carleson--Hunt inequality for symmetric partial sums on $\T$, in the form \cite[eq.~(2)]{OST}, gives $\|\sup_j|\sigma_ju|\|_p\le\gamma_p\|u\|_p$ with a constant $\gamma_p$ depending only on $p$. By \eqref{eq:encode} we have $(\mathcal Cg)(\theta+sv)\le\sup_j|\sigma_jg_\theta(s)|$ if the spectrum of $g$ lies in $[-K,K]^n$. Apply the inequality on the circle to $g_\theta$ for every $\theta$ and integrate the $p$-th powers in $\theta$.
+\end{proof}
+
+\section{The construction}\label{sec:construction}
+
+This section recalls the construction of \cite[Section~3]{CB}.
+
+Fix $n,N\ge1$. The \emph{nodes} are certain integer sequences of length $0,\dots,n-1$, and the root is $\varnothing$. To every node $c$ we attach an integer $M_c\ge N$. A node $c$ of length less than $n-1$ has the children $(c,j)$, $\abs{j}\le M_c$. The nodes are visited in depth-first order: first a node, then the subtrees of its children $(c,j)$, taken in \emph{decreasing} order of $j$, from $M_c$ to $-M_c$. Let
+\[
+c_1=\varnothing,\ c_2,\ \dots,\ c_{m_*}
+\]
+be the resulting enumeration; we call $m$ the \emph{index} of the node $c_m$. Every descendant of a node has a larger index than the node itself, and the subtree of a node occupies a block of consecutive indices. Write $r_m=M_{c_m}$. We choose the integers $r_m$ and $R_m$ successively so that
+\begin{equation}\label{eq:scales}
+r_1=N,\qquad R_m\ge2^m\cdot16\,n\,r_m(2r_m+1)^n,\qquad r_{m+1}=R_m.
+\end{equation}
+This is legitimate, because which node is the $(m+1)$-st one depends only on $r_1,\dots,r_m$. The tree is finite, since it has bounded depth and finite branching. The sequence $(r_m)$ is increasing and $R_{m+1}\ge2R_m$. Define
+\begin{equation}\label{eq:A}
+A=\bigl\{x\in\Z^n:\ \abs{x_{i+1}}\le M_{x_{\le i}}\ \text{for } i=0,\dots,n-1\bigr\}.
+\end{equation}
+The conditions are read successively: those with smaller index guarantee that $x_{\le i}$ is a node (and $x_{\le0}=\varnothing$). Since $N\le M_c\le r_{m_*}$ for every node $c$, we have $[-N,N]^n\cap\Z^n\subset A\subset\{\abs{x}\le r_{m_*}\}$; in particular $A$ is finite.
+
+For $c=c_m$ of length $k$ put
+\begin{equation}\label{eq:H}
+\begin{split}
+H_m={}&\bigl\{x\in\Z^n:\ \exists\, 1\le i\le k:\ x_{<i}=c_{<i},\ -M_{c_{<i}}\le x_i<c_i\bigr\}\\
+&\cup\bigl\{x\in\Z^n:\ x_{\le k}=c,\ \abs{x_{k+1}}\le r_m\bigr\}.
+\end{split}
+\end{equation}
+
+\begin{lemma}[{\cite[Lemma 3.2]{CB}}]\label{lem:comb}
+Let $r_0=-1$ and $1\le m\le m_*$. If $r_{m-1}<\abs{x}<R_m$, then $x\in A$ if and only if $x\in H_m$.
+\end{lemma}
+
+\section{A simultaneous estimate for the cylinder projections}
+
+For $y\in\Z^n\setminus\{0\}$ let $i(y)$ be the index of its first nonzero coordinate.
+
+\begin{proposition}\label{prop:main}
+Let $H_1,\dots,H_L\subset\Z^n$ and $\hat c_1,\dots,\hat c_L\in\Z^n$. Suppose that for every $m$ there are sets $J^m_1,\dots,J^m_n\subset\Z\setminus\{0\}$, each of which is empty, or equal to $\Z\setminus\{0\}$, or a union of at most two finite intervals of integers, such that
+\begin{equation}\label{eq:centered}
+H_m-\hat c_m=\{0\}\cup\bigl\{y\ne0:\ y_{i(y)}\in J^m_{i(y)}\bigr\}.
+\end{equation}
+Let $v_p=4\rho_pb_p^2$. Then for all trigonometric polynomials $g_1,\dots,g_L$ on $\T^n$,
+\[
+\Bnorm{\Bigl(\sum_{m=1}^L\abs{T_{H_m}g_m}^2\Bigr)^{1/2}}_p\le v_p\Bnorm{\Bigl(\sum_{m=1}^L\abs{g_m}^2\Bigr)^{1/2}}_p.
+\]
+\end{proposition}
+
+\begin{proof}
+For the sets \eqref{eq:H} of a single tree this is \cite[Proposition 5.1]{CB}, and the proof given there applies here. We indicate why it needs only \eqref{eq:centered}. With $h_m=\chi_{-\hat c_m}g_m$ we have $\abs{h_m}=\abs{g_m}$ and $\abs{T_{H_m}g_m}=\abs{T_{H_m-\hat c_m}h_m}$, separately for each $m$. The rest of the proof (Steps 2 and 3 there) concerns the functions $F_m=T_{H_m-\hat c_m}h_m$. It uses the martingale differences on $\T^n$ given by the multipliers $d_i$ with symbols $\one_{\{y\ne0,\,i(y)=i\}}$ and by the mean value $d_\infty$. They do not depend on $m$. By \eqref{eq:centered}, $d_\infty F_m=d_\infty h_m$, and $d_iF_m$ is the truncation of $d_ih_m$ to the frequencies with $y_i\in J^m_i$. By the assumption on $J^m_i$ and \cite[Proposition 5.1, Step 3]{CB} this truncation is a sum of at most four terms $\pm P_wd_ih_m$ with $w\in\Z^n$ depending on $i$ and $m$. Now Lemma~\ref{lem:tools}(c) and (a), applied to $P_0$ and to families indexed by the pairs $(i,m)$, and Lemma~\ref{lem:tools}(b), applied to $(F_m)_m$ and to $(h_m)_m$, give the bound with the constant $4\rho_pb_p^2$. None of these steps compares sets with different $m$.
+\end{proof}
+
+We apply the proposition to finite lists of sets \eqref{eq:H} which come from different trees, of possibly different dimensions at most $n$. Each set is regarded as a cylinder in $\Z^n$, with all additional coordinates unrestricted. If $H_m$ belongs to the node $c$ of length $k$, let $\hat c_m\in\Z^n$ be $c$ extended by zeros. Then \eqref{eq:H} gives \eqref{eq:centered} with
+\[
+J^m_i=\begin{cases}
+[-M_{c_{<i}}-c_i,\,-1]\cap\Z,& i\le k\quad(\text{possibly empty}),\\
+([-M_c,M_c]\cap\Z)\setminus\{0\},& i=k+1,\\
+\Z\setminus\{0\},& i>k+1.
+\end{cases}
+\]
+
+\section{One sequence of scales across dimensions}\label{sec:chain}
+Run the construction of Section~\ref{sec:construction} first in dimension $1$, then $2$, and so on. Number all nodes consecutively from $1$. Write $I_k=[a_k,b_k]\cap\Z$ for the indices in dimension $k$ and $n_m=k$ for $m\in I_k$. Use $r_1=1$ and, even at a change of dimension, set
+\[
+ R_m=2^{m+4} n_m r_m(2r_m+1)^{n_m},\qquad r_{m+1}=R_m.
+\]
+Thus in tree $k$ the initial $N$ is $r_{a_k}$ and \eqref{eq:scales} holds with the local indices as an inequality. Denote the resulting $A$ by $F_k\subset\Z^k$, embedded by zeros, and set $F_0=\varnothing$. Since $F_k$ contains the cube of radius $r_{a_k}$ and is contained in the cube of radius $r_{b_k}$, these sets increase strictly and exhaust $\Gamma$. Our enumeration concatenates $F_k\setminus F_{k-1}$ in increasing $k$, using increasing lexicographic order within each block.
+
+Fix any $d\ge1$ and work on $\T^d$ with $L=b_d$. Write $V_k=\Z^k\times\{0\}^{d-k}$. Each $F_k$ for $k\le d$ is a subset of $V_k$, whereas each $H_m$ is extended as a cylinder in $\Z^d$. For $m\in I_k$, Lemma~\ref{lem:comb} gives
+\begin{equation}\label{eq:local}
+ \one_{F_k}(x)=\one_{H_m}(x)
+ \quad\text{if }x\in V_k,\quad |x|<R_m,\quad
+ (m=a_k\ \text{or}\ |x|>r_{m-1}).
+\end{equation}
+In particular the root has no lower restriction.
+
+Let $\Phi_l$ be convolution on $\T^d$ by the product of Fej\'er kernels of parameter $R_l$ on the first $n_l$ coordinates and uniform probability measure on the remaining ones. Its symmetric probability density has Fourier coefficients
+\[
+ \Phi_l(x)=\one_{V_{n_l}}(x)\prod_{i=1}^{n_l}(1-|x_i|/R_l)_+.
+\]
+Put
+\[
+ U_m=\prod_{l=m}^{L}\Phi_l^2\quad(1\le m\le L),\qquad U_m=0\quad(m\le0),
+\]
+\[
+ D_m=U_m-U_{m-1}\quad(1\le m\le L),\quad D_0=D_{L+1}=0,\quad
+ \widetilde D_m=D_{m-1}+D_m+D_{m+1}.
+\]
+The symbols $U_m$ increase from zero and are bounded by one. Both $D_m$ and $\widetilde D_m=U_{\min(m+1,L)}-U_{m-2}$ take values in $[0,1]$. The symbols $U_m,D_m$ vanish off $V_{n_m}\cap\{|x|<R_m\}$. For $x\in V_{n_m}$,
+\begin{equation}\label{eq:eta}
+ 1-U_m(x)\le 2n_m|x|\sum_{l=m}^{L}R_l^{-1}\le 4n_m|x|/R_m.
+\end{equation}
+Indeed, later coordinates of $x$ are zero, so at most $2n_m$ factors at each index differ from one. Use $1-\prod t_i\le\sum(1-t_i)$ for $0\le t_i\le1$ and $R_{l+1}\ge2r_{l+1}=2R_l$, which by the definition of $R_{l+1}$ holds for all $1\le l<L$, also at a change of dimension. Write
+\[
+ \eta_m=4n_m r_m/R_m,\qquad
+ \eta_m(2r_m+1)^{n_m}=2^{-m}/4.
+\]
+
+These operators depend on $d$ through $L=b_d$; all constants below are independent of $d$.
+
+\begin{lemma}\label{lem:scales}
+\begin{enumerate}
+\item[(a)] There are a probability space, a random variable $Z_0$ on it which is uniformly distributed on $\T^d$, and $\sigma$-algebras $\mathcal H_1\subset\mathcal H_2\subset\dots\subset\mathcal H_L$ such that, with $\iota f=f(Z_0)$ and $\iota^*=\E[\,\cdot\mid Z_0]$, where functions of $Z_0$ are identified with functions on $\T^d$,
+\[
+ U_mf=\iota^*\,\E[\iota f\mid\mathcal H_m]\qquad(1\le m\le L,\ f\in L^p(\T^d),\ 1<p<\infty).
+\]
+\item[(b)] For all $f\in L^p(\T^d)$ and all $g_1,\dots,g_L\in L^p(\T^d)$,
+\[
+\Bnorm{\Bigl(\sum_{m=1}^L\abs{D_mf}^2\Bigr)^{1/2}}_p\le b_p\norm{f}_p,\qquad
+\Bnorm{\sum_{m=1}^LD_mg_m}_p\le b_{p'}\Bnorm{\Bigl(\sum_{m=1}^L\abs{g_m}^2\Bigr)^{1/2}}_p.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In \cite[Lemma 4.1]{CB} and its proof this is shown for the operators $\Phi_l$ of a single tree. The proof uses only that every $\Phi_l$ is the convolution with a symmetric probability density on the torus, which is also true here, and the definitions of $U_m$ and $D_m$ in terms of the $\Phi_l$, which are the same. We recall the construction for (a). Let $Z_0,\xi_1,\dots,\xi_L$ be independent, $Z_0$ uniformly distributed on $\T^d$ and $\xi_l$ distributed with the kernel of $\Phi_l$ as its density. Put $Z_j=Z_{j-1}+\xi_{L-j+1}$ for $1\le j\le L$ and $\mathcal H_m=\sigma(Z_{L-m+1},Z_{L-m+2},\dots,Z_L)$. For (b), $D_mf$ is the image under $\iota^*$ of the $m$-th difference of the martingale $(\E[\iota f\mid\mathcal H_m])_{m=1}^L$, including the initial term. The first inequality follows from Lemma~\ref{lem:tools}(b) and the contractivity of conditional expectations on $L^p(\ell^2)$, and the second from the first one for $p'$ by duality.
+\end{proof}
+
+\begin{lemma}\label{lem:anchor}
+We have
+\[
+ \left\|\max_{0\le m\le L}|U_m f|\right\|_p\le p'\|f\|_p,\qquad
+ \left\|\sum_{m=1}^L t_m D_m f\right\|_p\le b_p b_{p'}\|f\|_p
+\]
+for all $f\in L^p(\T^d)$ and all real constants $|t_m|\le1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:scales}(a), the maximum is bounded by $\iota^*$ applied to the maximum of the absolute values of the martingale $Y_m=\E[\iota f\mid\mathcal H_m]$, $1\le m\le L$. For completeness, if $Y^*=\max_m|Y_m|$, then $Y^*\le\sum_m|Y_m|$, so $\|Y^*\|_p<\infty$ because each $Y_m$ belongs to $L^p$. Splitting $\{Y^*>\lambda\}$ according to the first crossing of $\lambda$ and using $|Y_m|\le\E[|\iota f|\mid\mathcal H_m]$ gives
+$\lambda\,\mathbb P(Y^*>\lambda)\le\E[|\iota f|\one_{\{Y^*>\lambda\}}]$.
+Integrating against $p\lambda^{p-2}\,d\lambda$ and applying H\"older gives
+$\|Y^*\|_p^p\le p'\|\iota f\|_p\|Y^*\|_p^{p-1}$. Dividing by the finite number $\|Y^*\|_p^{p-1}$ (there is nothing to prove if it is zero) gives the first claim.
+
+For the second, let $\delta_1=Y_1$ and $\delta_m=Y_m-Y_{m-1}$ for $2\le m\le L$, so that $D_mf=\iota^*\delta_m$. Pair $\sum t_m\delta_m$ with any $h\in L^{p'}$ on the probability space of Lemma~\ref{lem:scales}(a). Let $\delta'_m$ denote the corresponding martingale differences of $h$, including the initial term. Since each difference of nested conditional expectations (and the initial expectation) is a self-adjoint projection under the integral pairing,
+$\E[\delta_m\bar h]=\E[\delta_m\overline{\delta'_m}]$.
+Cauchy--Schwarz in $m$, H\"older and Lemma~\ref{lem:tools}(b) at $p,p'$, together with $\|\E[\iota f\mid\mathcal H_L]\|_p\le\|\iota f\|_p$ and the same inequality for $h$, bound the absolute pairing by $b_p b_{p'}\|\iota f\|_p\|h\|_{p'}$. Apply duality and the contraction $\iota^*$.
+\end{proof}
+
+
+\section{Comparing endpoints to the martingale}\label{sec:error}
+Write $A_k=T_{F_k}$, $B_k=U_{a_k-1}$, $\Delta_k=A_k-B_k$ for $1\le k\le d$ and $A_0=B_0=\Delta_0=0$.
+\begin{proposition}\label{prop:sign}
+For all $f\in L^p(\T^d)$ and all real constants $|s_k|\le1$,
+\[
+ \left\|\sum_{k=1}^d s_k \Delta_k f\right\|_p\le \Lambda_p\|f\|_p,\qquad
+ \Lambda_p=1+3b_{p'}v_p b_p.
+\]
+\end{proposition}
+\begin{proof}
+We first prove the simultaneous decomposition
+\begin{equation}\label{eq:decomp}
+ \Delta_k=\sum_{m\in I_k}\widetilde D_m T_{H_m}D_m+\mathcal E_k,\qquad
+ \sum_{k=1}^d\|\mathcal E_k\|_{p\to p}\le1.
+\end{equation}
+The support of $B_k$ lies in $F_k$ since for $k>1$ it is contained in $V_{k-1}\cap\{|x|<r_{a_k}\}$, and $B_1=0$. Thus $A_kB_k=B_k$. Telescoping the $D_m$ over $I_k$ shows that the symbol of the remainder is
+\[
+ e_k=\one_{F_k}(1-U_{b_k})+
+ \sum_{m\in I_k}(\one_{F_k}-\widetilde D_m\one_{H_m})D_m.
+\]
+The first term is at most $\eta_{b_k}$ on $F_k$ by \eqref{eq:eta}. Fix $m\in I_k$ and restrict attention to $x\in V_k$ with $|x|<R_m$ since $D_m$ vanishes elsewhere.
+
+If $m\ge2$, $x\in V_{n_{m-1}}$ and $|x|\le r_{m-1}$, the absolute value of this summand is bounded by $D_m(x)\le 1-U_{m-1}(x)\le\eta_{m-1}$. On the rest of the support, \eqref{eq:local} applies. Indeed, for a non-root $V_{n_{m-1}}=V_k$, and at a root the equality holds even for small $x$ with a nonzero new coordinate. Also $U_{m-2}(x)=0$ on this remaining region. For $m\le2$ this holds by convention. Otherwise either $x$ lies outside $V_{n_{m-1}}$ or $|x|>r_{m-1}=R_{m-2}$.
+
+There the absolute value of the summand is at most
+$\one_{F_k}(x)(1-U_{\min(m+1,L)}(x))$.
+For $m<L$ this is at most $\eta_{m+1}$ because $x\in V_{n_{m+1}}$ and $|x|<R_m=r_{m+1}$. For $m=L$ use $F_d\subset V_d\cap\{|x|\le r_L\}$ to get $\eta_L$.
+
+Every bound $\eta_j$ was used only on $V_{n_j}\cap\{|x|\le r_j\}$. Over all trees combined, a given index $j$ occurs at most four times: once as $j=b_k$ in the first term of $e_k$, once as $j=m-1$, once as $j=m+1$ with $m<L$, and once as $j=L$ for $m=L$. The set on which $\eta_j$ was used has at most $(2r_j+1)^{n_j}$ elements. Hence
+\[
+ \sum_k\sum_x |e_k(x)|\le 4\sum_{j=1}^L\eta_j(2r_j+1)^{n_j}\le1.
+\]
+A single-frequency projection has norm one by H\"older, proving \eqref{eq:decomp}.
+
+Set $g_m=s_{n_m}T_{H_m}D_m f$. The second estimate of Lemma~\ref{lem:scales}(b), applied separately to the three shifts after reindexing and padding by zeros, gives
+\[
+ \left\|\sum_m\widetilde D_m g_m\right\|_p
+ \le 3b_{p'}\left\|\left(\sum_m |g_m|^2\right)^{1/2}\right\|_p
+ \le 3b_{p'}v_p b_p\|f\|_p .
+\]
+The last step uses Proposition~\ref{prop:main} in dimension $d$ for all cylinders together, followed by the first estimate of Lemma~\ref{lem:scales}(b). This and \eqref{eq:decomp} prove the result.
+\end{proof}
+
+\section{From endpoints to every partial sum}\label{sec:partial}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Continue on $\T^d$. For independent uniform signs $\varepsilon_1,\ldots,\varepsilon_d$ we have
+\[
+ \Delta_k f=\E_\varepsilon\left[\varepsilon_k\sum_j\varepsilon_j \Delta_j f\right],
+ \qquad \max_k|\Delta_k f|\le\E_\varepsilon\left|\sum_j\varepsilon_j \Delta_j f\right|.
+\]
+By Minkowski's inequality, Proposition~\ref{prop:sign} and Lemma~\ref{lem:anchor},
+\begin{equation}\label{eq:endpoint}
+ \left\|\max_{0\le k\le d}|A_k f|\right\|_p\le(p'+\Lambda_p)\|f\|_p.
+\end{equation}
+Put $f_k=(A_k-A_{k-1})f$. For all real constants $s_1,\dots,s_d$ with $|s_k|\le1$,
+\begin{equation}\label{eq:blocks}
+ \left\|\sum_{k=1}^ds_k f_k\right\|_p
+ \le (b_p b_{p'}+2\Lambda_p)\|f\|_p.
+\end{equation}
+Indeed, $B_1=0$ and $B_k-B_{k-1}=\sum_{m\in I_{k-1}}D_m$ for $k\ge2$, so the sum of these differences with coefficients $s_k$ is covered by Lemma~\ref{lem:anchor}. The coefficient of $\Delta_k$ is $s_k-s_{k+1}$ with $s_{d+1}=0$, and we apply Proposition~\ref{prop:sign} after dividing by two.
+
+All blocks use the same lexicographic order on $\Z^d$ restricted to their respective spectra. For every $w\in\Z^d$ and $1\le k\le d$, linearity and orthogonality of the signs give
+\[
+ T_{\{y\lelex w\}}f_k=
+ \E_\varepsilon\left[\varepsilon_k T_{\{y\lelex w\}}
+       \left(\sum_j\varepsilon_j f_j\right)\right].
+\]
+The absolute value is bounded by $\E_\varepsilon\mathcal C(\sum_j\varepsilon_j f_j)$, independent of both $w$ and $k$. Taking the maximum and applying Minkowski's inequality, Lemma~\ref{lem:lex} and \eqref{eq:blocks} with $s_k=\varepsilon_k$ yields
+\[
+ \left\|\max_{1\le k\le d}\mathcal C f_k\right\|_p
+ \le\gamma_p(b_p b_{p'}+2\Lambda_p)\|f\|_p.
+\]
+Each partial sum ending in block $k$ equals $A_{k-1} f+T_{\{y\lelex w\}}f_k$ for its last frequency $w$. Together with \eqref{eq:endpoint} this proves the required finite maximal estimate through block $d$, uniformly in $d$, with the constant $C_p=p'+\Lambda_p+\gamma_p(b_pb_{p'}+2\Lambda_p)$.
+
+For $f\in L^p(X)$ apply that estimate to its conditional expectation on the first $d$ coordinates, which preserves all Fourier coefficients in $F_d$ and has norm at most $\|f\|_p$. The enumeration is independent of $d$, so monotone convergence gives the asserted maximal bound. Trigonometric polynomials are dense by Stone--Weierstrass and density of continuous functions, and $S_N g=g$ eventually for every such polynomial $g$. For each $g$,
+\[
+ \limsup_N|S_N f-f|\le\sup_N |S_N(f-g)|+|f-g|
+ \quad\text{almost everywhere}.
+\]
+The left side has $L^p$ norm at most $(C_p+1)\|f-g\|_p$, hence zero by density. Dominated convergence using $\sup_N|S_N f|+|f|$ gives the norm convergence.
+\end{proof}
+
+Theorem numbers in citations of papers on arXiv refer to the arXiv versions given below.
+
+\begin{thebibliography}{99}
+\bibitem{CB}
+\emph{A Schauder basis of characters for $L^p$ of the infinite-dimensional torus},
+draft written by an AI system (Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/character-basis}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{character-basis}.
+
+\bibitem{CG}
+\emph{Schauder bases of characters on compact metrizable abelian groups},
+draft written by an AI system (Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/character-basis-groups}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{character-basis-groups}.
+
+\bibitem{DS}
+A.~Defant and I.~Schoolmann,
+\emph{Variants of a theorem of Helson on general Dirichlet series},
+J. Funct. Anal. \textbf{279} (2020), no.~5, 108569;
+\href{https://arxiv.org/abs/1909.11990}{arXiv:1909.11990v1}.
+
+\bibitem{Duy}
+T.~K.~Duy,
+\emph{On convergence of Fourier series of Besicovitch almost periodic functions},
+Lith. Math. J. \textbf{53} (2013), no.~3, 264--279.
+[Not consulted; Theorem 13 is quoted from \cite{DS}.]
+
+\bibitem{HS}
+H.~Hedenmalm and E.~Saksman,
+\emph{Carleson's convergence theorem for Dirichlet series},
+Pacific J. Math. \textbf{208} (2003), no.~1, 85--109.
+
+\bibitem{OST}
+R.~Oberlin, A.~Seeger, T.~Tao, C.~Thiele and J.~Wright,
+\emph{A variation norm Carleson theorem},
+J. Eur. Math. Soc. \textbf{14} (2012), no.~2, 421--464;
+\href{https://arxiv.org/abs/0910.1555}{arXiv:0910.1555v2}.
+
+\bibitem{Pelczynski}
+A.~Pe\l czy\'nski,
+\emph{Selected problems on the structure of complemented subspaces of Banach spaces},
+in: Methods in Banach Space Theory, London Math. Soc. Lecture Note Ser. \textbf{337}, Cambridge Univ. Press, 2006, 341--354.
+[Not consulted; Problem 5.1 is quoted from \cite{RWZ}.]
+
+\bibitem{RWZ}
+B.~Randrianantoanina, M.~Wojciechowski and P.~Zatitskii,
+\emph{On the relations between Auerbach or almost Auerbach Markushevich systems and Schauder bases},
+preprint, \href{https://arxiv.org/abs/2401.00612}{arXiv:2401.00612v3}.
+
+\bibitem{RdF}
+J.~L.~Rubio de Francia,
+\emph{Convergencia de series de Fourier de infinitas variables},
+Pub. Mat. UAB \textbf{21} (1980), 237--241.
+
+\bibitem{VAR}
+\emph{Sharp variation bounds for an ordering of all Fourier characters on the infinite torus},
+draft written by AI systems (OpenAI Codex and Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/variation-bounds}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{variation-bounds}.
+\end{thebibliography}
+\end{document}

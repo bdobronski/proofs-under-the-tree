@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\setlength{\textwidth}{6.2in}\setlength{\oddsidemargin}{0.15in}\setlength{\evensidemargin}{0.15in}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+% Clickable links are optional: without hyperref's dependencies the file still compiles.
+\IfFileExists{kvsetkeys.sty}%
+  {\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}}%
+  {\newcommand{\href}[2]{##2}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\gelex}{\ge_{\lex}}
+\newcommand{\lelex}{\le_{\lex}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Bnorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+
+
+\newcommand{\Var}{\mathcal V}
+
+\title[Variation of partial sums on the infinite torus]{Sharp variation bounds for an ordering of all\\ Fourier characters on the infinite torus}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We construct a single enumeration of the full dual of the countable product of circles, independent of $p$ and $r$. For this enumeration the strong $r$-variation of Fourier partial sums is bounded on $L^p$ precisely when $r>\max(2,p')$, for $1<p<\infty$ and $1\le r<\infty$. The enumeration, and the comparison of its block endpoints with a compressed martingale, come from an earlier draft on the maximal function. All within-block variations are controlled simultaneously by the scalar variational Carleson theorem on the circle, after the blocks have been placed one after another along an additional variable. In every order the estimate fails for $r\le2$, which follows from work of A.~Lewko and M.~Lewko, and for $r<p'$, which is elementary. The failure on the line $r=p'>2$ is proved only for the enumeration used here.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\small\textbf{Draft status (remove before circulation as a finished paper).}
+The proof was found and written by AI systems (OpenAI Codex and Claude, Anthropic; see the end of the paper for the division of work). It has \emph{not} been verified by a human expert, and the novelty of the result has not been established.}}
+\end{center}
+
+\section{The result}
+Let $X=\T^{\mathbb N}$ have Haar probability measure and put
+$\Gamma=\Z^{(\mathbb N)}$, the finitely supported integer sequences. We identify $\Z^n$ with the subgroup obtained by appending zeros. For a finite set $B\subset\Gamma$ write
+\[
+ T_B f=\sum_{y\in B}\widehat f(y)\chi_y.
+\]
+We also use $T_B$ on polynomials for arbitrary sets of frequencies. These characters exhaust the continuous characters of $X$. Indeed, continuity places the image of a tail subgroup inside the arc $\{\Re z>0\}$, which contains no nontrivial subgroup of the circle (take powers). Thus a character factors through a finite torus, where the usual integer characters exhaust the dual.
+
+For a sequence $z$ on a linearly ordered set $I$ and $1\le r<\infty$ write
+\[
+ V^r(z;I)=\sup_{t_0<\cdots<t_J\ \text{in }I}
+ \left(\sum_{j=1}^J |z_{t_j}-z_{t_{j-1}}|^r\right)^{1/r},
+\]
+using all finite lists and allowing a zero sum. We also write $V^r(z_t:t\in I)$.
+For a bijection $j\mapsto y_j$ from $\{1,2,\ldots\}$ onto $\Gamma$, let
+$S_0=0$ and $S_N=T_{\{y_1,\ldots,y_N\}}$ for $N\ge1$.
+For $1<p<\infty$ let $p'=p/(p-1)$. For such $p$ and $1\le r<\infty$ we consider the estimate
+\begin{equation}\label{eq:goal}
+ \|V^r(S_N f:N\ge0)\|_{L^p(X)}\le C_{p,r}\|f\|_{L^p(X)}\qquad\text{for all }f\in L^p(X).
+\end{equation}
+We say that it \emph{holds} for the given bijection, $p$ and $r$ if there is a finite constant $C_{p,r}$, independent of $f$, with this property, and that it \emph{fails} otherwise.
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(i)] There is one bijection, independent of $p$ and $r$, such that for all $1<p<\infty$ and $1\le r<\infty$ the estimate \eqref{eq:goal} holds if and only if $r>\max(2,p')$.
+\item[(ii)] For every bijection and all $1<p<\infty$, $1\le r<\infty$ the estimate \eqref{eq:goal} fails if $r\le2$ or $r<p'$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{What depends on the order}
+Part (ii) holds for every order. The two remaining statements concern only the order used here: the positive result for $r>\max(2,p')$, and the failure on the line $r=p'>2$. We make no claim about that line, or about positive results, for other orders.
+
+\subsection*{Relation to earlier work}
+Part (ii) is not new. We begin with the obstruction $r\le2$. A.~Lewko and M.~Lewko \cite[Theorem~5]{LL} proved that for every complete orthogonal system, in any order, there is a function in $L^\infty$ whose partial sums have infinite $2$-variation almost everywhere. They formulate this on the unit interval and carry out the proof for real systems; they remark in \cite[Section~2]{LL} that the interval may be replaced by a probability space, and that complex systems can be treated by splitting into real and imaginary parts, with details omitted. For the characters of $X$, a complex system, the statement so obtained is stronger than the failure of \eqref{eq:goal} for $r\le2$, but we have not checked the omitted details and do not use it. The failure itself follows, without this remark, from their theorem on sums of independent identically distributed real variables with mean zero and variance $\sigma^2>0$: the squared $2$-variation of the first $N$ partial sums, divided by $2\sigma^2N\ln\ln N$, tends to $1$ in probability \cite[Theorem~2]{LL2}. One applies it to the real parts of the coordinate characters, whose sums have $L^p$ norm $O(\sqrt N)$ in every order; the variation of a complex sequence is at least that of its real part. In Section~\ref{sec:necessity} we give a short separate proof of the failure, with the same test functions, which uses only the weak law of large numbers and the central limit theorem. It is included to keep the paper self-contained, and gives no rate. The effect of rearrangements on the square variation for finite parts of the trigonometric system is studied in \cite{LL3}. The obstruction $r<p'$ is elementary: taking all single steps one sees that $V^r(S_Nf:N\ge0)\ge(\sum_y|\widehat f(y)|^r)^{1/r}$ at every point for a polynomial $f$, in every order, and Dirichlet kernels in one variable violate the resulting inequality for the coefficients.
+
+On the circle, with symmetric partial sums, the estimate in the range $r>\max(2,p')$ is due to Oberlin, Seeger, Tao, Thiele and Wright \cite[Theorem~1.1]{OST}. They also show that the range is sharp \cite[Section~2]{OST}, and attribute the necessity of $r>2$ to Jones and Wang. Our arguments for $r<p'$ and for $r=p'$ are of the same kind as theirs, and use the characters of one coordinate.
+
+For functions with nonnegative frequencies the corresponding estimates on $X$ are easier, for a different order. Let $\mathfrak p_1<\mathfrak p_2<\cdots$ be the prime numbers, write $\mathfrak p^y=\prod_j\mathfrak p_j^{y_j}$, and consider $f\in L^p(X)$ with $\widehat f(y)=0$ for $y\notin\mathbb N_0^{(\mathbb N)}$ and its sums over $\{y\in\mathbb N_0^{(\mathbb N)}:\mathfrak p^y\le N\}$, $N\ge1$. Defant and Schoolmann \cite[Theorem~2.2 and Corollary~2.3]{DS} proved the maximal inequality and almost everywhere convergence for these sums, $1<p<\infty$, by reduction to the Carleson--Hunt theorem; they attribute one class of cases to Duy \cite[Theorem~13]{Duy}. With \cite[Theorem~1.1]{OST} in place of the Carleson--Hunt theorem the $r$-variation can be treated in the same way for $r>\max(2,p')$. Indeed, let $f$ be a polynomial with spectrum $\Lambda\subset\mathbb N_0^n$. If $\kappa$ is large and $v_j$ is an integer nearest to $\kappa\log\mathfrak p_j$, then $y\mapsto y\cdot v$ orders the finite set $\Lambda$ in the same way as $y\mapsto\mathfrak p^y$, and one argues as in the proof of Lemma~\ref{lem:varlex}(a), with this $v$. This gives $\|V^r\|_p\le C_{p,r}\|f\|_p$ for polynomials $f$. For general $f$ apply it to the polynomials $f_M=\sum_{\mathfrak p^y\le M}\widehat f(y)\chi_y$, $y\in\mathbb N_0^{(\mathbb N)}$, whose norms are at most a constant times $\|f\|_p$ by \cite[Corollary~2.3]{DS}. The sums of $f$ and $f_M$ agree for $N\le M$, so the claim follows by monotone convergence as $M\to\infty$. The same rule does not define an enumeration of $\Gamma$, because for every $N\ge1$ the set of all $y\in\Gamma$ with $\mathfrak p^y\le N$ is infinite. We did not find part (i) of Theorem~\ref{thm:main} for the full dual in the literature we searched. This does not establish that it is new.
+
+\subsection*{Relation to other drafts}
+This text is the last of a series of drafts written by AI systems. The first one, \cite{CB}, proves that the characters of $X$ can be enumerated so that they form a Schauder basis of $L^p(X)$ for every $1<p<\infty$. (A second one, \cite{CG}, extends this to all compact metrizable abelian groups. It is not used here.) The draft \cite{Max} builds on \cite{CB}. It introduces the enumeration which is also used here, and proves that the maximal function $\sup_N|S_Nf|$ is bounded on $L^p(X)$, $1<p<\infty$. The proof of sufficiency in part (i) of Theorem~\ref{thm:main} uses the results of \cite{Max} listed in Section~\ref{sec:recall}. Part (ii) uses neither \cite{CB} nor \cite{Max}. The failure for $r=p'$ uses only the definition of the enumeration.
+
+\subsection*{Consequences}
+Theorem~\ref{thm:main} contains the main results of \cite{Max} and, for $X$, of \cite{CB}. Let the enumeration be that of part (i), and for given $p$ fix some $r>\max(2,p')$. Because we start at zero, variation controls the maximal function. It also bounds the number of disjoint jumps of size greater than $\lambda>0$ by $\lambda^{-r}V^r(S_N f:N\ge0)^r$. Indeed, use their endpoints in a single list. In particular finite variation implies convergence, since failure of the Cauchy criterion would give arbitrarily many such jumps. Hence the sums converge almost everywhere and in $L^p$ to $f$. Here convergence in norm to $f$ follows by the maximal bound and the density of trigonometric polynomials, on which the sums stabilize. This also identifies the almost everywhere limit. An expansion $\sum_jc_j\chi_{y_j}$ convergent in $L^p$ determines its coefficients, so the characters in this order form a Schauder basis of $L^p(X)$.
+
+\subsection*{Idea of the proof}
+The main distinction is between variation along the endpoints of blocks and variation within them. The estimates of \cite{Max} allow us to compare the endpoints with one martingale, with errors that are bounded uniformly for arbitrary signs. L\'epingle's inequality controls the variation of the martingale. Inside each block we use lexicographic order. The blocks are combined into one polynomial with an additional variable, whose frequency is the number of the block. Its lexicographic partial sums run through the blocks one after another, so its variation controls the variations inside all blocks, with partitions that may depend on the block.
+
+\subsection*{Conventions}
+Throughout, $1<p<\infty$ and $1/p+1/p'=1$. We take $\T=\mathbb{R}/\Z$ with Lebesgue measure, and all function spaces are complex. We write $\chi_y(\theta)=e^{2\pi i y\cdot\theta}$ and $\hat f(y)=\int f\overline{\chi_y}$; a trigonometric polynomial is a finite linear combination of characters $\chi_y$, and its spectrum is $\{y:\hat f(y)\ne0\}$. For $x\in\Z^n$ we put $\abs{x}=\max_i\abs{x_i}$, $x_{\le i}=(x_1,\dots,x_i)$ and $x_{<i}=x_{\le i-1}$. A multiplier with an infinitely supported symbol acts at first only on trigonometric polynomials. If its $L^p$ bound on polynomials has been proved, we extend it to $L^p$ by density; otherwise, in particular for $T_B$ with infinite $B$, it is applied to polynomials only. We use the same letter for a multiplier and its symbol.
+
+\section{Variation in the lexicographic order}\label{sec:varlex}
+
+We write $\lelex$ for the lexicographic order on $\Z^n$, in which the first coordinate is the most significant. For a polynomial $u$ on $\T$ and $j\in\Z$ let $\sigma_ju(x)=\sum_{l\le j}\widehat u(l)e^{2\pi ilx}$. The order is encoded on the circle as follows \cite[Section~2]{Max}. For every polynomial $g$ on $\T^n$ there are $v\in\Z^n$ and integers $j(w)$, $w\in\Z^n$, nondecreasing in $w$ for $\lelex$, such that, with $g_\theta(s)=g(\theta+sv)$,
+\begin{equation}\label{eq:encode}
+ (T_{\{y\lelex w\}}g)(\theta+sv)=(\sigma_{j(w)}g_\theta)(s)\qquad(\theta\in\T^n,\ s\in\T,\ w\in\Z^n).
+\end{equation}
+One takes $v=(q^{n-1},\dots,q,1)$ with $q=2K+1$, where the spectrum of $g$ lies in $[-K,K]^n$, so that $y\mapsto y\cdot v$ is strictly increasing on this box. We also use that $\int_{\T^n}\int_{\T}F(\theta+sv)\,ds\,d\theta=\int_{\T^n}F$ for nonnegative measurable $F$, by translation invariance.
+
+\begin{lemma}\label{lem:varlex}
+Let $2<r<\infty$ and $p>r'=r/(r-1)$. For a polynomial $g$ on $\T^n$ put
+\[
+ \Var_r g=V^r(T_{\{y\lelex w\}}g:w\in\Z^n),
+\]
+where the thresholds are ordered lexicographically. There is $C_{p,r}$, depending only on $p$ and $r$, such that for all $n\ge1$ the following holds.
+\begin{enumerate}
+\item[(a)] $\|\Var_r g\|_p\le C_{p,r}\|g\|_p$ for every polynomial $g$ on $\T^n$.
+\item[(b)] For every $d\ge1$ and all polynomials $h_1,\dots,h_d$ on $\T^n$,
+\begin{equation}\label{eq:varlex}
+ \Bnorm{\Bigl(\sum_{k=1}^d(\Var_r h_k)^r\Bigr)^{1/r}}_p
+ \le C_{p,r}\sup_{|\zeta_1|=\dots=|\zeta_d|=1}\Bnorm{\sum_{k=1}^d\zeta_kh_k}_p .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All variations below involve only finitely many different functions, so they are measurable.
+
+(a) \emph{The circle.} Let $u$ be a polynomial on $\T$, and choose an integer $M$ such that $\widetilde u(x)=e^{2\pi iMx}u(x)$ has positive frequencies only. Let $S_N$, $N\ge0$, denote the symmetric partial sums on $\T$. Then $e^{2\pi iMx}\sigma_ju(x)=S_{j+M}\widetilde u(x)$ for $j\ge-M$, while for $j<-M$ both $\sigma_ju$ and $S_0\widetilde u$ vanish. At a fixed $x$ the unimodular factor does not change the absolute values of the increments. Therefore
+\[
+ V^r(\sigma_ju(x):j\in\Z)\le V^r(S_N\widetilde u(x):N\ge0),
+\]
+and the variational Carleson theorem \cite[Theorem~1.1]{OST}, which applies because $r>2$ and $p>r'$, gives $\|V^r(\sigma_ju:j\in\Z)\|_p\le C_{p,r}\|u\|_p$.
+
+\emph{Higher dimensions.} Choose $v$ and $j(w)$ as in \eqref{eq:encode}. Since $j(w)$ is nondecreasing, a lexicographically increasing list of thresholds $w$ gives a nondecreasing list of integers $j(w)$; repeated integers give zero increments and may be omitted. Hence $(\Var_r g)(\theta+sv)\le V^r(\sigma_jg_\theta(s):j\in\Z)$. Apply the result on the circle to $g_\theta$ for each $\theta$ and integrate the $p$-th powers in $\theta$.
+
+(b) On $\T^{1+n}$ with coordinates $(t,\theta)$ consider the polynomial
+\[
+ G(t,\theta)=\sum_{k=1}^de^{2\pi ikt}h_k(\theta).
+\]
+Its frequencies are the points $(k,y)$ with $y$ in the spectrum of $h_k$, and in the lexicographic order of $\Z^{1+n}$ the coordinate $k$ is the most significant one. Hence for $1\le k\le d$ and $w\in\Z^n$
+\[
+ (T_{\{Y\lelex(k,w)\}}G)(t,\theta)=\sum_{l<k}e^{2\pi ilt}h_l(\theta)+e^{2\pi ikt}(T_{\{y\lelex w\}}h_k)(\theta).
+\]
+Fix $(t,\theta)$. For two thresholds $(k,w)$ and $(k,w')$ with the same $k$, the increment of these sums has the same absolute value as the corresponding increment for $h_k$ at $\theta$. Choose for every $k$ a finite increasing list of thresholds $w$. The lists of the points $(k,w)$, written one after another for $k=1,\dots,d$, form one increasing list in $\Z^{1+n}$. The increments between consecutive lists only add nonnegative terms to the sum of $r$-th powers. Taking suprema over the $d$ lists we get
+\[
+ \sum_{k=1}^d(\Var_r h_k(\theta))^r\le(\Var_r G(t,\theta))^r\qquad\text{for all }t\in\T,\ \theta\in\T^n .
+\]
+The left-hand side does not depend on $t$. Raise to the power $p/r$, integrate over $\T^{1+n}$ and apply (a) in dimension $1+n$:
+\[
+ \Bnorm{\Bigl(\sum_{k=1}^d(\Var_r h_k)^r\Bigr)^{1/r}}_p^p\le C_{p,r}^p\int_{\T}\Bnorm{\sum_{k=1}^de^{2\pi ikt}h_k}_p^p\,dt ,
+\]
+and the right-hand side is at most $C_{p,r}^p$ times the $p$-th power of the supremum in \eqref{eq:varlex}.
+\end{proof}
+
+\section{The enumeration and the results used}\label{sec:recall}
+
+\subsection*{The enumeration}
+The enumeration in part (i) is the one of \cite[Section~5]{Max}. For every $k\ge1$ there is a finite tree. Its \emph{nodes} are integer sequences of length $0,\dots,k-1$, the root is $\varnothing$, and every node $c$ carries an integer $M_c\ge1$. A node $c$ of length less than $k-1$ has the children $(c,j)$, $\abs j\le M_c$. Put
+\[
+F_k=\bigl\{x\in\Z^k:\ \abs{x_{i+1}}\le M_{x_{\le i}}\ \text{for } i=0,\dots,k-1\bigr\},\qquad F_0=\varnothing,
+\]
+where the conditions are read successively, so that $x_{\le i}$ is a node when the condition with index $i$ is stated. The integers $M_c$ are chosen one after another, through all trees, and grow very fast; the precise choice \cite[Sections~3 and~5]{Max} matters only for the results quoted below. The sets $F_k$, embedded in $\Gamma$ by zeros, are finite and increase strictly, and their union is $\Gamma$. The enumeration lists the blocks $F_k\setminus F_{k-1}$ in increasing $k$, and each block in increasing lexicographic order. It does not depend on $p$ or $r$. With $N_k=|F_k|$ we have $S_{N_k}=T_{F_k}$.
+
+\subsection*{Results from \cite{Max}}
+Fix $d\ge1$ and work on $\T^d$. Write $A_k=T_{F_k}$ for $0\le k\le d$. The following is proved in \cite{Max}. There are an integer $L\ge1$, convolution operators $U_1,\dots,U_L$ on $\T^d$, and integers $0=m_1<m_2<\dots<m_d\le L$ with the properties below, where $U_0=0$ and $f\in L^p(\T^d)$, $1<p<\infty$. The operators, $L$ and the $m_k$ depend on $d$ but not on $p$, while $\Lambda_p$ and $\Pi_p$ depend only on $p$. (In the notation of \cite{Max}, $m_k=a_k-1$, and $\Pi_p=b_pb_{p'}+2\Lambda_p$.)
+\begin{enumerate}
+\item[(R1)] \cite[Lemma~5.1(a)]{Max} There are a probability space, a random variable $Z_0$ on it which is uniformly distributed on $\T^d$, and $\sigma$-algebras $\mathcal H_1\subset\dots\subset\mathcal H_L$ such that $U_mf=\iota^*\,\E[\iota f\mid\mathcal H_m]$ for $1\le m\le L$. Here $\iota f=f(Z_0)$ and $\iota^*=\E[\,\cdot\mid Z_0]$, where functions of $Z_0$ are identified with functions on $\T^d$.
+\item[(R2)] \cite[Proposition~6.1]{Max} Put $W_k=A_k-U_{m_k}$ for $1\le k\le d$. For all real constants $s_k$ with $|s_k|\le1$,
+\[
+ \Bnorm{\sum_{k=1}^ds_kW_kf}_p\le\Lambda_p\|f\|_p .
+\]
+\item[(R3)] \cite[eq.~(7.2)]{Max} For all real constants $s_k$ with $|s_k|\le1$,
+\[
+ \Bnorm{\sum_{k=1}^ds_k(A_k-A_{k-1})f}_p\le\Pi_p\|f\|_p .
+\]
+\end{enumerate}
+
+\section{Sufficiency}
+
+\begin{lemma}\label{lem:anchor}
+For $2<r<\infty$ and $f\in L^p(\T^d)$ we have $\|V^r(U_m f:0\le m\le L)\|_p\le C_{p,r}\|f\|_p$, with $C_{p,r}$ depending only on $p$ and $r$.
+\end{lemma}
+\begin{proof}
+Use the martingale $\Xi_m=\E[\iota f\mid\mathcal H_m]$, $1\le m\le L$, from (R1), so that $U_mf=\iota^*\Xi_m$. The unweighted L\'epingle inequality \cite[Theorem~1.1 with weight one]{ZK} gives
+$\|V^r(\Xi_m:1\le m\le L)\|_p\le C_{p,r}\|\iota f\|_p$.
+Apply the real result to the real and imaginary parts, continuing the filtration by the full sigma algebra after the last term and restricting the variation back to the finite list. Prepending $\Xi_0=0$ costs at most $|\Xi_1|$ extra in variation: decompose the augmented list into the list with $\Xi_1$ repeated at the start and a correction at the first index. Moreover $\|\Xi_1\|_p\le\|f\|_p$. For finite lists the variation is a seminorm, so the conditional Jensen inequality for $\iota^*$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:paste}
+Suppose $0=N_0<\cdots<N_d$ are integers and $z=(z_j)_{j=0}^{N_d}$ is a scalar sequence. For $r\ge1$ put $\nu_k=V^r(z_j:N_{k-1}\le j\le N_k)$. Then
+\[
+ V^r(z_j:0\le j\le N_d)
+ \le V^r(z_{N_k}:0\le k\le d)+2\left(\sum_{k=1}^d \nu_k^r\right)^{1/r}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a list of increments in the definition of variation. If an interval $[u,v]$ contains no block endpoint, keep its whole increment as a left piece. Otherwise split it at the first and last endpoints in $[u,v]$, taking the increment between them as the middle piece. Zero length pieces may be discarded, with missing pieces counted as zero. The middle intervals have disjoint interiors and can all be included in one partition of the endpoint sequence by adding gaps. All left and right intervals lie in single blocks and have disjoint interiors. Thus the $\ell^r$ norm of the left pieces, and likewise of the right pieces, is at most $(\sum_k \nu_k^r)^{1/r}$, by inserting gaps within each block. Apply the triangle inequality to the three lists, then take the supremum.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:main}\textup{(i)}]
+Let $r>\max(2,p')$, equivalently $r>2$ and $p>r'$. Continue on $\T^d$ and let $f\in L^p(\T^d)$.
+
+\emph{Endpoints of blocks.} By (R2) and the Kahane--Khintchine inequality \cite[Proposition~2.7(1)]{vanNeerven},
+\begin{equation}\label{eq:errorSquare}
+ \left\|\left(\sum_{k=1}^d |W_k f|^2\right)^{1/2}\right\|_p
+ \le C_p \Lambda_p\|f\|_p .
+\end{equation}
+Indeed, pointwise the square function equals the second moment norm of $\sum_k\varepsilon_k W_k f$ over independent uniform signs. Compare it with the $p$-th moment norm and integrate. We have $A_kf=U_{m_k}f+W_kf$ for $1\le k\le d$, and $A_0f=0$. The variation of any finite sequence $(w_k)$ is at most $2\|(w_k)\|_{\ell^r}$ by the triangle inequality, and $\ell^2$ dominates $\ell^r$ here. Since $U_{m_1}=U_0=0$ and the operators $U_{m_1},\dots,U_{m_d}$ sample the $U_m$ in increasing order, Lemma~\ref{lem:anchor} and \eqref{eq:errorSquare} give
+\[
+ \|V^r(A_k f:0\le k\le d)\|_p\le C_{p,r}\|f\|_p .
+\]
+
+\emph{Blocks with unimodular coefficients.} Let $h_k=(A_k-A_{k-1})f$ for $1\le k\le d$. For all complex $\zeta_1,\dots,\zeta_d$ of modulus one
+\begin{equation}\label{eq:unimodular}
+ \Bnorm{\sum_{k=1}^d\zeta_kh_k}_p\le2\Pi_p\|f\|_p .
+\end{equation}
+This follows from (R3), applied to the real and to the imaginary parts of the $\zeta_k$.
+
+\emph{Inside the blocks.} For $N_{k-1}\le N\le N_k$, subtracting the constant $A_{k-1}f$ from $S_Nf$ leaves precisely the lexicographic partial sums of $h_k$, starting with zero. Thus in Lemma~\ref{lem:paste}, applied to $z_N=S_Nf$, we have $\nu_k=\Var_r h_k$. Padding by zeros respects the lexicographic order, so Lemma~\ref{lem:varlex}(b) applies to the polynomials $h_1,\dots,h_d$ on $\T^d$. Together with \eqref{eq:unimodular} it gives
+\[
+ \Bnorm{\Bigl(\sum_{k=1}^d \nu_k^r\Bigr)^{1/r}}_p
+ \le 2C_{p,r}\Pi_p\|f\|_p.
+\]
+By Lemma~\ref{lem:paste} this proves \eqref{eq:goal} through block $d$, uniformly in $d$. For $f\in L^p(X)$ apply this to its conditional expectation on the first $d$ coordinates, which preserves the Fourier coefficients in $F_d$ and has norm at most $\|f\|_p$. These finite variations increase to the full variation because the enumeration is fixed and every finite list is eventually included. Monotone convergence proves sufficiency.
+\end{proof}
+
+
+\section{Necessary conditions}\label{sec:necessity}
+\begin{proof}[Proof of necessity in part \textup{(i)} and of part \textup{(ii)} of Theorem~\ref{thm:main}]
+The first and the third argument below apply to every enumeration, and together they prove part (ii). The second one uses the enumeration of Section~\ref{sec:recall}.
+
+\emph{The range $r<p'$ in every order.}
+We use the positive first coordinate axis. Write $e_j$ for the coordinate vectors in $\Gamma$, and let $\Delta_M(x)=\sum_{j=1}^M e^{2\pi i j x}$ on the first circle. We have
+\[
+ |\Delta_M(x)|\le \min(M,(2|x|)^{-1})\quad(0<|x|\le1/2),\qquad
+ \|\Delta_M\|_p\le C_p M^{1-1/p},
+\]
+by the geometric sum and integration, splitting at $1/M$ for $M\ge2$.
+For any enumeration, taking every single step up to the last of these $M$ frequencies gives variation at least $M^{1/r}$ everywhere. If \eqref{eq:goal} held, we would get $M^{1/r}\le C M^{1/p'}$ for all $M$, with $C$ independent of $M$. This excludes $r<p'$.
+
+\emph{The line $r=p'$ for our enumeration.}
+The positive multiples of $e_1$ occur in increasing order. Indeed $F_k$ meets that ray in precisely $j e_1$ for $1\le j\le M_\varnothing$, where $M_\varnothing$ belongs to the root of the $k$-th tree, by the condition at the root and the admissibility of all subsequent zeros. Within each difference of sets the order is lexicographic. Omitting repetitions, the path for $\Delta_M$ is therefore $0,\Delta_1,\ldots,\Delta_M$. Let $M>8$. For $1/M\le x\le1/8$ put $h=\lfloor 1/(4x)\rfloor$. Since $\lfloor t\rfloor\ge t/2$ for $t\ge1$ and $1/(4x)\ge2$, we have $1/8\le hx\le1/4$. Each consecutive group of $h$ terms has modulus
+\[
+ \frac{|\sin(\pi h x)|}{|\sin(\pi x)|}\ge c/x,
+\]
+and there are $\lfloor M/h\rfloor\ge M/(2h)\ge 2Mx$ full groups, because $M/h\ge4Mx\ge4$. Thus the variation is at least $c_r M^{1/r} x^{1/r-1}$. When $r=p'$ (whether or not $p'>2$), we have $(1/r-1)p=-1$, and integration over $1/M\le x\le1/8$ yields the lower bound $c_{p} M^{1/r}(\log(M/8))^{1/p}$ for its $L^p$ norm. Since $\|\Delta_M\|_p\le C_pM^{1/p'}=C_pM^{1/r}$, this contradicts \eqref{eq:goal} as $M\to\infty$.
+
+\emph{The range $r\le2$ in every order.}
+As explained in the introduction, this obstruction follows from \cite[Theorem~2]{LL2}, and a stronger statement for real systems is \cite[Theorem~5]{LL}. We give a separate argument for the failure of \eqref{eq:goal}. If $p<2$ and $r\le2$, then $r\le2<p'$, which has already been covered. Since the variation increases as $r$ decreases, it remains to exclude $r=2$ for every order when $p\ge2$. Consider $f_n=\sum_{j=1}^n\chi_{e_j}$. Its summands are independent uniform circle variables under Haar measure, even after any deterministic reordering. For an integer $m$ with $2m\ge p$, expansion gives $\E|f_n|^{2m}\le m! n^m$, since each ordered $m$-tuple of indices on one side must be matched by a permutation on the conjugate side. Thus $\|f_n\|_p\le C_p\sqrt n$.
+
+Let $Z_1,Z_2,\ldots$ be independent uniform circle variables, $Y_i=\sum_{j=1}^i Z_j$, $Y_0=0$, and put
+\[
+ Q_n=V^2(Y_i:0\le i\le n)^2 .
+\]
+Deleting repeated values between successive nonzero increments shows that $Q_n$ has the law of the squared variation of the Fourier sums of $f_n$ in any fixed enumeration. If \eqref{eq:goal} held at $r=2$, then $\alpha:=\sup_n \E Q_n/n<\infty$, because $p\ge2$ and $\|f_n\|_p\le C_p\sqrt n$.
+
+We show this is impossible. On concatenating consecutive blocks, $Q_n$ is at least the sum of the squared variations on those blocks, since maximizing partitions can be enlarged to include both endpoints and then joined. Fix $\delta>0$, and choose $l\ge1$ with $\E Q_l/l>\alpha-\delta$. The $\lfloor n/l\rfloor$ complete blocks of length $l$ yield independent copies of the bounded variable $Q_l$, with the remainder discarded. Since $\lfloor n/l\rfloor/n\to1/l$, the weak law of large numbers gives
+\[
+ \mathbb P\{Q_n/n<\alpha-2\delta\}\le
+ \mathbb P\{Q_n/n<\E Q_l/l-\delta\}\longrightarrow0 .
+\]
+Since $0\le(\alpha-Q_n/n)_+\le\alpha$ and $\delta$ is arbitrary, we obtain $\E(\alpha-Q_n/n)_+\to0$. As $\E Q_n/n\le\alpha$, we have $\E(Q_n/n-\alpha)_+\le\E(\alpha-Q_n/n)_+$. Consequently $Q_n/n\to\alpha$ in probability. But $Q_n\ge|Y_n|^2\ge(\Re Y_n)^2$, and the ordinary central limit theorem applied to $\Re Z_j$, of mean $0$ and variance $1/2$, gives
+\[
+ \liminf_n\mathbb P\{Q_n/n>\alpha+1\}
+ \ge \mathbb P\{|G|>\sqrt{\alpha+1}\}>0,\qquad G\sim N(0,1/2).
+\]
+This contradiction excludes $r=2$ and finishes the proof.
+\end{proof}
+
+\subsection*{Acknowledgements and use of AI}
+This paper was produced with AI systems. The draft \cite{CB}, on which \cite{Max} builds, was produced with Claude (Anthropic). The enumeration and the comparison of block endpoints with a martingale \cite{Max}, the remaining estimates for the variation and the necessary conditions, as well as the first version of the text, were produced with OpenAI Codex. The proof of Lemma~\ref{lem:varlex}, the discussion of earlier work and the final editing are due to Claude.
+
+Theorem numbers in citations of papers on arXiv refer to the arXiv versions given below.
+
+\begin{thebibliography}{99}
+\bibitem{CB}
+\emph{A Schauder basis of characters for $L^p$ of the infinite-dimensional torus},
+draft written by an AI system (Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/character-basis}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{character-basis}.
+
+\bibitem{CG}
+\emph{Schauder bases of characters on compact metrizable abelian groups},
+draft written by an AI system (Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/character-basis-groups}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{character-basis-groups}.
+
+\bibitem{DS}
+A.~Defant and I.~Schoolmann,
+\emph{Variants of a theorem of Helson on general Dirichlet series},
+J. Funct. Anal. \textbf{279} (2020), no.~5, 108569;
+\href{https://arxiv.org/abs/1909.11990}{arXiv:1909.11990v1}.
+
+\bibitem{Duy}
+T.~K.~Duy,
+\emph{On convergence of Fourier series of Besicovitch almost periodic functions},
+Lith. Math. J. \textbf{53} (2013), no.~3, 264--279.
+[Not consulted; Theorem 13 is quoted from \cite{DS}.]
+
+\bibitem{LL}
+A.~Lewko and M.~Lewko,
+\emph{Estimates for the square variation of partial sums of Fourier series and their rearrangements},
+J. Funct. Anal. \textbf{262} (2012), no.~6, 2561--2607;
+\href{https://arxiv.org/abs/1106.0871}{arXiv:1106.0871v2}.
+
+\bibitem{LL2}
+A.~Lewko and M.~Lewko,
+\emph{An exact asymptotic for the square variation of partial sum processes},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{51} (2015), no.~4, 1597--1619;
+\href{https://arxiv.org/abs/1106.0783}{arXiv:1106.0783v1}.
+
+\bibitem{LL3}
+A.~Lewko and M.~Lewko,
+\emph{The square variation of rearranged Fourier series},
+Amer. J. Math. \textbf{137} (2015), no.~5, 1257--1291;
+\href{https://arxiv.org/abs/1212.1988}{arXiv:1212.1988v1}.
+
+\bibitem{Max}
+\emph{A maximal inequality for an ordering of all Fourier characters on the infinite torus},
+draft written by AI systems (OpenAI Codex and Claude, Anthropic), with a formalization in Lean, 2026;
+\href{https://github.com/bdobronski/proofs-under-the-tree/tree/main/maximal-inequality}{github.com/bdobronski/proofs-under-the-tree}, folder \texttt{maximal-inequality}.
+
+\bibitem{vanNeerven}
+J.~van Neerven,
+\emph{$\gamma$-Radonifying operators -- a survey},
+Proc. Centre Math. Appl. Austral. Nat. Univ. \textbf{44} (2010), 1--61;
+\href{https://arxiv.org/abs/0911.3788}{arXiv:0911.3788v2}.
+
+\bibitem{OST}
+R.~Oberlin, A.~Seeger, T.~Tao, C.~Thiele and J.~Wright,
+\emph{A variation norm Carleson theorem},
+J. Eur. Math. Soc. \textbf{14} (2012), no.~2, 421--464;
+\href{https://arxiv.org/abs/0910.1555}{arXiv:0910.1555v2}.
+
+\bibitem{ZK}
+P.~Zorin-Kranich,
+\emph{Weighted L\'epingle inequality},
+Bernoulli \textbf{26} (2020), no.~3, 2311--2318;
+\href{https://arxiv.org/abs/1908.05937}{arXiv:1908.05937v2}.
+\end{thebibliography}
+\end{document}
