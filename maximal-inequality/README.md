@@ -37,7 +37,7 @@ theorem carlesonHunt : CarlesonHunt
 
 Neither theorem has hypotheses. The statements `Theorem_1_1` and `CarlesonHunt` are in [`Basic.lean`](lean/MaximalInequality/Basic.lean). The enumeration is chosen before $p$.
 
-The paper quotes the Carleson–Hunt theorem. In Lean it is proved: for every $1<p<\infty$ the maximal function of the symmetric partial sums is bounded on $L^p(\mathbb T)$. The proof starts from the theorem `two_sided_metric_carleson` of the project [fpvandoorn/carleson](https://github.com/fpvandoorn/carleson), the formalization of a generalized Carleson theorem by F. van Doorn and many contributors. The part of that project which is needed is copied into [`lean/Carleson`](lean/Carleson) under its Apache 2.0 license; see [`ORIGIN.md`](lean/Carleson/ORIGIN.md). The step from it to all $1<p<\infty$ is new code: a weak type bound for general functions, a bound for the oscillation of the Carleson operator on intervals, and a Doob type inequality for dyadic averages.
+The paper quotes the Carleson–Hunt theorem. In Lean it is proved: for every $1<p<\infty$ the maximal function of the symmetric partial sums is bounded on $L^p(\mathbb T)$. The proof starts from the theorem `two_sided_metric_carleson` of the project [fpvandoorn/carleson](https://github.com/fpvandoorn/carleson), the formalization of a generalized Carleson theorem by L. Becker, M. I. de Frutos-Fernández, L. Diedering, F. van Doorn, S. Gouëzel, E. Karunus, E. van de Meent, P. Monticone, J. Mulder-Sohn, J. Portegies, J. Roos, M. Rothgang, J. Sundstrom and J. Tan ([arXiv:2609.31334](https://arxiv.org/abs/2609.31334)). The part of that project which is needed is copied into [`lean/Carleson`](lean/Carleson). It is not our work and is distributed under the [Apache License 2.0](lean/Carleson/LICENSE); [`ORIGIN.md`](lean/Carleson/ORIGIN.md) names the source and lists our changes. The step from it to all $1<p<\infty$ is new code: a weak type bound for general functions, a bound for the oscillation of the Carleson operator on intervals, and a Doob type inequality for dyadic averages.
 
 | Paper | Lean (namespace `MaximalInequality`) | Module |
 |---|---|---|
@@ -85,6 +85,7 @@ lake env con-leche --jobs=2 export.ndjson
 
 - **OpenAI Codex** found the enumeration and the proof and wrote the first version of the paper, using the text of `character-basis`. **Claude (Anthropic)** edited the paper, shortened it by references to `character-basis`, wrote the discussion of the literature and the formalization.
 - Separate instances of two Claude models reviewed the complete published text and reported no gaps or errors in it. They did not review the proofs in `character-basis`, which were reviewed with that paper.
+- **The authors of the project Carleson** wrote the code in [`lean/Carleson`](lean/Carleson), on which our proof of the Carleson–Hunt theorem is based. They took no part in this work.
 - **Lean** verifies the statements listed above. The agreement between the Lean statement and the paper was compared by an AI system.
 
 These reviews are not a substitute for review by a specialist. If you find a gap, or know an earlier reference, please open an issue.

@@ -1,3 +1,9 @@
+/-
+This file comes from the project https://github.com/fpvandoorn/carleson, commit 88504dcd, and is
+released under the Apache 2.0 license as described in the file Carleson/LICENSE.
+MODIFIED in December 2026 for https://github.com/bdobronski/proofs-under-the-tree: adapted from
+Lean 4.37.0-rc2 to Lean and Mathlib 4.38.0-rc2. The changes are described in Carleson/ORIGIN.md.
+-/
 module
 
 public import Carleson.ForestOperator.LargeSeparation
