@@ -2,7 +2,7 @@
 
 [PDF](character-basis-groups.pdf) · [LaTeX source](character-basis-groups.tex) · [Lean 4 formalization](lean)
 
-The proof was found and written by an AI system (Claude, Anthropic). The paper has been checked only by AI reviewers, and its main theorem has been verified in the Lean proof assistant. **No human expert has reviewed the proof, and we do not know whether the result is new.**
+The proof was found and written by an AI system (Claude, Anthropic). The paper has been checked only by AI reviewers, and its main theorem has been verified in the Lean proof assistant. **No human expert has reviewed the proof. We cannot be certain that the result is new, but we found no earlier proof of it in the literature we searched.**
 
 A *character* of a compact abelian group $G$ is a continuous homomorphism from $G$ to the unit circle. The space $L^p(G)$ is complex and is taken with respect to the Haar probability measure.
 

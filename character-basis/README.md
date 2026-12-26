@@ -2,7 +2,7 @@
 
 [PDF](character-basis.pdf) · [LaTeX source](character-basis.tex) · [Lean 4 formalization](lean)
 
-The proof was found and written by an AI system (Claude, Anthropic). The paper has been checked only by AI reviewers, and its main theorems have been verified in the Lean proof assistant. **No human expert has reviewed the proof, and we do not know whether the result is new.**
+The proof was found and written by an AI system (Claude, Anthropic). The paper has been checked only by AI reviewers, and its main theorems have been verified in the Lean proof assistant. **No human expert has reviewed the proof. We cannot be certain that the result is new, but we found no earlier proof of it in the literature we searched.**
 
 Let $\mathbb T=\mathbb R/\mathbb Z$, let $\mathbb T^\infty$ be the countable product of circles with its Haar probability measure, and let $L^p$ be the complex space. The characters of $\mathbb T^\infty$ are the functions $\chi_y(\theta)=e^{2\pi i\sum_jy_j\theta_j}$, where $y\in\mathbb Z^{(\infty)}$ is a finitely supported integer sequence.
 
